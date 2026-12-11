@@ -17,3 +17,6 @@ Thumbs.db
 # Environment
 venv/
 .env
+
+# 4-class experiment checkpoints
+checkpoints/**/*.pth
