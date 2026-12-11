@@ -1,1 +1,7 @@
 median ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture'] frozen classical8 cfg={'head': 'classical8', 'lr': 0.01, 'val_acc': 0.9879364967346191}
+  seed 0: val 0.9879  TEST 0.9873
+  seed 1: val 0.9892  TEST 0.9867
+  seed 2: val 0.9898  TEST 0.9873
+  seed 3: val 0.9892  TEST 0.9892
+  seed 4: val 0.9892  TEST 0.9854
+  => TEST 0.9872 ± 0.0012

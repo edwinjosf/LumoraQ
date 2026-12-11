@@ -1,1 +1,7 @@
 easy ['Forest', 'Highway', 'Residential', 'SeaLake'] frozen quantum cfg={'head': 'quantum', 'ansatz': 'basic', 'layers': 6, 'readout': 'direct', 'lr': 0.01, 'val_acc': 0.9988405704498291}
+  seed 0: val 0.9988  TEST 0.9965
+  seed 1: val 0.9983  TEST 0.9959
+  seed 2: val 0.9977  TEST 0.9965
+  seed 3: val 0.9983  TEST 0.9965
+  seed 4: val 0.9983  TEST 0.9959
+  => TEST 0.9963 ± 0.0003
