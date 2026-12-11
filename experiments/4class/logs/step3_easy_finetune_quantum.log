@@ -1,0 +1,4 @@
+easy ['Forest', 'Highway', 'Residential', 'SeaLake'] finetune quantum cfg={'head': 'quantum', 'ansatz': 'basic', 'layers': 6, 'readout': 'direct', 'lr': 0.01, 'val_acc': 0.9988405704498291}
+  ep   1  loss 0.8433  val 0.9270  (62s)
+  ep   2  loss 0.2526  val 0.9954  (57s)
+  ep   3  loss 0.0585  val 0.9983  (53s)
