@@ -1,0 +1,20 @@
+== median: ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture']  train 7350  val 1575
+  q basic    L2 linear lr0.01  val 0.9867
+  q basic    L2 direct lr0.01  val 0.9886
+  q basic    L4 linear lr0.01  val 0.9879
+  q basic    L4 direct lr0.01  val 0.9886
+  q basic    L6 linear lr0.01  val 0.9879
+  q basic    L6 direct lr0.01  val 0.9873
+  q strong   L2 linear lr0.01  val 0.9867
+  q strong   L2 direct lr0.01  val 0.9860
+  q strong   L4 linear lr0.01  val 0.9879
+  q strong   L4 direct lr0.01  val 0.9886
+  q strong   L6 linear lr0.01  val 0.9879
+  q strong   L6 direct lr0.01  val 0.9879
+  q reupload L2 linear lr0.01  val 0.9848
+  q reupload L2 direct lr0.01  val 0.9860
+  q reupload L4 linear lr0.01  val 0.9784
+  q reupload L4 direct lr0.01  val 0.9841
+  q reupload L6 linear lr0.01  val 0.9854
+  q reupload L6 direct lr0.01  val 0.9860
+  classical8 lr0.01  val 0.9879

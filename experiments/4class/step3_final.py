@@ -38,7 +38,7 @@ def main(name, mode, model, seeds):
     X, y = load_all()
     tr, va, te = split_indices(y)
     picked = json.load(open(os.path.join(OUT_DIR, 'step1_subset_ranking.json')))['picked']
-    sweep = json.load(open(os.path.join(OUT_DIR, 'step2_sweep_frozen.json')))
+    sweep = {name: json.load(open(os.path.join(OUT_DIR, f'step2_sweep_{name}.json')))}
     classes = picked[name]
     sd = torch.load(os.path.join(CKPT_DIR, 'cnn10_clean.pth'))
     bb_state = {k[len('backbone.'):]: v for k, v in sd.items() if k.startswith('backbone.')}

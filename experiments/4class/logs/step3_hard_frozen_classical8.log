@@ -1,0 +1,1 @@
+hard ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop'] frozen classical8 cfg={'head': 'classical8', 'lr': 0.01, 'val_acc': 0.9612698554992676}

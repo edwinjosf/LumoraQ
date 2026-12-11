@@ -84,7 +84,7 @@ def main(subset_names):
             rows.append({'head': 'classical8', 'lr': lr, 'val_acc': acc})
             print(f'  classical8 lr{lr:g}  val {acc:.4f}', flush=True)
         out[name] = {'classes': classes, 'rows': rows}
-        save_json(out, 'step2_sweep_frozen.json')
+        save_json(out[name], f'step2_sweep_{name}.json')
 
 
 if __name__ == '__main__':
