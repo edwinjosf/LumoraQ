@@ -1,0 +1,1 @@
+median ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture'] frozen quantum cfg={'head': 'quantum', 'ansatz': 'basic', 'layers': 2, 'readout': 'direct', 'lr': 0.01, 'val_acc': 0.9885714054107666}

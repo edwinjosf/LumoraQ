@@ -28,7 +28,7 @@ SPLIT_SEED = 1234
 CLASSES = ['AnnualCrop', 'Forest', 'HerbaceousVegetation', 'Highway', 'Industrial',
            'Pasture', 'PermanentCrop', 'Residential', 'River', 'SeaLake']
 
-torch.set_num_threads(os.cpu_count())
+torch.set_num_threads(int(os.environ.get('THREADS', os.cpu_count())))
 
 
 # --------------------------------------------------------------------------- data

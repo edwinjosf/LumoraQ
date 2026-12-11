@@ -1,0 +1,1 @@
+median ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture'] frozen classical8 cfg={'head': 'classical8', 'lr': 0.01, 'val_acc': 0.9879364967346191}
