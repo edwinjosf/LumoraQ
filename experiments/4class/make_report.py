@@ -37,6 +37,15 @@ for mode, model, label in MODELS:
             row.append('n/a')
     lines.append('| ' + ' | '.join(row) + ' |')
 
+lines += ['', '## Post-hoc (decided after seeing test results): median subset, VQC restricted to linear readout', '']
+for mode in ['frozen', 'finetune']:
+    f = os.path.join(OUT_DIR, f'final_median_{mode}_quantum_linear.json')
+    if os.path.exists(f):
+        d = json.load(open(f))
+        c = d['config']
+        lines.append(f"- {mode}: {100 * d['test_mean']:.2f} ± {100 * d['test_std']:.2f} (n={len(d['runs'])}), "
+                     f"ansatz={c['ansatz']}, layers={c['layers']}, per-seed "
+                     + ', '.join(f"{100 * r['test_acc']:.2f}" for r in d['runs']))
 lines += ['', '## Best quantum configs (chosen on validation)', '']
 for s in SUBSETS:
     f = os.path.join(OUT_DIR, f'step2_sweep_{s}.json')
