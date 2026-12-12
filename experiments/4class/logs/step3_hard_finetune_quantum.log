@@ -1,0 +1,1 @@
+hard ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop'] finetune quantum cfg={'head': 'quantum', 'ansatz': 'basic', 'layers': 6, 'readout': 'linear', 'lr': 0.01, 'val_acc': 0.9638095498085022}
