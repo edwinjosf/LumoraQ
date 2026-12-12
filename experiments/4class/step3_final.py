@@ -21,8 +21,13 @@ from step2_sweep import feature_bank, train_head
 FT_EPOCHS = int(os.environ.get('FT_EPOCHS', 12))
 
 
+READOUT = os.environ.get('READOUT')   # optional post-hoc restriction, e.g. READOUT=linear
+
+
 def best_cfg(sweep, name, head):
     rows = [r for r in sweep[name]['rows'] if r['head'] == head]
+    if READOUT and head == 'quantum':
+        rows = [r for r in rows if r['readout'] == READOUT]
     return max(rows, key=lambda r: r['val_acc'])
 
 
@@ -75,7 +80,7 @@ def main(name, mode, model, seeds):
         acc = (pred == yte).float().mean().item()
         print(f'  seed {seed}: val {val:.4f}  TEST {acc:.4f}', flush=True)
         os.makedirs(CKPT_DIR, exist_ok=True)
-        torch.save(save_model.state_dict(), os.path.join(CKPT_DIR, f'{name}_{mode}_{model}_s{seed}.pth'))
+        torch.save(save_model.state_dict(), os.path.join(CKPT_DIR, f'{name}_{mode}_{model}{READOUT or ""}_s{seed}.pth'))
         runs.append({'seed': seed, 'val_acc': val, 'test_acc': acc, 'trainable_params': n_tr,
                      'confusion_matrix': confusion_matrix(yte.numpy(), pred.numpy()).tolist(),
                      'report': classification_report(yte.numpy(), pred.numpy(), target_names=classes,
@@ -86,7 +91,9 @@ def main(name, mode, model, seeds):
                'config': cfg if model != 'cnn' else {'lr': lr}, 'n_test': len(yte),
                'test_mean': float(np.mean(accs)), 'test_std': float(np.std(accs)), 'runs': runs}
     print(f'  => TEST {np.mean(accs):.4f} ± {np.std(accs):.4f}', flush=True)
-    save_json(summary, f'final_{name}_{mode}_{model}.json')
+    tag = f'_{READOUT}' if (READOUT and model == 'quantum') else ''
+    summary['posthoc_readout_restriction'] = READOUT if tag else None
+    save_json(summary, f'final_{name}_{mode}_{model}{tag}.json')
 
 
 if __name__ == '__main__':
