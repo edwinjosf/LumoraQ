@@ -19,6 +19,7 @@ wait
 # step 3b: fine-tuned end-to-end (expensive): quantum, classical8, cnn; 3 seeds
 for s in easy median hard; do
   for m in quantum cnn classical8; do
+    [ -f results/final_${s}_finetune_$m.json ] && continue
     THREADS=4 python3 -W ignore step3_final.py $s finetune $m 0 1 2 > logs/step3_${s}_finetune_$m.log 2>&1
   done
 done
