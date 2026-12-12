@@ -67,7 +67,11 @@ for i, (mode, model, label) in enumerate(MODELS):
         if (mode, model, s) in table:
             m, sd, _ = table[(mode, model, s)]
             xs.append(j + (i - 2) * w); ms.append(100 * m); ss.append(100 * sd)
-    ax.bar(xs, ms, w, yerr=ss, label=label, color=colors[i], capsize=2)
+    ax.bar(xs, ms, w, yerr=[[max(0, min(sd, m - 85)) for sd, m in zip(ss, ms)], ss], label=label,
+           color=colors[i], capsize=2)
+    for x, m in zip(xs, ms):
+        ax.text(x, max(m, 85) + 0.15 if m >= 85 else 85.3, f'{m:.1f}', ha='center',
+                fontsize=6, rotation=90, va='bottom')
 ax.set_xticks(range(3))
 ax.set_xticklabels([f"{s}\n" + ', '.join(rank['picked'][s]) for s in SUBSETS], fontsize=7)
 ax.set_ylabel('test accuracy (%)')
