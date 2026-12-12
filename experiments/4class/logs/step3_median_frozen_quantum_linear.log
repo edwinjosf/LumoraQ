@@ -3,3 +3,5 @@ median ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture'] frozen quantum c
   seed 1: val 0.9886  TEST 0.9867
   seed 2: val 0.9873  TEST 0.9854
   seed 3: val 0.9867  TEST 0.9835
+  seed 4: val 0.9892  TEST 0.9879
+  => TEST 0.9854 ± 0.0018

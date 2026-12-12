@@ -11,8 +11,13 @@
 | 8-qubit VQC head, frozen backbone | 99.63 ± 0.03 (n=5) | 92.55 ± 12.18 (n=5) | 95.39 ± 0.29 (n=5) |
 | classical 8-unit head, frozen backbone | 99.65 ± 0.05 (n=5) | 98.72 ± 0.12 (n=5) | 95.83 ± 0.16 (n=5) |
 | 8-qubit VQC head, fine-tuned end-to-end | 99.63 ± 0.05 (n=3) | 80.40 ± 12.90 (n=3) | 95.75 ± 0.29 (n=3) |
-| classical 8-unit head, fine-tuned end-to-end | 99.75 ± 0.07 (n=3) | 98.84 ± 0.16 (n=3) | n/a |
-| StrongCNN (Linear head), fine-tuned end-to-end | 99.61 ± 0.03 (n=3) | 98.58 ± 0.35 (n=3) | n/a |
+| classical 8-unit head, fine-tuned end-to-end | 99.75 ± 0.07 (n=3) | 98.84 ± 0.16 (n=3) | 96.28 ± 0.27 (n=3) |
+| StrongCNN (Linear head), fine-tuned end-to-end | 99.61 ± 0.03 (n=3) | 98.58 ± 0.35 (n=3) | 95.60 ± 0.21 (n=3) |
+
+## Post-hoc (decided after seeing test results): median subset, VQC restricted to linear readout
+
+- frozen: 98.54 ± 0.18 (n=5), ansatz=basic, layers=4, per-seed 98.35, 98.67, 98.54, 98.35, 98.79
+- finetune: 98.20 ± 0.16 (n=3), ansatz=basic, layers=4, per-seed 98.16, 98.41, 98.03
 
 ## Best quantum configs (chosen on validation)
 
