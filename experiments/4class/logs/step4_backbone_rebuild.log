@@ -1,0 +1,39 @@
+split sizes 18900 4050 4050
+  ep   1  loss 0.9887  val 0.7363  (187s)
+  ep   2  loss 0.6544  val 0.7681  (180s)
+  ep   3  loss 0.4827  val 0.8412  (180s)
+  ep   4  loss 0.4374  val 0.8679  (171s)
+  ep   5  loss 0.3797  val 0.8543  (169s)
+  ep   6  loss 0.3379  val 0.8721  (175s)
+  ep   7  loss 0.3062  val 0.9012  (177s)
+  ep   8  loss 0.2785  val 0.8943  (191s)
+  ep   9  loss 0.2457  val 0.8383  (191s)
+  ep  10  loss 0.2322  val 0.8193  (186s)
+  ep  11  loss 0.2221  val 0.9062  (184s)
+  ep  12  loss 0.1974  val 0.9217  (187s)
+  ep  13  loss 0.1811  val 0.9264  (176s)
+  ep  14  loss 0.1829  val 0.8978  (182s)
+  ep  15  loss 0.1634  val 0.9202  (181s)
+  ep  16  loss 0.1504  val 0.9388  (180s)
+  ep  17  loss 0.1390  val 0.9523  (171s)
+  ep  18  loss 0.1184  val 0.9254  (179s)
+  ep  19  loss 0.1193  val 0.9449  (167s)
+  ep  20  loss 0.1090  val 0.9580  (165s)
+  ep  21  loss 0.1034  val 0.9516  (183s)
+  ep  22  loss 0.0927  val 0.9553  (181s)
+  ep  23  loss 0.0795  val 0.9528  (177s)
+  ep  24  loss 0.0766  val 0.9585  (177s)
+  ep  25  loss 0.0744  val 0.9622  (174s)
+  ep  26  loss 0.0676  val 0.9662  (178s)
+  ep  27  loss 0.0660  val 0.9652  (179s)
+  ep  28  loss 0.0644  val 0.9637  (171s)
+  ep  29  loss 0.0608  val 0.9659  (170s)
+  ep  30  loss 0.0612  val 0.9649  (179s)
+10-class StrongCNN  val 0.9662  test 0.9565
+top 5:
+  {'classes': ['Forest', 'Highway', 'Residential', 'SeaLake'], 'val_acc_restricted': 0.9982608695652174}
+  {'classes': ['Forest', 'PermanentCrop', 'Residential', 'SeaLake'], 'val_acc_restricted': 0.9982608695652174}
+  {'classes': ['AnnualCrop', 'Forest', 'Industrial', 'SeaLake'], 'val_acc_restricted': 0.9971014492753624}
+  {'classes': ['Forest', 'Highway', 'Industrial', 'SeaLake'], 'val_acc_restricted': 0.996969696969697}
+  {'classes': ['Forest', 'Industrial', 'PermanentCrop', 'SeaLake'], 'val_acc_restricted': 0.996969696969697}
+picked: {'easy': ['Forest', 'Highway', 'Residential', 'SeaLake'], 'median': ['AnnualCrop', 'Forest', 'PermanentCrop', 'SeaLake'], 'hard': ['AnnualCrop', 'HerbaceousVegetation', 'PermanentCrop', 'River']}

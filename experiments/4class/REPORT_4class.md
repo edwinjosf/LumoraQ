@@ -77,6 +77,69 @@ The ansatz choice made little difference: the spread across 18 configs was 0.3 p
 Fine-tuning used the backbone at lr 1e-4 and the head at the swept lr (capped at 3e-3),
 12 epochs, AdamW, 1-epoch warmup then cosine, and kept the best-val epoch.
 
+## Quantum kernel SVM (QSVM)
+
+**Headline:** an 8-qubit QSVM gets **99.71 %** (easy), **98.29 %** (median) and **95.17 %** (hard)
+held-out test accuracy. A classical RBF SVM on the same 8 features gets 99.65 %, 98.48 % and
+95.81 %. None of the differences is statistically significant (exact McNemar test on the same
+test images: p = 1.0, 0.55, 0.087). The QSVM also ties the RBF SVM when trained on only 1 %, 5 %,
+10 % or 25 % of the training labels. **The QSVM matches the classical kernel; it does not beat it.**
+
+Full tables: `results/qsvm_summary.md`; per-setting sweeps, confusion matrices and low-data runs:
+`results/qsvm_{easy,median,hard}.json`; plot: `results/qsvm_lowdata.png`.
+
+| model (held-out test %) | easy | median | hard |
+|---|---|---|---|
+| 8-qubit QSVM (PCA-8 features) | **99.71** [99.32, 99.91] | 98.29 [97.52, 98.87] | 95.17 [94.00, 96.18] |
+| classical RBF SVM (PCA-8 features) | 99.65 [99.24, 99.87] | **98.48** [97.74, 99.02] | **95.81** [94.70, 96.74] |
+| RBF SVM, all 256 features (reference) | 99.59 | 98.54 | 95.56 |
+| 8-qubit VQC head (above, 5 seeds) | 99.63 ± 0.03 | 92.55 ± 12.18 | 95.39 ± 0.29 |
+| classical 8-unit head (above, 5 seeds) | 99.65 ± 0.05 | 98.72 ± 0.12 | 95.83 ± 0.16 |
+
+Brackets are 95 % Clopper-Pearson intervals over test images (an SVM is deterministic for a
+given training set, so there is no seed spread).
+
+**Setup.** Same split, subsets and frozen 10-class backbone recipe as above. Backbone features
+(256-d) are reduced to 8 dimensions by PCA fit on the training images only and standardised;
+these 8 numbers are the qubit angles for the QSVM and the inputs for the RBF SVM.
+The quantum kernel is the state fidelity k(x, x') = |<phi(x)|phi(x')>|^2, computed by exact
+statevector simulation (no shot noise). Two feature maps were tried, each with 2 repetitions:
+`ry` (RY(b x_i) on every qubit, then a CNOT ring) and `zz` (Hadamards, then
+exp(i[sum b x_i Z_i + sum_ring b^2 x_i x_j Z_i Z_j]), the IQP / ZZ-feature-map form). The
+simulator was checked against PennyLane (kernel values agree to 1e-14).
+Model selection is on validation only: QSVM over feature map x 7 bandwidths b x 5 values of C
+(70 settings); RBF SVM over 7 gammas x 5 values of C (35 settings). The chosen setting of each
+was evaluated once on test.
+
+**Kernel concentration.** Quantum kernels with too large a bandwidth concentrate: every
+off-diagonal kernel value approaches the same constant, and the model can no longer tell inputs
+apart. This shows up clearly in the sweep: on the hard subset, the `zz` map at b = 1.0 has an
+off-diagonal standard deviation of only 0.023 and its validation accuracy falls to 81.6 %
+(96.1 % at b = 0.2). The settings chosen on validation are not concentrated (off-diagonal
+std 0.15-0.19). The best bandwidths are moderate (b = 0.2-0.75). In that regime an angle-encoded
+fidelity kernel behaves much like a classical Gaussian kernel, which is consistent with the
+tie (Shaydulin & Wild 2022; Canatar et al. 2023).
+
+**Low data.** Both SVMs were retrained on random stratified draws of 1 %, 5 %, 10 % and 25 % of
+the training set (5 draws each; PCA and hyper-parameters re-chosen for every draw). The mean
+QSVM-minus-RBF difference is between -0.22 and +0.20 percentage points in all 12
+(subset, size) cells, with the sign changing from cell to cell, and is smaller than the spread
+across draws everywhere. At 1 % (74-80 training images) the two are 99.43 vs 99.48 (easy),
+96.71 vs 96.60 (median) and 92.28 vs 92.37 (hard).
+
+**Limits.** The 10-class backbone was rebuilt for this step with the same script, split and
+seed; it is not bit-identical to the one used for the VQC runs (10-class test 95.65 % vs
+95.78 %; see `results/step4_backbone_rebuild.json`). The subsets are the ones chosen in step 1.
+The VQC and classical heads above learn their own 256-to-8 projection and train on augmented
+views, so they are shown for context; the matched comparison is QSVM vs RBF SVM on identical
+inputs. Simulation only, no hardware noise.
+
+```bash
+cd experiments/4class
+for s in easy median hard; do python step4_qsvm.py $s --lowdata; done   # ~10 min per subset, 4 CPU cores
+python make_qsvm_report.py
+```
+
 ## Limits
 
 - CPU only (4 cores). Fine-tuned runs use 3 seeds; frozen runs use 5.
