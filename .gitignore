@@ -20,3 +20,6 @@ venv/
 
 # 4-class experiment checkpoints
 checkpoints/**/*.pth
+
+# cached backbone features (step 4)
+checkpoints/**/*.npz
