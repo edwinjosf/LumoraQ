@@ -1,0 +1,1830 @@
+{
+  "subset": "median",
+  "classes": [
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Pasture"
+  ],
+  "n_train": 7350,
+  "n_test": 1575,
+  "full": {
+    "qsvm": {
+      "config": {
+        "model": "qsvm",
+        "fmap": "zz",
+        "bandwidth": 0.2,
+        "C": 100,
+        "val_acc": 0.9866666666666667,
+        "offdiag_mean": 0.5796744625136784,
+        "offdiag_std": 0.1545868338192952
+      },
+      "test_acc": 0.9828571428571429,
+      "test_ci95": [
+        0.9751554485646923,
+        0.9886731318095336
+      ],
+      "n_support": 299,
+      "train_kernel": {
+        "offdiag_mean": 0.5796744625136784,
+        "offdiag_std": 0.1545868338192952
+      },
+      "confusion_matrix": [
+        [
+          444,
+          4,
+          0,
+          2
+        ],
+        [
+          1,
+          441,
+          0,
+          8
+        ],
+        [
+          0,
+          1,
+          372,
+          2
+        ],
+        [
+          1,
+          7,
+          1,
+          291
+        ]
+      ],
+      "report": {
+        "Forest": {
+          "precision": 0.9955156950672646,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9910714285714286,
+          "support": 450.0
+        },
+        "HerbaceousVegetation": {
+          "precision": 0.9735099337748344,
+          "recall": 0.98,
+          "f1-score": 0.9767441860465116,
+          "support": 450.0
+        },
+        "Highway": {
+          "precision": 0.9973190348525469,
+          "recall": 0.992,
+          "f1-score": 0.9946524064171123,
+          "support": 375.0
+        },
+        "Pasture": {
+          "precision": 0.9603960396039604,
+          "recall": 0.97,
+          "f1-score": 0.9651741293532339,
+          "support": 300.0
+        },
+        "accuracy": 0.9828571428571429,
+        "macro avg": {
+          "precision": 0.9816851758246516,
+          "recall": 0.9821666666666666,
+          "f1-score": 0.9819105375970716,
+          "support": 1575.0
+        },
+        "weighted avg": {
+          "precision": 0.9829682431300557,
+          "recall": 0.9828571428571429,
+          "f1-score": 0.9828977255812446,
+          "support": 1575.0
+        }
+      }
+    },
+    "rbf": {
+      "config": {
+        "model": "rbf",
+        "gamma": 0.125,
+        "C": 10,
+        "val_acc": 0.9873015873015873,
+        "offdiag_mean": 0.21350164073510094,
+        "offdiag_std": 0.19262312063740683
+      },
+      "test_acc": 0.9847619047619047,
+      "test_ci95": [
+        0.9774113043063584,
+        0.9902129053957707
+      ],
+      "n_support": 380,
+      "train_kernel": {
+        "offdiag_mean": 0.21350164073510094,
+        "offdiag_std": 0.19262312063740683
+      },
+      "confusion_matrix": [
+        [
+          446,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          440,
+          0,
+          10
+        ],
+        [
+          0,
+          3,
+          371,
+          1
+        ],
+        [
+          0,
+          6,
+          0,
+          294
+        ]
+      ],
+      "report": {
+        "Forest": {
+          "precision": 1.0,
+          "recall": 0.9911111111111112,
+          "f1-score": 0.9955357142857143,
+          "support": 450.0
+        },
+        "HerbaceousVegetation": {
+          "precision": 0.9734513274336283,
+          "recall": 0.9777777777777777,
+          "f1-score": 0.975609756097561,
+          "support": 450.0
+        },
+        "Highway": {
+          "precision": 1.0,
+          "recall": 0.9893333333333333,
+          "f1-score": 0.9946380697050938,
+          "support": 375.0
+        },
+        "Pasture": {
+          "precision": 0.9607843137254902,
+          "recall": 0.98,
+          "f1-score": 0.9702970297029703,
+          "support": 300.0
+        },
+        "accuracy": 0.9847619047619047,
+        "macro avg": {
+          "precision": 0.9835589102897797,
+          "recall": 0.9845555555555555,
+          "f1-score": 0.9840201424478349,
+          "support": 1575.0
+        },
+        "weighted avg": {
+          "precision": 0.9849450104525587,
+          "recall": 0.9847619047619047,
+          "f1-score": 0.9848214899827145,
+          "support": 1575.0
+        }
+      }
+    },
+    "mcnemar_qsvm_vs_rbf": {
+      "qsvm_right_rbf_wrong": 4,
+      "rbf_right_qsvm_wrong": 7,
+      "p_value": 0.548828125
+    },
+    "rbf_256d_reference": {
+      "gamma": 3.90625e-05,
+      "C": 100,
+      "val_acc": 0.9885714285714285,
+      "test_acc": 0.9853968253968254
+    }
+  },
+  "sweep": [
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.05,
+      "C": 0.1,
+      "val_acc": 0.9555555555555556,
+      "offdiag_mean": 0.9802129767615438,
+      "offdiag_std": 0.01085052105582188
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.05,
+      "C": 1,
+      "val_acc": 0.9752380952380952,
+      "offdiag_mean": 0.9802129767615438,
+      "offdiag_std": 0.01085052105582188
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.05,
+      "C": 10,
+      "val_acc": 0.9796825396825397,
+      "offdiag_mean": 0.9802129767615438,
+      "offdiag_std": 0.01085052105582188
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.05,
+      "C": 100,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.9802129767615438,
+      "offdiag_std": 0.01085052105582188
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.05,
+      "C": 1000,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.9802129767615438,
+      "offdiag_std": 0.01085052105582188
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.1,
+      "C": 0.1,
+      "val_acc": 0.9707936507936508,
+      "offdiag_mean": 0.923603420579585,
+      "offdiag_std": 0.04072411438996119
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.1,
+      "C": 1,
+      "val_acc": 0.979047619047619,
+      "offdiag_mean": 0.923603420579585,
+      "offdiag_std": 0.04072411438996119
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.1,
+      "C": 10,
+      "val_acc": 0.9815873015873016,
+      "offdiag_mean": 0.923603420579585,
+      "offdiag_std": 0.04072411438996119
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.1,
+      "C": 100,
+      "val_acc": 0.9834920634920635,
+      "offdiag_mean": 0.923603420579585,
+      "offdiag_std": 0.04072411438996119
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.1,
+      "C": 1000,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.923603420579585,
+      "offdiag_std": 0.04072411438996119
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.2,
+      "C": 0.1,
+      "val_acc": 0.9771428571428571,
+      "offdiag_mean": 0.7340105847019158,
+      "offdiag_std": 0.12572087709894833
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.2,
+      "C": 1,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.7340105847019158,
+      "offdiag_std": 0.12572087709894833
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.2,
+      "C": 10,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.7340105847019158,
+      "offdiag_std": 0.12572087709894833
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.2,
+      "C": 100,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.7340105847019158,
+      "offdiag_std": 0.12572087709894833
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.2,
+      "C": 1000,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.7340105847019158,
+      "offdiag_std": 0.12572087709894833
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.3,
+      "C": 0.1,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.515747873878328,
+      "offdiag_std": 0.1905618009689015
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.3,
+      "C": 1,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.515747873878328,
+      "offdiag_std": 0.1905618009689015
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.3,
+      "C": 10,
+      "val_acc": 0.9834920634920635,
+      "offdiag_mean": 0.515747873878328,
+      "offdiag_std": 0.1905618009689015
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.3,
+      "C": 100,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.515747873878328,
+      "offdiag_std": 0.1905618009689015
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.3,
+      "C": 1000,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.515747873878328,
+      "offdiag_std": 0.1905618009689015
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.5,
+      "C": 0.1,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.21026394072660692,
+      "offdiag_std": 0.20146216947256068
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.5,
+      "C": 1,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.21026394072660692,
+      "offdiag_std": 0.20146216947256068
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.5,
+      "C": 10,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.21026394072660692,
+      "offdiag_std": 0.20146216947256068
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.5,
+      "C": 100,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.21026394072660692,
+      "offdiag_std": 0.20146216947256068
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.5,
+      "C": 1000,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.21026394072660692,
+      "offdiag_std": 0.20146216947256068
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.75,
+      "C": 0.1,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.07471363448165849,
+      "offdiag_std": 0.14438355189258215
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.75,
+      "C": 1,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.07471363448165849,
+      "offdiag_std": 0.14438355189258215
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.75,
+      "C": 10,
+      "val_acc": 0.986031746031746,
+      "offdiag_mean": 0.07471363448165849,
+      "offdiag_std": 0.14438355189258215
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.75,
+      "C": 100,
+      "val_acc": 0.9784126984126984,
+      "offdiag_mean": 0.07471363448165849,
+      "offdiag_std": 0.14438355189258215
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 0.75,
+      "C": 1000,
+      "val_acc": 0.9784126984126984,
+      "offdiag_mean": 0.07471363448165849,
+      "offdiag_std": 0.14438355189258215
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 1.0,
+      "C": 0.1,
+      "val_acc": 0.9796825396825397,
+      "offdiag_mean": 0.03534558375004519,
+      "offdiag_std": 0.10125260283654774
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 1.0,
+      "C": 1,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.03534558375004519,
+      "offdiag_std": 0.10125260283654774
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 1.0,
+      "C": 10,
+      "val_acc": 0.9815873015873016,
+      "offdiag_mean": 0.03534558375004519,
+      "offdiag_std": 0.10125260283654774
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 1.0,
+      "C": 100,
+      "val_acc": 0.9784126984126984,
+      "offdiag_mean": 0.03534558375004519,
+      "offdiag_std": 0.10125260283654774
+    },
+    {
+      "model": "qsvm",
+      "fmap": "ry",
+      "bandwidth": 1.0,
+      "C": 1000,
+      "val_acc": 0.9765079365079365,
+      "offdiag_mean": 0.03534558375004519,
+      "offdiag_std": 0.10125260283654774
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.05,
+      "C": 0.1,
+      "val_acc": 0.9644444444444444,
+      "offdiag_mean": 0.9611977677031442,
+      "offdiag_std": 0.02069577167737305
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.05,
+      "C": 1,
+      "val_acc": 0.9758730158730159,
+      "offdiag_mean": 0.9611977677031442,
+      "offdiag_std": 0.02069577167737305
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.05,
+      "C": 10,
+      "val_acc": 0.9809523809523809,
+      "offdiag_mean": 0.9611977677031442,
+      "offdiag_std": 0.02069577167737305
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.05,
+      "C": 100,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.9611977677031442,
+      "offdiag_std": 0.02069577167737305
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.05,
+      "C": 1000,
+      "val_acc": 0.9809523809523809,
+      "offdiag_mean": 0.9611977677031442,
+      "offdiag_std": 0.02069577167737305
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.1,
+      "C": 0.1,
+      "val_acc": 0.9746031746031746,
+      "offdiag_mean": 0.8578987200211203,
+      "offdiag_std": 0.06911256235352824
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.1,
+      "C": 1,
+      "val_acc": 0.9815873015873016,
+      "offdiag_mean": 0.8578987200211203,
+      "offdiag_std": 0.06911256235352824
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.1,
+      "C": 10,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.8578987200211203,
+      "offdiag_std": 0.06911256235352824
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.1,
+      "C": 100,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.8578987200211203,
+      "offdiag_std": 0.06911256235352824
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.1,
+      "C": 1000,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.8578987200211203,
+      "offdiag_std": 0.06911256235352824
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.2,
+      "C": 0.1,
+      "val_acc": 0.9809523809523809,
+      "offdiag_mean": 0.5796744625136784,
+      "offdiag_std": 0.1545868338192952
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.2,
+      "C": 1,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.5796744625136784,
+      "offdiag_std": 0.1545868338192952
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.2,
+      "C": 10,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.5796744625136784,
+      "offdiag_std": 0.1545868338192952
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.2,
+      "C": 100,
+      "val_acc": 0.9866666666666667,
+      "offdiag_mean": 0.5796744625136784,
+      "offdiag_std": 0.1545868338192952
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.2,
+      "C": 1000,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.5796744625136784,
+      "offdiag_std": 0.1545868338192952
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.3,
+      "C": 0.1,
+      "val_acc": 0.9809523809523809,
+      "offdiag_mean": 0.3454480461798169,
+      "offdiag_std": 0.1772293864830501
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.3,
+      "C": 1,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.3454480461798169,
+      "offdiag_std": 0.1772293864830501
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.3,
+      "C": 10,
+      "val_acc": 0.9853968253968254,
+      "offdiag_mean": 0.3454480461798169,
+      "offdiag_std": 0.1772293864830501
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.3,
+      "C": 100,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.3454480461798169,
+      "offdiag_std": 0.1772293864830501
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.3,
+      "C": 1000,
+      "val_acc": 0.9771428571428571,
+      "offdiag_mean": 0.3454480461798169,
+      "offdiag_std": 0.1772293864830501
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.5,
+      "C": 0.1,
+      "val_acc": 0.9676190476190476,
+      "offdiag_mean": 0.09436740764879717,
+      "offdiag_std": 0.11825527338926724
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.5,
+      "C": 1,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.09436740764879717,
+      "offdiag_std": 0.11825527338926724
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.5,
+      "C": 10,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.09436740764879717,
+      "offdiag_std": 0.11825527338926724
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.5,
+      "C": 100,
+      "val_acc": 0.979047619047619,
+      "offdiag_mean": 0.09436740764879717,
+      "offdiag_std": 0.11825527338926724
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.5,
+      "C": 1000,
+      "val_acc": 0.9796825396825397,
+      "offdiag_mean": 0.09436740764879717,
+      "offdiag_std": 0.11825527338926724
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.75,
+      "C": 0.1,
+      "val_acc": 0.9282539682539682,
+      "offdiag_mean": 0.024844328407816117,
+      "offdiag_std": 0.05197161546945204
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.75,
+      "C": 1,
+      "val_acc": 0.9619047619047619,
+      "offdiag_mean": 0.024844328407816117,
+      "offdiag_std": 0.05197161546945204
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.75,
+      "C": 10,
+      "val_acc": 0.9587301587301588,
+      "offdiag_mean": 0.024844328407816117,
+      "offdiag_std": 0.05197161546945204
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.75,
+      "C": 100,
+      "val_acc": 0.9580952380952381,
+      "offdiag_mean": 0.024844328407816117,
+      "offdiag_std": 0.05197161546945204
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 0.75,
+      "C": 1000,
+      "val_acc": 0.9580952380952381,
+      "offdiag_mean": 0.024844328407816117,
+      "offdiag_std": 0.05197161546945204
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 1.0,
+      "C": 0.1,
+      "val_acc": 0.8076190476190476,
+      "offdiag_mean": 0.010931891274344982,
+      "offdiag_std": 0.025478589439895456
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 1.0,
+      "C": 1,
+      "val_acc": 0.8901587301587301,
+      "offdiag_mean": 0.010931891274344982,
+      "offdiag_std": 0.025478589439895456
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 1.0,
+      "C": 10,
+      "val_acc": 0.8863492063492063,
+      "offdiag_mean": 0.010931891274344982,
+      "offdiag_std": 0.025478589439895456
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 1.0,
+      "C": 100,
+      "val_acc": 0.8863492063492063,
+      "offdiag_mean": 0.010931891274344982,
+      "offdiag_std": 0.025478589439895456
+    },
+    {
+      "model": "qsvm",
+      "fmap": "zz",
+      "bandwidth": 1.0,
+      "C": 1000,
+      "val_acc": 0.8863492063492063,
+      "offdiag_mean": 0.010931891274344982,
+      "offdiag_std": 0.025478589439895456
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00125,
+      "C": 0.1,
+      "val_acc": 0.9555555555555556,
+      "offdiag_mean": 0.980255336021047,
+      "offdiag_std": 0.010743262638856912
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00125,
+      "C": 1,
+      "val_acc": 0.9752380952380952,
+      "offdiag_mean": 0.980255336021047,
+      "offdiag_std": 0.010743262638856912
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00125,
+      "C": 10,
+      "val_acc": 0.979047619047619,
+      "offdiag_mean": 0.980255336021047,
+      "offdiag_std": 0.010743262638856912
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00125,
+      "C": 100,
+      "val_acc": 0.9784126984126984,
+      "offdiag_mean": 0.980255336021047,
+      "offdiag_std": 0.010743262638856912
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00125,
+      "C": 1000,
+      "val_acc": 0.9853968253968254,
+      "offdiag_mean": 0.980255336021047,
+      "offdiag_std": 0.010743262638856912
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00375,
+      "C": 0.1,
+      "val_acc": 0.9663492063492064,
+      "offdiag_mean": 0.9422660089927576,
+      "offdiag_std": 0.030633475403121096
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00375,
+      "C": 1,
+      "val_acc": 0.9777777777777777,
+      "offdiag_mean": 0.9422660089927576,
+      "offdiag_std": 0.030633475403121096
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00375,
+      "C": 10,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.9422660089927576,
+      "offdiag_std": 0.030633475403121096
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00375,
+      "C": 100,
+      "val_acc": 0.9822222222222222,
+      "offdiag_mean": 0.9422660089927576,
+      "offdiag_std": 0.030633475403121096
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.00375,
+      "C": 1000,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.9422660089927576,
+      "offdiag_std": 0.030633475403121096
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0125,
+      "C": 0.1,
+      "val_acc": 0.9746031746031746,
+      "offdiag_mean": 0.8235116984741345,
+      "offdiag_std": 0.08618141871379134
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0125,
+      "C": 1,
+      "val_acc": 0.9809523809523809,
+      "offdiag_mean": 0.8235116984741345,
+      "offdiag_std": 0.08618141871379134
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0125,
+      "C": 10,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.8235116984741345,
+      "offdiag_std": 0.08618141871379134
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0125,
+      "C": 100,
+      "val_acc": 0.9828571428571429,
+      "offdiag_mean": 0.8235116984741345,
+      "offdiag_std": 0.08618141871379134
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0125,
+      "C": 1000,
+      "val_acc": 0.9853968253968254,
+      "offdiag_mean": 0.8235116984741345,
+      "offdiag_std": 0.08618141871379134
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0375,
+      "C": 0.1,
+      "val_acc": 0.9796825396825397,
+      "offdiag_mean": 0.5764430304643627,
+      "offdiag_std": 0.16875293579443734
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0375,
+      "C": 1,
+      "val_acc": 0.9834920634920635,
+      "offdiag_mean": 0.5764430304643627,
+      "offdiag_std": 0.16875293579443734
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0375,
+      "C": 10,
+      "val_acc": 0.9834920634920635,
+      "offdiag_mean": 0.5764430304643627,
+      "offdiag_std": 0.16875293579443734
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0375,
+      "C": 100,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.5764430304643627,
+      "offdiag_std": 0.16875293579443734
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.0375,
+      "C": 1000,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.5764430304643627,
+      "offdiag_std": 0.16875293579443734
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.125,
+      "C": 0.1,
+      "val_acc": 0.9815873015873016,
+      "offdiag_mean": 0.21350164073510094,
+      "offdiag_std": 0.19262312063740683
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.125,
+      "C": 1,
+      "val_acc": 0.9834920634920635,
+      "offdiag_mean": 0.21350164073510094,
+      "offdiag_std": 0.19262312063740683
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.125,
+      "C": 10,
+      "val_acc": 0.9873015873015873,
+      "offdiag_mean": 0.21350164073510094,
+      "offdiag_std": 0.19262312063740683
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.125,
+      "C": 100,
+      "val_acc": 0.9815873015873016,
+      "offdiag_mean": 0.21350164073510094,
+      "offdiag_std": 0.19262312063740683
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.125,
+      "C": 1000,
+      "val_acc": 0.9809523809523809,
+      "offdiag_mean": 0.21350164073510094,
+      "offdiag_std": 0.19262312063740683
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.375,
+      "C": 0.1,
+      "val_acc": 0.9815873015873016,
+      "offdiag_mean": 0.04458912804777092,
+      "offdiag_std": 0.11731420035615277
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.375,
+      "C": 1,
+      "val_acc": 0.9866666666666667,
+      "offdiag_mean": 0.04458912804777092,
+      "offdiag_std": 0.11731420035615277
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.375,
+      "C": 10,
+      "val_acc": 0.9841269841269841,
+      "offdiag_mean": 0.04458912804777092,
+      "offdiag_std": 0.11731420035615277
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.375,
+      "C": 100,
+      "val_acc": 0.979047619047619,
+      "offdiag_mean": 0.04458912804777092,
+      "offdiag_std": 0.11731420035615277
+    },
+    {
+      "model": "rbf",
+      "gamma": 0.375,
+      "C": 1000,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.04458912804777092,
+      "offdiag_std": 0.11731420035615277
+    },
+    {
+      "model": "rbf",
+      "gamma": 1.25,
+      "C": 0.1,
+      "val_acc": 0.9657142857142857,
+      "offdiag_mean": 0.0072578500521283725,
+      "offdiag_std": 0.04775946343875159
+    },
+    {
+      "model": "rbf",
+      "gamma": 1.25,
+      "C": 1,
+      "val_acc": 0.9847619047619047,
+      "offdiag_mean": 0.0072578500521283725,
+      "offdiag_std": 0.04775946343875159
+    },
+    {
+      "model": "rbf",
+      "gamma": 1.25,
+      "C": 10,
+      "val_acc": 0.9803174603174604,
+      "offdiag_mean": 0.0072578500521283725,
+      "offdiag_std": 0.04775946343875159
+    },
+    {
+      "model": "rbf",
+      "gamma": 1.25,
+      "C": 100,
+      "val_acc": 0.9796825396825397,
+      "offdiag_mean": 0.0072578500521283725,
+      "offdiag_std": 0.04775946343875159
+    },
+    {
+      "model": "rbf",
+      "gamma": 1.25,
+      "C": 1000,
+      "val_acc": 0.9796825396825397,
+      "offdiag_mean": 0.0072578500521283725,
+      "offdiag_std": 0.04775946343875159
+    }
+  ],
+  "lowdata": [
+    {
+      "frac": 0.01,
+      "draw": 0,
+      "n_train": 74,
+      "qsvm": {
+        "test_acc": 0.9726984126984127,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.1,
+          "C": 10,
+          "val_acc": 0.9784126984126984,
+          "offdiag_mean": 0.8566357059768144,
+          "offdiag_std": 0.07732685532288745
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.8566357059768144,
+          "offdiag_std": 0.07732685532288745
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9707936507936508,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0125,
+          "C": 10,
+          "val_acc": 0.9765079365079365,
+          "offdiag_mean": 0.8225447963534854,
+          "offdiag_std": 0.09402590009533643
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.8225447963534854,
+          "offdiag_std": 0.09402590009533643
+        }
+      }
+    },
+    {
+      "frac": 0.01,
+      "draw": 1,
+      "n_train": 74,
+      "qsvm": {
+        "test_acc": 0.9657142857142857,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.1,
+          "C": 10,
+          "val_acc": 0.9688888888888889,
+          "offdiag_mean": 0.9230019533880881,
+          "offdiag_std": 0.038995373879735805
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9230019533880881,
+          "offdiag_std": 0.038995373879735805
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9657142857142857,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.00375,
+          "C": 10,
+          "val_acc": 0.9676190476190476,
+          "offdiag_mean": 0.9414786878869882,
+          "offdiag_std": 0.030062668498824354
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9414786878869882,
+          "offdiag_std": 0.030062668498824354
+        }
+      }
+    },
+    {
+      "frac": 0.01,
+      "draw": 2,
+      "n_train": 74,
+      "qsvm": {
+        "test_acc": 0.9638095238095238,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.3,
+          "C": 10,
+          "val_acc": 0.9676190476190476,
+          "offdiag_mean": 0.5261163659460688,
+          "offdiag_std": 0.20064084584074796
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5261163659460688,
+          "offdiag_std": 0.20064084584074796
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9650793650793651,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 10,
+          "val_acc": 0.9682539682539683,
+          "offdiag_mean": 0.5831118475520176,
+          "offdiag_std": 0.18497222206782643
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5831118475520176,
+          "offdiag_std": 0.18497222206782643
+        }
+      }
+    },
+    {
+      "frac": 0.01,
+      "draw": 3,
+      "n_train": 74,
+      "qsvm": {
+        "test_acc": 0.9707936507936508,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.05,
+          "C": 100,
+          "val_acc": 0.9688888888888889,
+          "offdiag_mean": 0.9608114753233955,
+          "offdiag_std": 0.027137828188780588
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9608114753233955,
+          "offdiag_std": 0.027137828188780588
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9688888888888889,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.00375,
+          "C": 100,
+          "val_acc": 0.966984126984127,
+          "offdiag_mean": 0.9418697481954764,
+          "offdiag_std": 0.039563494780234056
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9418697481954764,
+          "offdiag_std": 0.039563494780234056
+        }
+      }
+    },
+    {
+      "frac": 0.01,
+      "draw": 4,
+      "n_train": 74,
+      "qsvm": {
+        "test_acc": 0.9625396825396826,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.05,
+          "C": 1000,
+          "val_acc": 0.9701587301587301,
+          "offdiag_mean": 0.9606780557407899,
+          "offdiag_std": 0.02174979103537082
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9606780557407899,
+          "offdiag_std": 0.02174979103537082
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9593650793650793,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.00375,
+          "C": 1000,
+          "val_acc": 0.9688888888888889,
+          "offdiag_mean": 0.941549275219317,
+          "offdiag_std": 0.032151650986643986
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.941549275219317,
+          "offdiag_std": 0.032151650986643986
+        }
+      }
+    },
+    {
+      "frac": 0.05,
+      "draw": 0,
+      "n_train": 368,
+      "qsvm": {
+        "test_acc": 0.9777777777777777,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.2,
+          "C": 10,
+          "val_acc": 0.9796825396825397,
+          "offdiag_mean": 0.579423715268662,
+          "offdiag_std": 0.15851897737608298
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.579423715268662,
+          "offdiag_std": 0.15851897737608298
+        }
+      },
+      "rbf": {
+        "test_acc": 0.979047619047619,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 10,
+          "val_acc": 0.9796825396825397,
+          "offdiag_mean": 0.21469766587501715,
+          "offdiag_std": 0.19363559380180834
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.21469766587501715,
+          "offdiag_std": 0.19363559380180834
+        }
+      }
+    },
+    {
+      "frac": 0.05,
+      "draw": 1,
+      "n_train": 368,
+      "qsvm": {
+        "test_acc": 0.9828571428571429,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.1,
+          "C": 100,
+          "val_acc": 0.979047619047619,
+          "offdiag_mean": 0.9231564302718251,
+          "offdiag_std": 0.04231139632595191
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9231564302718251,
+          "offdiag_std": 0.04231139632595191
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9822222222222222,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.00125,
+          "C": 1000,
+          "val_acc": 0.9796825396825397,
+          "offdiag_mean": 0.9802087804312068,
+          "offdiag_std": 0.011107321757505747
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9802087804312068,
+          "offdiag_std": 0.011107321757505747
+        }
+      }
+    },
+    {
+      "frac": 0.05,
+      "draw": 2,
+      "n_train": 368,
+      "qsvm": {
+        "test_acc": 0.9771428571428571,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.2,
+          "C": 1,
+          "val_acc": 0.9809523809523809,
+          "offdiag_mean": 0.5815434706282901,
+          "offdiag_std": 0.15572409595906264
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5815434706282901,
+          "offdiag_std": 0.15572409595906264
+        }
+      },
+      "rbf": {
+        "test_acc": 0.979047619047619,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 1,
+          "val_acc": 0.9815873015873016,
+          "offdiag_mean": 0.5768600998741694,
+          "offdiag_std": 0.16940900887503396
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5768600998741694,
+          "offdiag_std": 0.16940900887503396
+        }
+      }
+    },
+    {
+      "frac": 0.05,
+      "draw": 3,
+      "n_train": 368,
+      "qsvm": {
+        "test_acc": 0.9701587301587301,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.2,
+          "C": 100,
+          "val_acc": 0.9758730158730159,
+          "offdiag_mean": 0.5812440938452216,
+          "offdiag_std": 0.16948561382730923
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5812440938452216,
+          "offdiag_std": 0.16948561382730923
+        }
+      },
+      "rbf": {
+        "test_acc": 0.979047619047619,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 1,
+          "val_acc": 0.9758730158730159,
+          "offdiag_mean": 0.22472055267352092,
+          "offdiag_std": 0.20671077531677207
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.22472055267352092,
+          "offdiag_std": 0.20671077531677207
+        }
+      }
+    },
+    {
+      "frac": 0.05,
+      "draw": 4,
+      "n_train": 368,
+      "qsvm": {
+        "test_acc": 0.9822222222222222,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.05,
+          "C": 1000,
+          "val_acc": 0.9841269841269841,
+          "offdiag_mean": 0.9801446770230208,
+          "offdiag_std": 0.010423493161402796
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9801446770230208,
+          "offdiag_std": 0.010423493161402796
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9815873015873016,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 1,
+          "val_acc": 0.9841269841269841,
+          "offdiag_mean": 0.21107149373147513,
+          "offdiag_std": 0.1922224146900547
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.21107149373147513,
+          "offdiag_std": 0.1922224146900547
+        }
+      }
+    },
+    {
+      "frac": 0.1,
+      "draw": 0,
+      "n_train": 735,
+      "qsvm": {
+        "test_acc": 0.9796825396825397,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.2,
+          "C": 10,
+          "val_acc": 0.9822222222222222,
+          "offdiag_mean": 0.5786633463174247,
+          "offdiag_std": 0.15969955683385065
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5786633463174247,
+          "offdiag_std": 0.15969955683385065
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9784126984126984,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.375,
+          "C": 1,
+          "val_acc": 0.9822222222222222,
+          "offdiag_mean": 0.046455960357106287,
+          "offdiag_std": 0.12174946936705947
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.046455960357106287,
+          "offdiag_std": 0.12174946936705947
+        }
+      }
+    },
+    {
+      "frac": 0.1,
+      "draw": 1,
+      "n_train": 735,
+      "qsvm": {
+        "test_acc": 0.9803174603174604,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.3,
+          "C": 10,
+          "val_acc": 0.9784126984126984,
+          "offdiag_mean": 0.5157235026062941,
+          "offdiag_std": 0.19331175408368004
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5157235026062941,
+          "offdiag_std": 0.19331175408368004
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9765079365079365,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 1,
+          "val_acc": 0.9777777777777777,
+          "offdiag_mean": 0.5770680904934677,
+          "offdiag_std": 0.17131355907089832
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5770680904934677,
+          "offdiag_std": 0.17131355907089832
+        }
+      }
+    },
+    {
+      "frac": 0.1,
+      "draw": 2,
+      "n_train": 735,
+      "qsvm": {
+        "test_acc": 0.9777777777777777,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.5,
+          "C": 1,
+          "val_acc": 0.9784126984126984,
+          "offdiag_mean": 0.21083522285796846,
+          "offdiag_std": 0.20076854037703634
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.21083522285796846,
+          "offdiag_std": 0.20076854037703634
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9746031746031746,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 0.1,
+          "val_acc": 0.9784126984126984,
+          "offdiag_mean": 0.2127299758593513,
+          "offdiag_std": 0.19195216850050054
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.2127299758593513,
+          "offdiag_std": 0.19195216850050054
+        }
+      }
+    },
+    {
+      "frac": 0.1,
+      "draw": 3,
+      "n_train": 735,
+      "qsvm": {
+        "test_acc": 0.9796825396825397,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.2,
+          "C": 1,
+          "val_acc": 0.9803174603174604,
+          "offdiag_mean": 0.5793341638992514,
+          "offdiag_std": 0.16485938519882548
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5793341638992514,
+          "offdiag_std": 0.16485938519882548
+        }
+      },
+      "rbf": {
+        "test_acc": 0.979047619047619,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 10,
+          "val_acc": 0.9803174603174604,
+          "offdiag_mean": 0.5786285979616195,
+          "offdiag_std": 0.17594194214587744
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5786285979616195,
+          "offdiag_std": 0.17594194214587744
+        }
+      }
+    },
+    {
+      "frac": 0.1,
+      "draw": 4,
+      "n_train": 735,
+      "qsvm": {
+        "test_acc": 0.9834920634920635,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.05,
+          "C": 1000,
+          "val_acc": 0.9834920634920635,
+          "offdiag_mean": 0.9801849462433255,
+          "offdiag_std": 0.010576638998899898
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9801849462433255,
+          "offdiag_std": 0.010576638998899898
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9822222222222222,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.00125,
+          "C": 1000,
+          "val_acc": 0.9822222222222222,
+          "offdiag_mean": 0.9802282580582099,
+          "offdiag_std": 0.01047404581044433
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.9802282580582099,
+          "offdiag_std": 0.01047404581044433
+        }
+      }
+    },
+    {
+      "frac": 0.25,
+      "draw": 0,
+      "n_train": 1838,
+      "qsvm": {
+        "test_acc": 0.9777777777777777,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.5,
+          "C": 1,
+          "val_acc": 0.9822222222222222,
+          "offdiag_mean": 0.20922764721906098,
+          "offdiag_std": 0.20063401148261373
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.20922764721906098,
+          "offdiag_std": 0.20063401148261373
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9803174603174604,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 1,
+          "val_acc": 0.9822222222222222,
+          "offdiag_mean": 0.2122727486443575,
+          "offdiag_std": 0.19199917471392824
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.2122727486443575,
+          "offdiag_std": 0.19199917471392824
+        }
+      }
+    },
+    {
+      "frac": 0.25,
+      "draw": 1,
+      "n_train": 1838,
+      "qsvm": {
+        "test_acc": 0.9822222222222222,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.3,
+          "C": 10,
+          "val_acc": 0.9815873015873016,
+          "offdiag_mean": 0.5165983112499242,
+          "offdiag_std": 0.19256951680618536
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5165983112499242,
+          "offdiag_std": 0.19256951680618536
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9847619047619047,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 10,
+          "val_acc": 0.9809523809523809,
+          "offdiag_mean": 0.21600097859022033,
+          "offdiag_std": 0.1948193928924029
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.21600097859022033,
+          "offdiag_std": 0.1948193928924029
+        }
+      }
+    },
+    {
+      "frac": 0.25,
+      "draw": 2,
+      "n_train": 1838,
+      "qsvm": {
+        "test_acc": 0.9809523809523809,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.5,
+          "C": 1,
+          "val_acc": 0.9834920634920635,
+          "offdiag_mean": 0.20909219804793877,
+          "offdiag_std": 0.19999779993134362
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.20909219804793877,
+          "offdiag_std": 0.19999779993134362
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9822222222222222,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.375,
+          "C": 1,
+          "val_acc": 0.9828571428571429,
+          "offdiag_mean": 0.04366710286388649,
+          "offdiag_std": 0.11549491253618457
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.04366710286388649,
+          "offdiag_std": 0.11549491253618457
+        }
+      }
+    },
+    {
+      "frac": 0.25,
+      "draw": 3,
+      "n_train": 1838,
+      "qsvm": {
+        "test_acc": 0.9752380952380952,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.1,
+          "C": 1000,
+          "val_acc": 0.9834920634920635,
+          "offdiag_mean": 0.8577825505432244,
+          "offdiag_std": 0.06890533111236206
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.8577825505432244,
+          "offdiag_std": 0.06890533111236206
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9765079365079365,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0125,
+          "C": 1000,
+          "val_acc": 0.9841269841269841,
+          "offdiag_mean": 0.8234107482263638,
+          "offdiag_std": 0.0860457618465474
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.8234107482263638,
+          "offdiag_std": 0.0860457618465474
+        }
+      }
+    },
+    {
+      "frac": 0.25,
+      "draw": 4,
+      "n_train": 1838,
+      "qsvm": {
+        "test_acc": 0.9809523809523809,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.2,
+          "C": 10,
+          "val_acc": 0.9841269841269841,
+          "offdiag_mean": 0.5803289473211044,
+          "offdiag_std": 0.1550178228154275
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.5803289473211044,
+          "offdiag_std": 0.1550178228154275
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9809523809523809,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 10,
+          "val_acc": 0.9834920634920635,
+          "offdiag_mean": 0.576997813253679,
+          "offdiag_std": 0.16996143305778288
+        },
+        "train_kernel": {
+          "offdiag_mean": 0.576997813253679,
+          "offdiag_std": 0.16996143305778288
+        }
+      }
+    }
+  ],
+  "runtime_s": 568.2807564735413
+}

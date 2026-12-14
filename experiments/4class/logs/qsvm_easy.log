@@ -1,0 +1,47 @@
+easy ['Forest', 'Highway', 'Residential', 'SeaLake']: train 8050  val 1725  test 1725
+    qsvm ry b=0.05  best val 0.9977  offdiag 0.9802 ± 0.0111
+    qsvm ry b=0.1   best val 0.9983  offdiag 0.9235 ± 0.0414
+    qsvm ry b=0.2   best val 0.9971  offdiag 0.7334 ± 0.1255
+    qsvm ry b=0.3   best val 0.9983  offdiag 0.5140 ± 0.1900
+    qsvm ry b=0.5   best val 0.9977  offdiag 0.2078 ± 0.2080
+    qsvm ry b=0.75  best val 0.9971  offdiag 0.0784 ± 0.1596
+    qsvm ry b=1.0   best val 0.9971  offdiag 0.0430 ± 0.1197
+    qsvm zz b=0.05  best val 0.9977  offdiag 0.9612 ± 0.0211
+    qsvm zz b=0.1   best val 0.9977  offdiag 0.8582 ± 0.0696
+    qsvm zz b=0.2   best val 0.9983  offdiag 0.5822 ± 0.1576
+    qsvm zz b=0.3   best val 0.9977  offdiag 0.3514 ± 0.1914
+    qsvm zz b=0.5   best val 0.9965  offdiag 0.1068 ± 0.1414
+    qsvm zz b=0.75  best val 0.9936  offdiag 0.0347 ± 0.0736
+    qsvm zz b=1.0   best val 0.9774  offdiag 0.0152 ± 0.0425
+    rbf gamma=0.0013   best val 0.9977
+    rbf gamma=0.0037   best val 0.9983
+    rbf gamma=0.0125   best val 0.9977
+    rbf gamma=0.0375   best val 0.9983
+    rbf gamma=0.1250   best val 0.9983
+    rbf gamma=0.3750   best val 0.9971
+    rbf gamma=1.2500   best val 0.9959
+  qsvm: cfg={'fmap': 'ry', 'bandwidth': 0.3, 'C': 100, 'val_acc': 0.9982608695652174, 'offdiag_mean': 0.5140010689412485, 'offdiag_std': 0.19003893308788192}  TEST 0.9971 [0.9932, 0.9991]  nSV 85
+  rbf: cfg={'gamma': 0.125, 'C': 10, 'val_acc': 0.9982608695652174, 'offdiag_mean': 0.21429788951100304, 'offdiag_std': 0.2028252838533154}  TEST 0.9965 [0.9924, 0.9987]  nSV 169
+  McNemar: {'qsvm_right_rbf_wrong': 1, 'rbf_right_qsvm_wrong': 0, 'p_value': 1.0}
+  reference RBF SVM on all 256 features: TEST 0.9959
+  low-data 0.01 draw 0 (n=80): qsvm 0.9948  rbf 0.9959
+  low-data 0.01 draw 1 (n=80): qsvm 0.9930  rbf 0.9925
+  low-data 0.01 draw 2 (n=80): qsvm 0.9919  rbf 0.9925
+  low-data 0.01 draw 3 (n=80): qsvm 0.9983  rbf 0.9988
+  low-data 0.01 draw 4 (n=80): qsvm 0.9936  rbf 0.9942
+  low-data 0.05 draw 0 (n=402): qsvm 0.9971  rbf 0.9965
+  low-data 0.05 draw 1 (n=402): qsvm 0.9959  rbf 0.9959
+  low-data 0.05 draw 2 (n=402): qsvm 0.9959  rbf 0.9959
+  low-data 0.05 draw 3 (n=402): qsvm 0.9965  rbf 0.9959
+  low-data 0.05 draw 4 (n=402): qsvm 0.9965  rbf 0.9959
+  low-data 0.10 draw 0 (n=805): qsvm 0.9965  rbf 0.9965
+  low-data 0.10 draw 1 (n=805): qsvm 0.9971  rbf 0.9971
+  low-data 0.10 draw 2 (n=805): qsvm 0.9971  rbf 0.9971
+  low-data 0.10 draw 3 (n=805): qsvm 0.9954  rbf 0.9954
+  low-data 0.10 draw 4 (n=805): qsvm 0.9965  rbf 0.9965
+  low-data 0.25 draw 0 (n=2012): qsvm 0.9965  rbf 0.9965
+  low-data 0.25 draw 1 (n=2012): qsvm 0.9965  rbf 0.9965
+  low-data 0.25 draw 2 (n=2012): qsvm 0.9959  rbf 0.9965
+  low-data 0.25 draw 3 (n=2012): qsvm 0.9965  rbf 0.9965
+  low-data 0.25 draw 4 (n=2012): qsvm 0.9965  rbf 0.9954
+done in 627s
