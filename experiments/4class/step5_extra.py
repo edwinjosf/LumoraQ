@@ -246,10 +246,35 @@ def tenclass():
     save_json({'heads': rows, 'svm': svm, 'svm_tune_n': int(len(sub)), 'svm_sweep': sweep}, 'extra_tenclass.json')
 
 
+def tenclass_resample():
+    """10 classes, QSVM vs RBF SVM refit on 5 random stratified 80 % subsets of the training set."""
+    d = head_data(CLASSES, 'ten')
+    Ftr, ytr = d['Ftr'][0].numpy().astype(np.float64), d['ytr'].numpy()
+    Fva, yva = d['Fva'].numpy().astype(np.float64), d['yva'].numpy()
+    Fte, yte = d['Fte'].numpy().astype(np.float64), d['yte'].numpy()
+    rows = []
+    for r in range(5):
+        idx = Q.stratified(ytr, int(0.8 * len(ytr)), seed=500 + r)
+        Ztr, Zva, Zte = Q.reduce(Ftr[idx], Fva, Fte)
+        sub = Q.stratified(ytr[idx], 5000, seed=r)
+        best, _ = Q.tune(Ztr[sub], ytr[idx][sub], Zva, yva, lambda m: None)
+        rec = {'resample': r, 'n_train': int(len(idx))}
+        preds = {}
+        for m in ('qsvm', 'rbf'):
+            p, nsv, _ = Q.fit_eval(best[m], Ztr, ytr[idx], Zte, yte)
+            preds[m] = p
+            rec[m] = {'test_acc': float((p == yte).mean()), 'val_acc': best[m]['val_acc'], 'config': best[m], 'n_support': nsv}
+        rec['mcnemar'] = Q.mcnemar(preds['qsvm'], preds['rbf'], yte)
+        rows.append(rec)
+        log(f'  resample {r}: qsvm {rec["qsvm"]["test_acc"]:.4f}  rbf {rec["rbf"]["test_acc"]:.4f}  {rec["mcnemar"]}')
+        save_json({'rows': rows, 'note': '80% stratified train subsets; tuning on 5000 of them; same val/test'},
+                  'extra_tenclass_resample.json')
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     t0 = time.time()
     {'geodiff': geodiff, 'params': lambda: params(sys.argv[2]), 'noise': lambda: noise(sys.argv[2]),
      'noiseheads': lambda: noiseheads(sys.argv[2]),
-     'tenclass': tenclass}[cmd]()
+     'tenclass': tenclass, 'tenclass_resample': tenclass_resample}[cmd]()
     log(f'done in {time.time() - t0:.0f}s')

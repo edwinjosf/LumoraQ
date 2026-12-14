@@ -143,8 +143,8 @@ python make_qsvm_report.py
 ## Where could a quantum model still differ? (five extra tests)
 
 **Headline:** none of five targeted tests shows the quantum models ahead. The closest result is
-the 10-class QSVM (95.28 % vs 95.09 % for the RBF SVM, p = 0.057), which is not significant and is
-below the simple classical heads (95.6-95.7 %). In a re-creation of the Sebastianelli et al. (2022)
+the 10-class QSVM (95.28 % vs 95.09 % for the RBF SVM, p = 0.057), which is not significant, does not
+hold up on resampled training sets, and is below the simple classical heads (95.6-95.7 %). In a re-creation of the Sebastianelli et al. (2022)
 design, the classical layer beats the quantum circuit (88.4 % vs 79.9 %), the reverse of the
 published 83 % vs 92 %.
 
@@ -169,6 +169,10 @@ Notes:
   good as either middle block. One-layer VQCs are unstable (down to 71-77 % on some seeds).
 - **Test 3** flips labels to a random other class on the training set only. Validation and test
   labels stay clean. The QSVM and RBF SVM degrade slightly more (94.3 / 94.2 % at 40 %, 3 seeds).
+- **Test 4 follow-up:** refitting both SVMs on 5 random stratified 80 % subsets of the training set
+  gives QSVM 94.95 % vs RBF 94.98 % on average (QSVM ahead 2 times, tied once, behind twice; all
+  McNemar p >= 0.48; `results/extra_tenclass_resample.json`). The p = 0.057 edge on the full training
+  set does not hold up.
 - **Test 5** follows the paper's description: a small CNN, a 4-unit layer, a 4-qubit circuit
   (Hadamard + RY encoding, trainable RY, CNOTs between all pairs, trainable RY; 16 basis-state
   probabilities), and a 10-way output, compared with the circuit replaced by a 16-node layer.
