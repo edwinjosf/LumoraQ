@@ -1,0 +1,8 @@
+q_realamp    seed 0: params 26678  val 0.4788  TEST 0.4686  (176s)
+q_realamp    seed 1: params 26678  val 0.6338  TEST 0.6281  (181s)
+classical16  seed 0: params 26750  val 0.4521  TEST 0.4499  (181s)
+classical16  seed 1: params 26750  val 0.8032  TEST 0.7923  (191s)
+q_noent      seed 0: params 26670  val 0.2847  TEST 0.2817  (184s)
+q_noent      seed 1: params 26670  val 0.2830  TEST 0.2800  (176s)
+none         seed 0: params 26550  val 0.5064  TEST 0.5128  (182s)
+none         seed 1: params 26550  val 0.7081  TEST 0.6960  (189s)

@@ -1,0 +1,398 @@
+{
+  "subset": "hard",
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "vqc_config": {
+    "head": "quantum",
+    "ansatz": "basic",
+    "layers": 6,
+    "readout": "linear",
+    "lr": 0.01,
+    "val_acc": 0.9638095498085022
+  },
+  "rows": [
+    {
+      "rate": 0.0,
+      "seed": 0,
+      "actual_flipped": 0.0,
+      "vqc": {
+        "seed": 0,
+        "val_acc": 0.9650793671607971,
+        "test_acc": 0.9555555582046509,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 0,
+        "val_acc": 0.96317458152771,
+        "test_acc": 0.9561904668807983,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9517460317460318,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.75,
+          "C": 10,
+          "val_acc": 0.9631746031746031,
+          "offdiag_mean": 0.08774595395859484,
+          "offdiag_std": 0.1504397724169959
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9580952380952381,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 100,
+          "val_acc": 0.96,
+          "offdiag_mean": 0.5829106177695426,
+          "offdiag_std": 0.18222924755949924
+        }
+      }
+    },
+    {
+      "rate": 0.0,
+      "seed": 1,
+      "actual_flipped": 0.0,
+      "vqc": {
+        "seed": 1,
+        "val_acc": 0.9644444584846497,
+        "test_acc": 0.9536507725715637,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 1,
+        "val_acc": 0.9657142758369446,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9517460317460318,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.75,
+          "C": 10,
+          "val_acc": 0.9631746031746031,
+          "offdiag_mean": 0.08774595395859484,
+          "offdiag_std": 0.1504397724169959
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9580952380952381,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 100,
+          "val_acc": 0.96,
+          "offdiag_mean": 0.5829106177695426,
+          "offdiag_std": 0.18222924755949924
+        }
+      }
+    },
+    {
+      "rate": 0.0,
+      "seed": 2,
+      "actual_flipped": 0.0,
+      "vqc": {
+        "seed": 2,
+        "val_acc": 0.961904764175415,
+        "test_acc": 0.9593650698661804,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 2,
+        "val_acc": 0.96317458152771,
+        "test_acc": 0.9568253755569458,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9517460317460318,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.75,
+          "C": 10,
+          "val_acc": 0.9631746031746031,
+          "offdiag_mean": 0.08774595395859484,
+          "offdiag_std": 0.1504397724169959
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9580952380952381,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 100,
+          "val_acc": 0.96,
+          "offdiag_mean": 0.5829106177695426,
+          "offdiag_std": 0.18222924755949924
+        }
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 0,
+      "actual_flipped": 0.1951020359992981,
+      "vqc": {
+        "seed": 0,
+        "val_acc": 0.9638095498085022,
+        "test_acc": 0.954285740852356,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 0,
+        "val_acc": 0.9606349468231201,
+        "test_acc": 0.9561904668807983,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9492063492063492,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.5,
+          "C": 10,
+          "val_acc": 0.9593650793650793,
+          "offdiag_mean": 0.23030875678256535,
+          "offdiag_std": 0.21274461059437805
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9517460317460318,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 10,
+          "val_acc": 0.9587301587301588,
+          "offdiag_mean": 0.22759996513728942,
+          "offdiag_std": 0.20006715621492127
+        }
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 1,
+      "actual_flipped": 0.2034013569355011,
+      "vqc": {
+        "seed": 1,
+        "val_acc": 0.9644444584846497,
+        "test_acc": 0.9549206495285034,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 1,
+        "val_acc": 0.9612698554992676,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9466666666666667,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.5,
+          "C": 10,
+          "val_acc": 0.9625396825396826,
+          "offdiag_mean": 0.23030875678256535,
+          "offdiag_std": 0.21274461059437805
+        }
+      },
+      "rbf": {
+        "test_acc": 0.947936507936508,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.375,
+          "C": 1,
+          "val_acc": 0.9606349206349206,
+          "offdiag_mean": 0.04903959091105054,
+          "offdiag_std": 0.11410554120636714
+        }
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 2,
+      "actual_flipped": 0.1951020359992981,
+      "vqc": {
+        "seed": 2,
+        "val_acc": 0.9593650698661804,
+        "test_acc": 0.9593650698661804,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 2,
+        "val_acc": 0.9625396728515625,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9523809523809523,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.5,
+          "C": 10,
+          "val_acc": 0.9593650793650793,
+          "offdiag_mean": 0.23030875678256535,
+          "offdiag_std": 0.21274461059437805
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9504761904761905,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.375,
+          "C": 1,
+          "val_acc": 0.9587301587301588,
+          "offdiag_mean": 0.04903959091105054,
+          "offdiag_std": 0.11410554120636714
+        }
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 0,
+      "actual_flipped": 0.39836734533309937,
+      "vqc": {
+        "seed": 0,
+        "val_acc": 0.958730161190033,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 0,
+        "val_acc": 0.9555555582046509,
+        "test_acc": 0.9485714435577393,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9447619047619048,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.3,
+          "C": 100,
+          "val_acc": 0.9606349206349206,
+          "offdiag_mean": 0.5247492514665818,
+          "offdiag_std": 0.20822096335156348
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9441269841269841,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 100,
+          "val_acc": 0.9587301587301588,
+          "offdiag_mean": 0.5829106177695426,
+          "offdiag_std": 0.18222924755949924
+        }
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 1,
+      "actual_flipped": 0.39673468470573425,
+      "vqc": {
+        "seed": 1,
+        "val_acc": 0.9561904668807983,
+        "test_acc": 0.9415873289108276,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 1,
+        "val_acc": 0.9549206495285034,
+        "test_acc": 0.9498412609100342,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.9441269841269841,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.3,
+          "C": 100,
+          "val_acc": 0.9580952380952381,
+          "offdiag_mean": 0.5247492514665818,
+          "offdiag_std": 0.20822096335156348
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9403174603174603,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 10,
+          "val_acc": 0.9574603174603175,
+          "offdiag_mean": 0.22759996513728942,
+          "offdiag_std": 0.20006715621492127
+        }
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 2,
+      "actual_flipped": 0.4027210772037506,
+      "vqc": {
+        "seed": 2,
+        "val_acc": 0.9580952525138855,
+        "test_acc": 0.9504761695861816,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 2,
+        "val_acc": 0.9606349468231201,
+        "test_acc": 0.9536507725715637,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "qsvm": {
+        "test_acc": 0.940952380952381,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.2,
+          "C": 100,
+          "val_acc": 0.954920634920635,
+          "offdiag_mean": 0.7361898855227444,
+          "offdiag_std": 0.14135292969466523
+        }
+      },
+      "rbf": {
+        "test_acc": 0.9415873015873016,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0125,
+          "C": 1000,
+          "val_acc": 0.9568253968253968,
+          "offdiag_mean": 0.8247655288342414,
+          "offdiag_std": 0.09556523437208757
+        }
+      }
+    }
+  ],
+  "note": "labels flipped uniformly to another class on train only; val/test clean"
+}

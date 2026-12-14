@@ -116,8 +116,13 @@ def hadamard_all(psi):
     return p.reshape(N, DIM)
 
 
-def qkernel(SA, SB):
-    return np.abs(SA.conj() @ SB.T) ** 2
+def qkernel(SA, SB, chunk=2048):
+    """Fidelity kernel |<a|b>|^2, computed in row blocks so no full complex matrix is held."""
+    K = np.empty((len(SA), len(SB)))
+    SBT = SB.T
+    for i in range(0, len(SA), chunk):
+        K[i:i + chunk] = np.abs(SA[i:i + chunk].conj() @ SBT) ** 2
+    return K
 
 
 def rbf(A, B, gamma):
