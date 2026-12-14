@@ -191,6 +191,48 @@ python step6_sebastianelli.py 30 0 1 2
 python make_extra_report.py
 ```
 
+## Raw pixels, no CNN: the one setting where the VQC leads
+
+**Headline:** with no CNN, on 16 raw pixel values (greyscale, 4x4 pooled), an 8-qubit
+data re-uploading VQC (124 weights) reaches **50.98 ± 0.95 %** on the hard subset (5 seeds). The
+best weight-matched classical model reaches 49.54 ± 0.51 %, and plain MLPs of the same size reach
+47.4 %. The VQC is ahead of the best classical model on 5 of 5 seeds (+0.3 to +3.1 points, mean
++1.45; paired t-test p = 0.037). Full table: `results/rawpixels_summary.md`.
+
+| model | weights | test accuracy (5 seeds) |
+|---|---|---|
+| **8-qubit VQC, 3 re-uploading layers** | 124 | **50.98 ± 0.95** |
+| cos/sin features (frequency 1) -> 3 tanh -> 4 | 131 | 49.54 ± 0.51 |
+| cos/sin features (frequencies 1-3) -> 3 tanh -> 4 | 323 | 49.19 ± 1.50 |
+| cos/sin features (frequencies 1-3) -> 1 tanh -> 4 | 121 | 48.01 ± 0.47 |
+| MLP 16-6-4, ReLU | 130 | 47.45 ± 0.90 |
+| MLP 16-6-4, tanh | 130 | 47.39 ± 0.76 |
+
+**Setup.** Each pixel value (times a trainable per-pixel scale) is encoded as RY/RZ rotation angles,
+2 pixels per qubit, re-uploaded before each of 3 StronglyEntanglingLayers; then ⟨Z_i⟩ -> Linear(8, 4).
+The cos/sin models are the classical twins of that encoding: a re-uploading circuit computes a
+trigonometric polynomial of the scaled inputs (Schuld et al. 2021), and random-Fourier-feature models
+are the standard dequantization baseline (Sweke et al. 2025). Classical models were tuned on
+validation over 4 learning rates x 3 training lengths (25/100/300 epochs); the VQC over 2 learning
+rates at 100 epochs (each VQC run takes about 17 minutes), so the tuning budget favours the classical
+side. Code: `step7_rawpixels.py`, `step7b_rawpixels_classical.py`, `step7c_rawpixels_harmonics.py`,
+`make_rawpixels_report.py`.
+
+**How far this goes.**
+- It is a deliberately starved regime: 51 % with 25 % chance, versus about 95 % for a CNN on the
+  full images. It says something about very small models, not about practical EuroSAT classification.
+- This setting was tried after the other tests came out level. Across the 10 or so comparisons in
+  this report, one p = 0.037 would not survive a multiple-comparison correction. It needs
+  confirmation on a fresh setup (other subsets, other pixel sizes, more seeds) before it is claimed.
+- The best classical models were picked from a fixed set of architectures. A larger search could
+  close the gap, and the 2.6x larger classical model with the same frequencies already comes
+  within noise on some seeds (up to 51.1 %).
+- Simulation only, no shot or hardware noise.
+
+Fair wording: *in a low-capacity, raw-pixel regime, an 8-qubit re-uploading VQC outperformed every
+weight-matched classical model we tried, by about 1.5 points (5/5 seeds); this is preliminary and is
+not a quantum advantage.*
+
 ## Limits
 
 - CPU only (4 cores). Fine-tuned runs use 3 seeds; frozen runs use 5.
