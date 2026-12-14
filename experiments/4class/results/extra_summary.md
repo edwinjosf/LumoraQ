@@ -66,6 +66,15 @@ Heads only, all seeds pooled (seeds 0-2 from the table above plus seeds 3-9):
 
 QSVM vs RBF SVM, exact McNemar on the same 4,050 test images: QSVM-only correct 11, RBF-only correct 3, p = 0.057. Validation preferred the RBF SVM (95.31 vs 95.21).
 
+## 5. Re-creation of the Sebastianelli et al. 2022 design (30 epochs, with BatchNorm after the 4-unit layer; trained from scratch, 10 classes)
+
+| middle block | trainable params | test accuracy |
+|---|---|---|
+| 4-qubit RealAmplitudes-style circuit | 26686 | 79.85 ± 2.44 (n=3) |
+| classical 16-node layer (paper's "Classical v1") | 26758 | 88.37 ± 1.28 (n=3) |
+| 4-qubit circuit, no entanglement, no trainable gates | 26678 | 84.79 ± 1.92 (n=3) |
+| nothing (4 tanh units straight to output) | 26558 | 88.71 ± 0.54 (n=3) |
+
 ## 5. Re-creation of the Sebastianelli et al. 2022 design (15 epochs, no BatchNorm: unstable, shown for completeness; trained from scratch, 10 classes)
 
 | middle block | trainable params | test accuracy |
