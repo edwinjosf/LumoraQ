@@ -1,0 +1,146 @@
+{
+  "subset": "hard",
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "rows": [
+    {
+      "kind": "harm_h1",
+      "seed": 0,
+      "lr": 0.03,
+      "epochs": 300,
+      "val_acc": 0.5111111402511597,
+      "test_acc": 0.48444443941116333,
+      "params": 121
+    },
+    {
+      "kind": "harm_h1",
+      "seed": 1,
+      "lr": 0.01,
+      "epochs": 300,
+      "val_acc": 0.5123809576034546,
+      "test_acc": 0.4793650805950165,
+      "params": 121
+    },
+    {
+      "kind": "harm_h1",
+      "seed": 2,
+      "lr": 0.01,
+      "epochs": 300,
+      "val_acc": 0.5117460489273071,
+      "test_acc": 0.48571428656578064,
+      "params": 121
+    },
+    {
+      "kind": "harm_h1",
+      "seed": 3,
+      "lr": 0.03,
+      "epochs": 25,
+      "val_acc": 0.5142857432365417,
+      "test_acc": 0.47238096594810486,
+      "params": 121
+    },
+    {
+      "kind": "harm_h1",
+      "seed": 4,
+      "lr": 0.03,
+      "epochs": 300,
+      "val_acc": 0.5123809576034546,
+      "test_acc": 0.478730171918869,
+      "params": 121
+    },
+    {
+      "kind": "harm_h3",
+      "seed": 0,
+      "lr": 0.1,
+      "epochs": 25,
+      "val_acc": 0.5307936668395996,
+      "test_acc": 0.4895237982273102,
+      "params": 323
+    },
+    {
+      "kind": "harm_h3",
+      "seed": 1,
+      "lr": 0.01,
+      "epochs": 25,
+      "val_acc": 0.5168253779411316,
+      "test_acc": 0.46793651580810547,
+      "params": 323
+    },
+    {
+      "kind": "harm_h3",
+      "seed": 2,
+      "lr": 0.1,
+      "epochs": 100,
+      "val_acc": 0.5371428728103638,
+      "test_acc": 0.5111111402511597,
+      "params": 323
+    },
+    {
+      "kind": "harm_h3",
+      "seed": 3,
+      "lr": 0.1,
+      "epochs": 100,
+      "val_acc": 0.5358729958534241,
+      "test_acc": 0.5041269659996033,
+      "params": 323
+    },
+    {
+      "kind": "harm_h3",
+      "seed": 4,
+      "lr": 0.3,
+      "epochs": 100,
+      "val_acc": 0.532698392868042,
+      "test_acc": 0.48698413372039795,
+      "params": 323
+    },
+    {
+      "kind": "harm_lin",
+      "seed": 0,
+      "lr": 0.1,
+      "epochs": 300,
+      "val_acc": 0.48126983642578125,
+      "test_acc": 0.4457142949104309,
+      "params": 404
+    },
+    {
+      "kind": "harm_lin",
+      "seed": 1,
+      "lr": 0.1,
+      "epochs": 100,
+      "val_acc": 0.48698413372039795,
+      "test_acc": 0.4355555474758148,
+      "params": 404
+    },
+    {
+      "kind": "harm_lin",
+      "seed": 2,
+      "lr": 0.03,
+      "epochs": 100,
+      "val_acc": 0.4888888895511627,
+      "test_acc": 0.44507935643196106,
+      "params": 404
+    },
+    {
+      "kind": "harm_lin",
+      "seed": 3,
+      "lr": 0.1,
+      "epochs": 100,
+      "val_acc": 0.49587300419807434,
+      "test_acc": 0.4444444477558136,
+      "params": 404
+    },
+    {
+      "kind": "harm_lin",
+      "seed": 4,
+      "lr": 0.1,
+      "epochs": 25,
+      "val_acc": 0.49015873670578003,
+      "test_acc": 0.4476190507411957,
+      "params": 404
+    }
+  ]
+}
