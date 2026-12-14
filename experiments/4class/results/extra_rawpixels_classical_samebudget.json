@@ -1,0 +1,53 @@
+{
+  "note": "same tuning budget as the VQC: 25 epochs, lr in {1e-2, 3e-2}",
+  "rows": [
+    {
+      "kind": "fourier",
+      "seed": 0,
+      "lr": 0.01,
+      "epochs": 25,
+      "val_acc": 0.5015873312950134,
+      "test_acc": 0.4577777683734894
+    },
+    {
+      "kind": "fourier",
+      "seed": 1,
+      "lr": 0.03,
+      "epochs": 25,
+      "val_acc": 0.49841269850730896,
+      "test_acc": 0.49015873670578003
+    },
+    {
+      "kind": "fourier",
+      "seed": 2,
+      "lr": 0.01,
+      "epochs": 25,
+      "val_acc": 0.5041269659996033,
+      "test_acc": 0.4965079426765442
+    },
+    {
+      "kind": "mlp_relu",
+      "seed": 0,
+      "lr": 0.03,
+      "epochs": 25,
+      "val_acc": 0.5187301635742188,
+      "test_acc": 0.48825398087501526
+    },
+    {
+      "kind": "mlp_relu",
+      "seed": 1,
+      "lr": 0.03,
+      "epochs": 25,
+      "val_acc": 0.5180952548980713,
+      "test_acc": 0.4749206304550171
+    },
+    {
+      "kind": "mlp_relu",
+      "seed": 2,
+      "lr": 0.01,
+      "epochs": 25,
+      "val_acc": 0.5174603462219238,
+      "test_acc": 0.4850793778896332
+    }
+  ]
+}
