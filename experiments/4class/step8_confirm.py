@@ -9,7 +9,7 @@ For each job:
     validation only, then evaluated once on test.
 Results: results/confirm/<config>_s<seed>.json
 
-usage: python step8_confirm.py <config>[,<config>...] <seed_from> <seed_to> [workers]
+usage: python step8_confirm.py <config>[,<config>...] <seed_from> <seed_to> [shard/n_shards]
 configs: hard4 hard6 hard8 median4 easy4 randA4 randB4
 """
 import json
@@ -248,22 +248,13 @@ def run_job(cfg, seed):
     return path
 
 
-def _star(a):
-    return run_job(*a)
-
-
 if __name__ == '__main__':
+    # Run one shard per core as separate processes, each pinned to its own core (see run_confirm.sh):
+    # forked or unpinned single-thread torch workers slowed down 20-60x on the 4-core sandbox.
     cfgs = sys.argv[1].split(',')
     s0, s1 = int(sys.argv[2]), int(sys.argv[3])
-    workers = int(sys.argv[4]) if len(sys.argv) > 4 else 4
-    for c in cfgs:                       # build feature caches once, before forking
-        features(CONFIGS[c][1])
+    k, W = map(int, (sys.argv[4] if len(sys.argv) > 4 else '0/1').split('/'))
+    torch.set_num_threads(1)
     jobs = [(c, s) for s in range(s0, s1 + 1) for c in cfgs]
-    if workers == 1:
-        for j in jobs:
-            run_job(*j)
-    else:
-        import multiprocessing as mp
-        with mp.get_context('fork').Pool(workers, maxtasksperchild=1) as pool:
-            for _ in pool.imap_unordered(_star, jobs):
-                pass
+    for j in jobs[k::W]:
+        run_job(*j)
