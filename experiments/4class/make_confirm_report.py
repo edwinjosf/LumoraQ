@@ -205,9 +205,10 @@ def main():
         L.append(f"| {c} | " + ' | '.join(f"{a['per_model'][k].mean():.2f} ± {a['per_model'][k].std(ddof=1):.2f}" for k in ['vqc'] + MATCHED + REFS) + ' |')
     L += ['', 'Weights per model: ' + '; '.join(
         f"{c}: " + ', '.join(f"{k} {res[c]['params'][k]}" for k in ['vqc'] + MATCHED + ['mlp64_relu']) for c in ORDER if c in res), '']
-    nzp = os.path.join(OUT, 'noise_hard4.json')
-    if os.path.exists(nzp):
-        nz = json.load(open(nzp))
+    parts = sorted(glob.glob(os.path.join(OUT, 'noise_hard4*.json')))
+    if parts:
+        nz = json.load(open(parts[0]))
+        nz['rows'] = sorted((r for p in parts for r in json.load(open(p))['rows']), key=lambda r: r['seed'])
         rows, dp = nz['rows'], nz['device']
         L += ['## Under IBM noise (hard 4x4, descriptive)', '',
               f"Noise model from the {dp['backend']} calibration snapshot for the physical qubits the transpiler picks "

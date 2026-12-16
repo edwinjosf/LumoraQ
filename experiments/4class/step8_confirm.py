@@ -255,6 +255,7 @@ if __name__ == '__main__':
     s0, s1 = int(sys.argv[2]), int(sys.argv[3])
     k, W = map(int, (sys.argv[4] if len(sys.argv) > 4 else '0/1').split('/'))
     torch.set_num_threads(1)
-    jobs = [(c, s) for s in range(s0, s1 + 1) for c in cfgs]
+    jobs = [(c, s) for s in range(s0, s1 + 1) for c in cfgs
+            if not os.path.exists(os.path.join(OUT, f'{c}_s{s}.json'))]   # resumable
     for j in jobs[k::W]:
         run_job(*j)

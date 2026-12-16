@@ -22,7 +22,7 @@ heavy-hex, so the transpiled circuit touches 12 physical qubits (60 CZ for 24 CN
 shot noise only (no device noise), a per-qubit readout rescaling of <Z_i>, and a per-qubit
 gain correction of <Z_i> fitted on 200 validation images (as a calibration run would).
 
-usage: python step8_noise.py <cfg> [shots]
+usage: [SHARD=k/W] python step8_noise.py <cfg> [shots]   (run_noise.sh runs one pinned shard per core)
 """
 import json
 import os
@@ -152,6 +152,9 @@ def main(cfg, shots=4096):
     wdir = os.path.join(OUT, 'vqc_weights')
     seeds = sorted(int(f.split('_s')[1][:-3]) for f in os.listdir(wdir) if f.startswith(cfg + '_s'))
     lim = int(os.environ.get('LIMIT', 0))      # smoke tests only
+    k, W = map(int, os.environ.get('SHARD', '0/1').split('/'))
+    seeds = seeds[k::W]
+    tag = '' if W == 1 else f'_part{k}'
     for seed in seeds:
         t0 = time.time()
         (_, _), (Xva, _), (Xte, yte) = job_data(subset, size, seed)
@@ -201,7 +204,7 @@ def main(cfg, shots=4096):
         print(f"  seed {seed}: " + '  '.join(f"{k} {v*100:.2f}" if k.startswith('acc') else f"{k} {v:.2f}"
                                              for k, v in row.items() if k != 'seed') + f"  ({time.time()-t0:.0f}s)", flush=True)
         if not lim:
-            json.dump(info, open(os.path.join(OUT, f'noise_{cfg}.json'), 'w'), indent=1)
+            json.dump(info, open(os.path.join(OUT, f'noise_{cfg}{tag}.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
