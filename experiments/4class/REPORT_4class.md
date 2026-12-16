@@ -229,9 +229,58 @@ side. Code: `step7_rawpixels.py`, `step7b_rawpixels_classical.py`, `step7c_rawpi
   within noise on some seeds (up to 51.1 %).
 - Simulation only, no shot or hardware noise.
 
-Fair wording: *in a low-capacity, raw-pixel regime, an 8-qubit re-uploading VQC outperformed every
+**Update: not confirmed by the step-8 study below.**
+
+Fair wording at the time: *in a low-capacity, raw-pixel regime, an 8-qubit re-uploading VQC outperformed every
 weight-matched classical model we tried, by about 1.5 points (5/5 seeds); this is preliminary and is
 not a quantum advantage.*
+
+## Confirmation study (step 8): the raw-pixel lead does not survive
+
+**Headline:** the step-7 lead was not confirmed. In a pre-registered test (protocol in
+`PREREGISTRATION_step8.md`, committed before any run) on 20 fresh seeds of the hard subset at 4x4,
+the VQC scored **51.66 ± 0.98 %** and the best weight-matched classical model **51.68 ± 1.04 %**:
+difference -0.02 points (95 % CI -0.51 to +0.43), VQC ahead on 11/20 seeds, Wilcoxon p = 0.75.
+Full tables: `results/confirm/confirm_summary.md`.
+
+**Why step 7 saw a lead.** Step 7 compared the VQC with MLPs and cos/sin networks only. The VQC still
+beats those by about 3 points (48.5 / 48.5 / 47.8 %). A small CNN with the same number of weights
+(conv 3x3 -> ReLU -> 2x2 pool -> linear, 134 weights) ties it exactly, and validation picks the CNN as
+the comparator on all 20 seeds. Larger classical models do better than the VQC: RBF SVM 53.2 %,
+MLP with 64 hidden units 53.8 %.
+
+**Everywhere else the VQC is behind** (10 seeds each, Holm-corrected over 6 tests):
+
+| setting | VQC | best matched classical | difference [95 % CI] | Holm p |
+|---|---|---|---|---|
+| hard 4x4 (primary, 20 seeds) | 51.66 | 51.68 | -0.02 [-0.51, +0.43] | 0.75 (unadjusted) |
+| hard 6x6 | 50.76 | 52.13 | -1.37 [-2.43, -0.30] | 0.065 |
+| hard 8x8 | 49.43 | 57.51 | -8.08 [-8.97, -7.22] | 0.012 |
+| median 4x4 | 66.35 | 69.07 | -2.72 [-3.58, -1.96] | 0.012 |
+| easy 4x4 | 69.50 | 77.91 | -8.41 [-9.45, -7.48] | 0.016 |
+| randA 4x4 | 68.23 | 72.95 | -4.73 [-5.42, -4.09] | 0.016 |
+| randB 4x4 | 65.95 | 70.96 | -5.00 [-5.33, -4.68] | 0.016 |
+
+The VQC gets *worse* with more pixels (51.7 -> 50.8 -> 49.4 %) while the CNN gets better
+(51.7 -> 52.1 -> 57.5 %): 8 qubits are a hard bottleneck, and the edge, if any, sits only at the
+smallest input on one subset.
+
+**Under IBM noise** (ibm_kingston calibration noise model, 4096 shots; details in the summary): the
+20 trained VQCs fall from 51.7 % to 38.6 % (and to 29.0 % with errors doubled, which is what our real
+Kingston/Fez runs suggest). Rescaling each <Z_i> by a gain factor measured on 200 validation images
+recovers 51.0 % (48.9 % at 2x). So the VQC could run on hardware with a calibration step, but it
+would then sit slightly below the classical model it tied in simulation.
+
+**Setup.** Exact state-vector simulation in `qsim.py` (same circuit as step 7, checked against
+PennyLane to 1e-7, about 5x faster), so 20 seeds became affordable. Per seed, train/val are re-drawn
+from the pooled train+val images; the test split is fixed. All models are tuned on validation only;
+classical models get 4x the VQC's tuning budget. Code: `step8_confirm.py`, `step8_noise.py`,
+`run_confirm.sh`, `run_noise.sh`, `make_confirm_report.py`.
+
+Fair wording: *a pre-registered 20-seed test found no difference between the 8-qubit re-uploading
+VQC and a weight-matched small CNN on 4x4 raw pixels (p = 0.75); on larger inputs and other class
+subsets the VQC is significantly behind. The earlier +1.45-point lead came from weak classical
+baselines.*
 
 ## Limits
 
