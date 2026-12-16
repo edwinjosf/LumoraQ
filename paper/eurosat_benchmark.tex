@@ -1,0 +1,164 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\tabcolsep}{4pt}
+\input{numbers.tex}
+
+\title{\Large\bfseries Quantum Classifiers on EuroSAT Match, but Do Not Beat,\\ Fairly Tuned Classical Baselines}
+\author{Sai Raghavendra Kunchala \and Edwin Joseph Jayan\\[2pt]
+\normalsize Amrita}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hybrid quantum--classical classifiers are often reported to outperform classical models on satellite imagery, usually against small, untuned or differently trained baselines. We re-examine this claim on EuroSAT under a leak-free protocol: one seeded split, train-only augmentation, a frozen backbone held in evaluation mode, matched and equally tuned classical counterparts, multiple seeds and paired significance tests. An 8-qubit variational quantum classifier (VQC) head and an 8-qubit fidelity-kernel support vector machine (QSVM) reach \VQCeM\% and 99.71\% on an easy 4-class subset, against \CLeM\% and 99.65\% for classical models of the same size; no difference on easy, median or hard subsets is significant. Across seven targeted tests (few labels, parameter count, label noise, all 10 classes, kernel geometry and tiny models on raw pixels) no quantum model beats its matched classical counterpart. The one apparent lead, on raw pixels, disappeared in a pre-registered 20-seed confirmation (VQC 51.66\% vs.\ weight-matched CNN 51.68\%, Wilcoxon $p=0.75$). Re-creating the design of a widely cited study that reported a 9-point quantum gain on EuroSAT, the classical layer beats the quantum circuit by 8.5 points. We conclude that, at this scale and on this data, quantum classifiers match classical baselines at best, and we release the protocol as a benchmark.
+\end{abstract}
+
+\section{Introduction}
+Quantum machine learning (QML) on classical data is frequently motivated by claims of higher accuracy, fewer parameters or better behaviour with few labels. Remote sensing has become a common showcase, with EuroSAT~\cite{helber2019} the most used dataset. A widely cited study~\cite{sebastianelli2022} reported 92\% on 10-class EuroSAT for a hybrid network with a 4-qubit circuit, against 82--83\% when the circuit was replaced by a 16-node dense layer.
+
+Independent benchmarking paints a different picture: once baselines are tuned with the same care, classical models usually match or beat quantum classifiers on classical data~\cite{bowles2024}. Theory points the same way. A quantum kernel can only outperform classical kernels where their geometries differ strongly on the data~\cite{huang2021}; angle-encoded circuits compute truncated Fourier series that classical feature models can also represent~\cite{schuld2021,sweke2025}; and circuits that train well tend to be classically simulable~\cite{cerezo2023}.
+
+This paper asks a narrow question: \emph{under a fair, leak-free comparison, does a small quantum model give any measurable benefit on EuroSAT?} Our contributions are:
+\begin{itemize}\setlength\itemsep{0pt}
+\item a leak-free evaluation protocol with matched classical counterparts for each quantum model (Sec.~\ref{sec:method});
+\item head-to-head results for VQC and QSVM on three 4-class subsets and on all 10 classes (Sec.~\ref{sec:main});
+\item seven targeted tests in settings where a quantum benefit has been argued, including a pre-registered confirmation (Sec.~\ref{sec:targeted});
+\item a re-creation of the design of~\cite{sebastianelli2022}, in which the reported gain reverses (Sec.~\ref{sec:seb}).
+\end{itemize}
+
+\section{Protocol and models}\label{sec:method}
+\textbf{Data and split.} EuroSAT RGB has 27{,}000 Sentinel-2 patches ($64\times64$) in 10 classes~\cite{helber2019}. We use one seeded, stratified 70/15/15 train/validation/test split for every experiment. Augmentation (flips, $90^\circ$ rotations, brightness jitter) is applied to training images only. All hyper-parameters are chosen on validation; the test set is used once per run.
+
+\textbf{Backbone.} A 10-class CNN is trained on the training split (10-class test accuracy \BBtest\%) and then frozen. Frozen backbones stay in evaluation mode so that BatchNorm statistics do not drift. All results in Tables~\ref{tab:main} and~\ref{tab:targeted} use this one backbone. Released checkpoints of the original codebase were trained on an unseeded split and are not used, since they had likely seen test images.
+
+\textbf{Subsets.} We ranked all 210 four-class subsets by validation difficulty and kept the easiest (Forest, Highway, Residential, SeaLake), the median (Forest, HerbaceousVegetation, Highway, Pasture) and the hardest (AnnualCrop, HerbaceousVegetation, Pasture, PermanentCrop).
+
+\textbf{Quantum models and counterparts.}
+\emph{VQC head:} backbone features (256-d) $\to$ Linear(256$\to$8) $\to$ angle encoding on 8 qubits $\to$ entangling layers $\to\langle Z_i\rangle\to$ linear readout. Counterpart: the same model with the circuit replaced by an 8-unit dense layer. Ansatz family (3 options), depth (2--6) and learning rate are tuned on validation.
+\emph{QSVM:} backbone features $\to$ PCA to 8 dimensions $\to$ 8-qubit fidelity kernel ($R_Y$ or $ZZ$ feature map with tuned bandwidth)~\cite{havlicek2019,shaydulin2022} $\to$ SVM. Counterpart: an RBF SVM on the same 8 features, with $\gamma$ and $C$ tuned on the same grid size.
+\emph{Raw-pixel VQC:} $4\times4$ grey pixels re-uploaded~\cite{perezsalinas2020} into 8 qubits, no CNN (124 weights). Counterparts: weight-matched MLPs, cos/sin-feature networks and a small CNN (117--201 weights).
+
+Circuits are simulated exactly (PennyLane and an in-house statevector simulator, agreeing to $10^{-14}$). We monitor kernel concentration~\cite{thanasilp2024}.
+
+\textbf{Statistics.} Head models use 5 seeds; SVMs are deterministic given the training set. Comparisons on the same test images use the exact McNemar test (single models) or the Wilcoxon signed-rank test across seeds.
+
+\section{Head-to-head results}\label{sec:main}
+Table~\ref{tab:main} shows test accuracy on the three subsets. In every column the quantum models are within noise of their classical counterparts; no difference is significant.
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out test accuracy (\%) on 4-class subsets, one frozen backbone. Heads: mean $\pm$ s.d.\ over 5 seeds. $p$: exact McNemar, QSVM vs.\ RBF SVM.}\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Model & Easy & Median & Hard\\
+\midrule
+8-qubit VQC head & \VQCe & \VQCm & \VQCh\\
+Classical 8-unit head & \CLe & \CLm & \CLh\\
+\midrule
+8-qubit QSVM & 99.71 & 98.29 & 95.17\\
+RBF SVM (same 8 features) & 99.65 & 98.48 & 95.81\\
+McNemar $p$ & 1.00 & 0.55 & 0.087\\
+\midrule
+VQC vs.\ 8-unit, Wilcoxon $p$ & \Pe & \Pm & \Ph\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Reading class scores directly from qubit expectations collapsed one class on some seeds of the median subset ($\approx$70\% accuracy); a linear readout after the circuit removes this, and we use it throughout. The simplest ansatz won on every subset, and accuracy varied by only 0.3--1.7 points across 18 VQC configurations. QSVM kernels selected on validation are not concentrated (off-diagonal s.d.\ 0.09--0.19); large bandwidths do concentrate the kernel and lower validation accuracy to 82\%.
+
+\section{Targeted tests}\label{sec:targeted}
+Each test targets a regime where a small quantum model has been argued to help (Table~\ref{tab:targeted}).
+
+\begin{table*}[t]
+\centering\small
+\caption{Targeted tests. Accuracies in \%, mean $\pm$ s.d.\ over seeds where given.}\label{tab:targeted}
+\begin{tabular}{p{4.6cm}p{3.6cm}p{4.3cm}p{4.0cm}}
+\toprule
+Test & Quantum & Best matched classical & Verdict\\
+\midrule
+Few labels: 1, 5, 10, 25\% of training data; 5 draws; 3 subsets & QSVM & RBF SVM & within $\pm$0.22 in all 12 cells; sign varies\\
+Parameter efficiency (hard), middle block only & VQC, 16 weights: 95.64 $\pm$ 0.12 & dense, 72 weights: 95.51 $\pm$ 0.20; no middle block: 95.70 $\pm$ 0.13 & tie; middle block unnecessary\\
+Flipped labels (hard; 10 seeds) & 95.51 (20\%), 95.08 (40\%) & 95.50 (20\%), 95.05 (40\%) & tie\\
+All 10 classes & VQC 94.63 $\pm$ 0.31; QSVM 95.28 & 8-unit 95.61 $\pm$ 0.06; RBF 95.09 & classical heads best; QSVM edge gone on 5 resampled training sets (94.95 vs.\ 94.98)\\
+Kernel geometry~\cite{huang2021} & quantum kernel & RBF kernel & no advantage possible on easy, median; not realised on hard\\
+Raw pixels, hard $4\times4$, 20 pre-registered seeds & VQC (124 w): 51.66 $\pm$ 0.98 & small CNN (134 w): 51.68 $\pm$ 1.04 & tie, Wilcoxon $p=0.75$\\
+Raw pixels, 6 other sizes/subsets, 10 seeds & VQC & small CNN or MLP & VQC behind by 1.4--8.4 points\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Few labels.} The QSVM and RBF SVM track each other from 1\% to 100\% of the training set on all subsets (Fig.~\ref{fig:lowdata}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{qsvm_lowdata.png}
+\caption{QSVM (blue) and RBF SVM (orange) on the same 8 features versus fraction of training data (mean of 5 draws; bars: range).}\label{fig:lowdata}
+\end{figure}
+
+\textbf{Parameter efficiency.} On the hard subset the 16-weight circuit ties a 72-weight dense layer, but removing the middle block altogether ties both: the backbone features and the 256$\to$8 projection carry the task, so the circuit's parameter count says nothing about its usefulness.
+
+\textbf{Raw pixels and pre-registration.} Without a CNN, a first 5-seed run put the raw-pixel VQC 1.5 points ahead of weight-matched MLPs and cos/sin networks ($p=0.037$). Because this setting was found after the other tests came out level, we pre-registered a confirmation (fixed test split, 20 new seeds, a small CNN added as comparator, Wilcoxon as primary test) before running it. The lead did not hold (Fig.~\ref{fig:raw}): the VQC ties the weight-matched CNN on the primary configuration and falls behind by 1.4--8.4 points on six secondary ones (Holm-corrected). Larger, unmatched classical models (RBF SVM 53.2\%, 64-unit MLP 53.8\%) beat it outright. Under a noise model of the IBM Kingston processor the VQC drops from 51.7\% to 38.6\%; a gain correction fitted on 200 validation images recovers 51.0\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_configs.png}
+\caption{Raw-pixel VQC minus best weight-matched classical model (points: mean and 95\% bootstrap CI; grey: seeds). Blue: pre-registered primary configuration.}\label{fig:raw}
+\end{figure}
+
+\section{Re-creating a published quantum gain}\label{sec:seb}
+Sebastianelli et al.~\cite{sebastianelli2022} insert a 4-qubit circuit between a small CNN and the output layer and report 92\% on 10-class EuroSAT, against 82--83\% with a 16-node dense layer, from one run each. We re-created the design, keeping everything identical except the middle block, and trained from scratch with 3 seeds (Table~\ref{tab:seb}).
+
+\begin{table}[t]
+\centering\small
+\caption{Re-creation of~\cite{sebastianelli2022}, 10 classes, RGB, 3 seeds.}\label{tab:seb}
+\begin{tabular}{lcc}
+\toprule
+Middle block & Ours (\%) & Paper (\%)\\
+\midrule
+4-qubit circuit, entangled & 79.85 $\pm$ 2.44 & 92\\
+4-qubit circuit, no entanglement & 84.79 $\pm$ 1.92 & 79\\
+Classical 16-node layer & 88.37 $\pm$ 1.28 & 82--83\\
+No middle block & 88.71 $\pm$ 0.54 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordering reverses: the classical layer beats the entangled circuit by 8.5 points, removing entanglement helps the circuit, and removing the middle block is best. The paper does not give its layer sizes and uses all 13 Sentinel-2 bands; we used RGB, a CNN of about 26{,}600 weights, BatchNorm after the 4-unit layer and 30 epochs. This re-creates the design rather than the exact model; a 13-band re-run is planned.
+
+\section{Discussion}
+On EuroSAT, small quantum models work as well as classical models of the same size, but the circuit is not what does the work. This matches the benchmarking literature~\cite{bowles2024} and the link between trainability and classical simulability~\cite{cerezo2023}. Published EuroSAT gains rest on weak or missing classical baselines, single runs and no significance tests. Our own data produced an apparent lead under the same conditions, which a pre-registered check then removed. We therefore recommend that QML studies on classical images report (i) a classical counterpart that differs only in the quantum block, tuned on the same budget; (ii) a no-block ablation; (iii) several seeds and a paired test; and (iv) pre-registration for any result found after exploratory runs.
+
+\textbf{Limitations.} Circuits are simulated exactly and hardware noise is only modelled. Subsets are chosen by difficulty, so the easy subset is a best case. Most tests use 3--5 seeds because compute was CPU-only. The Sebastianelli re-creation uses RGB and an inferred architecture.
+
+\section{Conclusion}
+Under a fair, leak-free protocol, 8-qubit quantum classifiers on EuroSAT match classical models of the same size at best, across accuracy, few labels, parameter count, label noise, the full 10-class task and tiny models on raw pixels, and a published quantum gain reverses when its design is re-created. Classical image data at this scale is not where a quantum learning advantage should be expected. Code, results and the pre-registration are available in the LumoraQ repository.
+
+\section*{Acknowledgements}
+We thank Dr.\ Prabhu Rajagopal for supervision and advice.
+
+\begin{thebibliography}{99}\small
+\bibitem{bowles2024} J.~Bowles, S.~Ahmed, M.~Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' arXiv:2403.07059, 2024.
+\bibitem{cerezo2023} M.~Cerezo et al., ``Does provable absence of barren plateaus imply classical simulability?'' arXiv:2312.09121, 2023.
+\bibitem{havlicek2019} V.~Havl\'{i}\v{c}ek et al., ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol.~567, pp.~209--212, 2019.
+\bibitem{helber2019} P.~Helber, B.~Bischke, A.~Dengel, D.~Borth, ``EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification,'' \emph{IEEE JSTARS}, vol.~12, no.~7, pp.~2217--2226, 2019.
+\bibitem{huang2021} H.-Y.~Huang et al., ``Power of data in quantum machine learning,'' \emph{Nat.\ Commun.}, vol.~12, 2631, 2021.
+\bibitem{perezsalinas2020} A.~P\'erez-Salinas, A.~Cervera-Lierta, E.~Gil-Fuster, J.~I.~Latorre, ``Data re-uploading for a universal quantum classifier,'' \emph{Quantum}, vol.~4, 226, 2020.
+\bibitem{schuld2021} M.~Schuld, R.~Sweke, J.~J.~Meyer, ``Effect of data encoding on the expressive power of variational quantum machine-learning models,'' \emph{Phys.\ Rev.\ A}, vol.~103, 032430, 2021.
+\bibitem{sebastianelli2022} A.~Sebastianelli, D.~A.~Zaidenberg, D.~Spiller, B.~Le~Saux, S.~L.~Ullo, ``On circuit-based hybrid quantum neural networks for remote sensing imagery classification,'' \emph{IEEE JSTARS}, vol.~15, pp.~565--580, 2022.
+\bibitem{shaydulin2022} R.~Shaydulin, S.~M.~Wild, ``Importance of kernel bandwidth in quantum machine learning,'' \emph{Phys.\ Rev.\ A}, vol.~106, 042407, 2022.
+\bibitem{sweke2025} R.~Sweke et al., ``Potential and limitations of random Fourier features for dequantizing quantum machine learning,'' \emph{Quantum}, vol.~9, 1640, 2025.
+\bibitem{thanasilp2024} S.~Thanasilp, S.~Wang, M.~Cerezo, Z.~Holmes, ``Exponential concentration in quantum kernel methods,'' \emph{Nat.\ Commun.}, vol.~15, 5200, 2024.
+\end{thebibliography}
+\end{document}

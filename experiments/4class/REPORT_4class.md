@@ -301,3 +301,19 @@ python make_report.py
 ```
 
 Checkpoints are written to `checkpoints/4class/` and are not committed (they are gitignored).
+
+## Single backbone for every table (2026-12-16)
+
+The first VQC / classical-head runs (step 3) used the original clean backbone; the QSVM and all later tests used the
+rebuilt one (`cnn10_clean.pth`, 10-class test 95.65 %). To put every table on one backbone, the frozen-head runs were
+repeated on the rebuilt backbone with the step-2 configurations, linear readout for the VQC on every subset, 5 seeds
+(`OUTTAG=_rebuilt READOUT=linear python step3_final.py <subset> frozen <quantum|classical8>`; results
+`results/final_*_rebuilt.json`).
+
+| model (test %, 5 seeds) | easy | median | hard |
+|---|---|---|---|
+| 8-qubit VQC head | 99.62 ± 0.06 | 98.41 ± 0.13 | 95.59 ± 0.20 |
+| classical 8-unit head | 99.64 ± 0.04 | 98.57 ± 0.17 | 95.49 ± 0.17 |
+| Wilcoxon p (paired by seed) | 0.69 | 0.31 | 0.12 |
+
+Same conclusion as before: ties on all three subsets. The paper draft (`paper/eurosat_benchmark.tex`) uses these numbers.
