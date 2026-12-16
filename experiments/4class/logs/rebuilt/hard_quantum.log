@@ -1,0 +1,7 @@
+hard ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop'] frozen quantum cfg={'head': 'quantum', 'ansatz': 'basic', 'layers': 6, 'readout': 'linear', 'lr': 0.01, 'val_acc': 0.9638095498085022}
+  seed 0: val 0.9651  TEST 0.9556
+  seed 1: val 0.9644  TEST 0.9537
+  seed 2: val 0.9619  TEST 0.9594
+  seed 3: val 0.9619  TEST 0.9568
+  seed 4: val 0.9644  TEST 0.9543
+  => TEST 0.9559 ± 0.0020

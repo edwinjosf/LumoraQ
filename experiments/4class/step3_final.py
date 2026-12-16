@@ -22,6 +22,7 @@ FT_EPOCHS = int(os.environ.get('FT_EPOCHS', 12))
 
 
 READOUT = os.environ.get('READOUT')   # optional post-hoc restriction, e.g. READOUT=linear
+OUTTAG = os.environ.get('OUTTAG', '')  # e.g. _rebuilt: keeps earlier result files
 
 
 def best_cfg(sweep, name, head):
@@ -80,7 +81,7 @@ def main(name, mode, model, seeds):
         acc = (pred == yte).float().mean().item()
         print(f'  seed {seed}: val {val:.4f}  TEST {acc:.4f}', flush=True)
         os.makedirs(CKPT_DIR, exist_ok=True)
-        torch.save(save_model.state_dict(), os.path.join(CKPT_DIR, f'{name}_{mode}_{model}{READOUT or ""}_s{seed}.pth'))
+        torch.save(save_model.state_dict(), os.path.join(CKPT_DIR, f'{name}_{mode}_{model}{READOUT or ""}{OUTTAG}_s{seed}.pth'))
         runs.append({'seed': seed, 'val_acc': val, 'test_acc': acc, 'trainable_params': n_tr,
                      'confusion_matrix': confusion_matrix(yte.numpy(), pred.numpy()).tolist(),
                      'report': classification_report(yte.numpy(), pred.numpy(), target_names=classes,
@@ -93,7 +94,7 @@ def main(name, mode, model, seeds):
     print(f'  => TEST {np.mean(accs):.4f} ± {np.std(accs):.4f}', flush=True)
     tag = f'_{READOUT}' if (READOUT and model == 'quantum') else ''
     summary['posthoc_readout_restriction'] = READOUT if tag else None
-    save_json(summary, f'final_{name}_{mode}_{model}{tag}.json')
+    save_json(summary, f'final_{name}_{mode}_{model}{tag}{OUTTAG}.json')
 
 
 if __name__ == '__main__':
