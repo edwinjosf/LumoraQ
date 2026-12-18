@@ -52,7 +52,7 @@ def main():
             if k in summ:
                 lines.append(f'| {m} | ' + ' | '.join(f'{v:.2f}' for v in summ[k]['f1_mean'].values()) + ' |')
         lines.append('')
-    with open(os.path.join(OUT, 'summary.md'), 'w') as f:
+    with open(os.path.join(OUT, 'summary.md'), 'w', encoding='utf-8') as f:
         f.write('# Sebastianelli et al. re-creation from the authors\' code (50 epochs, Adam 2e-4, 70/15/15 split)\n\n'
                 + '\n'.join(lines))
     with open(os.path.join(OUT, 'summary.json'), 'w') as f:
