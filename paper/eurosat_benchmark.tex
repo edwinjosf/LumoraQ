@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Hybrid quantum--classical classifiers are often reported to outperform classical models on satellite imagery, usually against small, untuned or differently trained baselines. We re-examine this claim on EuroSAT under a leak-free protocol: one seeded split, train-only augmentation, a frozen backbone held in evaluation mode, matched and equally tuned classical counterparts, multiple seeds and paired significance tests. An 8-qubit variational quantum classifier (VQC) head and an 8-qubit fidelity-kernel support vector machine (QSVM) reach \VQCeM\% and 99.71\% on an easy 4-class subset, against \CLeM\% and 99.65\% for classical models of the same size; no difference on easy, median or hard subsets is significant. Across seven targeted tests (few labels, parameter count, label noise, all 10 classes, kernel geometry and tiny models on raw pixels) no quantum model beats its matched classical counterpart. The one apparent lead, on raw pixels, disappeared in a pre-registered 20-seed confirmation (VQC 51.66\% vs.\ weight-matched CNN 51.68\%, Wilcoxon $p=0.75$). Re-creating the design of a widely cited study that reported a 9-point quantum gain on EuroSAT, the classical layer beats the quantum circuit by 8.5 points. We conclude that, at this scale and on this data, quantum classifiers match classical baselines at best, and we release the protocol as a benchmark.
+Hybrid quantum--classical classifiers are often reported to outperform classical models on satellite imagery, usually against small, untuned or differently trained baselines. We re-examine this claim on EuroSAT under a leak-free protocol: one seeded split, train-only augmentation, a frozen backbone held in evaluation mode, matched and equally tuned classical counterparts, multiple seeds and paired significance tests. An 8-qubit variational quantum classifier (VQC) head and an 8-qubit fidelity-kernel support vector machine (QSVM) reach \VQCeM\% and 99.71\% on an easy 4-class subset, against \CLeM\% and 99.65\% for classical models of the same size; no difference on easy, median or hard subsets is significant. Across seven targeted tests (few labels, parameter count, label noise, all 10 classes, kernel geometry and tiny models on raw pixels) no quantum model beats its matched classical counterpart. The one apparent lead, on raw pixels, disappeared in a pre-registered 20-seed confirmation (VQC 51.66\% vs.\ weight-matched CNN 51.68\%, Wilcoxon $p=0.75$). Re-running a widely cited study that reported a 9-point quantum gain on EuroSAT, with the architecture and circuits taken from its authors' code, the gain does not replicate on RGB or on all 13 bands: the circuit and a classical layer in its place differ by under 0.6 points, and the paper's classical baselines, trained like its quantum models, reach the quantum model's accuracy. We conclude that, at this scale and on this data, quantum classifiers match classical baselines at best, and we release the protocol as a benchmark.
 \end{abstract}
 
 \section{Introduction}
@@ -34,7 +34,7 @@ This paper asks a narrow question: \emph{under a fair, leak-free comparison, doe
 \item a leak-free evaluation protocol with matched classical counterparts for each quantum model (Sec.~\ref{sec:method});
 \item head-to-head results for VQC and QSVM on three 4-class subsets and on all 10 classes (Sec.~\ref{sec:main});
 \item seven targeted tests in settings where a quantum benefit has been argued, including a pre-registered confirmation (Sec.~\ref{sec:targeted});
-\item a re-creation of the design of~\cite{sebastianelli2022}, in which the reported gain reverses (Sec.~\ref{sec:seb}).
+\item a re-run of~\cite{sebastianelli2022} from the authors' code, on RGB and 13-band EuroSAT, in which the reported gain does not replicate (Sec.~\ref{sec:seb}).
 \end{itemize}
 
 \section{Protocol and models}\label{sec:method}
@@ -117,33 +117,40 @@ Raw pixels, 6 other sizes/subsets, 10 seeds & VQC & small CNN or MLP & VQC behin
 \caption{Raw-pixel VQC minus best weight-matched classical model (points: mean and 95\% bootstrap CI; grey: seeds). Blue: pre-registered primary configuration.}\label{fig:raw}
 \end{figure}
 
-\section{Re-creating a published quantum gain}\label{sec:seb}
-Sebastianelli et al.~\cite{sebastianelli2022} insert a 4-qubit circuit between a small CNN and the output layer and report 92\% on 10-class EuroSAT, against 82--83\% with a 16-node dense layer, from one run each. We re-created the design, keeping everything identical except the middle block, and trained from scratch with 3 seeds (Table~\ref{tab:seb}).
+\section{Re-running a published quantum gain}\label{sec:seb}
+Sebastianelli et al.~\cite{sebastianelli2022} insert a 4-qubit circuit between a small CNN and the output layer and report 92\% on 10-class EuroSAT, against 82--83\% for two classical networks, from one run each. The authors' code is public~\cite{qnn4eo}, so we took the architecture and circuits from it rather than from the paper. The CNN has three $3{\times}3$ convolutions (16, 32, 64 filters), each followed by max-pooling and ReLU, then a dense layer to $k$ angles scaled by $\pi\tanh$. The circuits act on 4 qubits and return the 16 basis-state probabilities, followed by ReLU and a dense layer to 10 classes. In the best model (``Real Amplitudes'') all 8 rotation angles come from the CNN, so the circuit has no trainable weights; the Bell and no-entanglement circuits take 4 angles.
+
+Reading the code also showed four differences from the protocol the paper describes. (i) It loads the RGB JPEG release, not the 13 bands. (ii) The quantum models were trained with Adam and the classical baselines with plain SGD, both at learning rate $2{\times}10^{-4}$. (iii) There is no test set: results are on a 20\% validation split drawn by an unseeded shuffle, while training resumed from checkpoints saved in earlier sessions, so validation images may have been trained on. (iv) Each result is a single run.
+
+We trained the authors' three circuits, their two classical networks and one extra model on the same CNN. The extra model is the Real Amplitudes model with the circuit replaced by a dense $8{\to}16$ layer, so it differs only in the middle block. Every model used Adam ($2{\times}10^{-4}$), batches of 16 and 50 epochs, our 70/15/15 split with the best validation epoch, and 3 seeds. Circuits were simulated exactly (the authors used 800 shots and a finite-difference gradient). For 13 bands, each band is standardised with training-set statistics. Table~\ref{tab:seb} gives the results.
 
 \begin{table}[t]
 \centering\small
-\caption{Re-creation of~\cite{sebastianelli2022}, 10 classes, RGB, 3 seeds.}\label{tab:seb}
-\begin{tabular}{lcc}
+\caption{Re-run of~\cite{sebastianelli2022} from the authors' code, 10 classes, test accuracy (\%), mean $\pm$ s.d.\ over 3 seeds. $\Delta$: paired difference to the Real Amplitudes model (paired $t$-test $p$).}\label{tab:seb}
+\begin{tabular}{lccc}
 \toprule
-Middle block & Ours (\%) & Paper (\%)\\
+Model & RGB & 13 bands & Paper\\
 \midrule
-4-qubit circuit, entangled & 79.85 $\pm$ 2.44 & 92\\
-4-qubit circuit, no entanglement & 84.79 $\pm$ 1.92 & 79\\
-Classical 16-node layer & 88.37 $\pm$ 1.28 & 82--83\\
-No middle block & 88.71 $\pm$ 0.54 & --\\
+Real Amplitudes circuit & 85.77 $\pm$ 1.50 & 94.91 $\pm$ 0.27 & 92\\
+Same, circuit $\to$ dense 8$\to$16 & 85.19 $\pm$ 0.38 & 95.09 $\pm$ 0.27 & --\\
+\quad $\Delta$ ($p$) & $-$0.58 (0.48) & +0.17 (0.45) & \\
+Bell circuit & 83.19 $\pm$ 0.14 & 93.12 $\pm$ 1.80 & 84\\
+No-entanglement circuit & 83.89 $\pm$ 1.12 & 94.48 $\pm$ 1.59 & 79\\
+Classical v1 (dense 8, 16) & 67.43 $\pm$ 11.67 & 95.27 $\pm$ 0.44 & 82--83\\
+Classical v2 (dense 128, 64, 32) & 84.55 $\pm$ 1.54 & 94.81 $\pm$ 0.32 & 83\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The ordering reverses: the classical layer beats the entangled circuit by 8.5 points, removing entanglement helps the circuit, and removing the middle block is best. The paper does not give its layer sizes and uses all 13 Sentinel-2 bands; we used RGB, a CNN of about 26{,}600 weights, BatchNorm after the 4-unit layer and 30 epochs. This re-creates the design rather than the exact model; a 13-band re-run is planned.
+The 9-point gain does not replicate. On RGB, the setting of the original code, the Real Amplitudes model reaches 85.8\%, not 92\%, and the same model with a dense layer in place of the circuit is within 0.6 points ($p=0.48$). Classical v2, trained with Adam instead of SGD, reaches 84.6\%. Classical v1 is unstable: its 8-unit ReLU layer loses units during training, and one seed fails to recognise Highway at all (F1 0.00), the same failure the paper reports for its no-entanglement circuit. With 13 bands every model reaches 93--95\% and all six lie within 2.2 points. The best model is a classical one (Classical v1, 95.3\%) and no difference to the Real Amplitudes model is significant. More spectral information raises every model by about 9 points, but it does not open a gap between quantum and classical. An earlier re-creation from the paper text alone, with an inferred architecture, gave the same conclusion (classical 16-node layer 88.4\% vs.\ entangled circuit 79.9\% on RGB). The reported gain is best explained by the different optimisers and the lack of a held-out test set, not by the circuit.
 
 \section{Discussion}
 On EuroSAT, small quantum models work as well as classical models of the same size, but the circuit is not what does the work. This matches the benchmarking literature~\cite{bowles2024} and the link between trainability and classical simulability~\cite{cerezo2023}. Published EuroSAT gains rest on weak or missing classical baselines, single runs and no significance tests. Our own data produced an apparent lead under the same conditions, which a pre-registered check then removed. We therefore recommend that QML studies on classical images report (i) a classical counterpart that differs only in the quantum block, tuned on the same budget; (ii) a no-block ablation; (iii) several seeds and a paired test; and (iv) pre-registration for any result found after exploratory runs.
 
-\textbf{Limitations.} Circuits are simulated exactly and hardware noise is only modelled. Subsets are chosen by difficulty, so the easy subset is a best case. Most tests use 3--5 seeds because compute was CPU-only. The Sebastianelli re-creation uses RGB and an inferred architecture.
+\textbf{Limitations.} Circuits are simulated exactly and hardware noise is only modelled. Subsets are chosen by difficulty, so the easy subset is a best case. Most tests use 3--5 seeds because compute was CPU-only. The Sebastianelli re-run simulates circuits exactly instead of with 800 shots and uses mini-batches instead of single images.
 
 \section{Conclusion}
-Under a fair, leak-free protocol, 8-qubit quantum classifiers on EuroSAT match classical models of the same size at best, across accuracy, few labels, parameter count, label noise, the full 10-class task and tiny models on raw pixels, and a published quantum gain reverses when its design is re-created. Classical image data at this scale is not where a quantum learning advantage should be expected. Code, results and the pre-registration are available in the LumoraQ repository.
+Under a fair, leak-free protocol, 8-qubit quantum classifiers on EuroSAT match classical models of the same size at best, across accuracy, few labels, parameter count, label noise, the full 10-class task and tiny models on raw pixels, and a published quantum gain does not replicate when the authors' own model is re-run, on RGB or on all 13 bands. Classical image data at this scale is not where a quantum learning advantage should be expected. Code, results and the pre-registration are available in the LumoraQ repository.
 
 \section*{Acknowledgements}
 We thank Dr.\ Prabhu Rajagopal for supervision and advice.
@@ -157,6 +164,7 @@ We thank Dr.\ Prabhu Rajagopal for supervision and advice.
 \bibitem{perezsalinas2020} A.~P\'erez-Salinas, A.~Cervera-Lierta, E.~Gil-Fuster, J.~I.~Latorre, ``Data re-uploading for a universal quantum classifier,'' \emph{Quantum}, vol.~4, 226, 2020.
 \bibitem{schuld2021} M.~Schuld, R.~Sweke, J.~J.~Meyer, ``Effect of data encoding on the expressive power of variational quantum machine-learning models,'' \emph{Phys.\ Rev.\ A}, vol.~103, 032430, 2021.
 \bibitem{sebastianelli2022} A.~Sebastianelli, D.~A.~Zaidenberg, D.~Spiller, B.~Le~Saux, S.~L.~Ullo, ``On circuit-based hybrid quantum neural networks for remote sensing imagery classification,'' \emph{IEEE JSTARS}, vol.~15, pp.~565--580, 2022.
+\bibitem{qnn4eo} ESA $\Phi$-lab, ``QNN4EO: quantum neural networks for Earth observation,'' code repository, \url{https://github.com/ESA-PhiLab/QNN4EO}, folder JSTARS2021.
 \bibitem{shaydulin2022} R.~Shaydulin, S.~M.~Wild, ``Importance of kernel bandwidth in quantum machine learning,'' \emph{Phys.\ Rev.\ A}, vol.~106, 042407, 2022.
 \bibitem{sweke2025} R.~Sweke et al., ``Potential and limitations of random Fourier features for dequantizing quantum machine learning,'' \emph{Quantum}, vol.~9, 1640, 2025.
 \bibitem{thanasilp2024} S.~Thanasilp, S.~Wang, M.~Cerezo, Z.~Holmes, ``Exponential concentration in quantum kernel methods,'' \emph{Nat.\ Commun.}, vol.~15, 5200, 2024.
