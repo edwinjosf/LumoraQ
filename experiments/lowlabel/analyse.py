@@ -96,19 +96,23 @@ def main():
             pm(acc(R, c, k, .05)) if (c, k, .05) in R else '-' for c, _ in cols) + ' |')
 
     md.append('\n## Could three seeds show the reported gain by chance?\n')
-    md.append('Share of all 1,140 three-draw subsets of our 20 draws in which the 8-qubit circuit leads by at least the '
+    md.append('Share of all 1,140 three-draw subsets of our 20 draws in which the circuit leads by at least the '
               'reported gain.\n')
-    md.append('| Setting | Baseline | Labels | Largest three-draw lead | Lead > 0 | Lead ≥ reported gain |\n|---|---|---|---|---|---|')
+    md.append('| Setting | Circuit | Baseline | Labels | Mean difference, 20 draws | Largest three-draw lead | Lead > 0 | Lead ≥ reported gain |\n|---|---|---|---|---|---|---|---|')
     trip = np.array(list(itertools.combinations(range(20), 3)))
+    # the last three pairs were added after seeing the results and are labelled as such in REPORT.md
+    pairs = [('vqc8', 'fc'), ('vqc8', 'tanh8'), ('vqc4', 'fc'), ('vqc4', 'tanh4'), ('noent8', 'tanh8')]
     for c, label in cols:
-        for b in ('fc', 'tanh8'):
+        for q, b in pairs:
             for p, gain in ((.05, 4.3), (.1, 2.3)):
-                if (c, 'vqc8', p) not in R:
+                if (c, q, p) not in R:
                     continue
-                m = (acc(R, c, 'vqc8', p) - acc(R, c, b, p))[trip].mean(1)
-                stats[f'triples_{c}_{b}_{p}'] = {'max': m.max(), 'share_pos': (m > 0).mean(), 'share_gain': (m >= gain).mean()}
-                md.append(f'| {label} | {NAMES[b]} | {100 * p:.0f}% | {m.max():+.2f} | {100 * (m > 0).mean():.1f}% | '
-                          f'{100 * (m >= gain).mean():.1f}% (≥ {gain}) |')
+                d = acc(R, c, q, p) - acc(R, c, b, p)
+                m = d[trip].mean(1)
+                stats[f'triples_{c}_{q}-{b}_{p}'] = {'mean': d.mean(), 'max': m.max(), 'share_pos': (m > 0).mean(),
+                                                    'share_gain': (m >= gain).mean()}
+                md.append(f'| {label} | {NAMES[q]} | {NAMES[b]} | {100 * p:.0f}% | {d.mean():+.2f} | {m.max():+.2f} | '
+                          f'{100 * (m > 0).mean():.1f}% | {100 * (m >= gain).mean():.1f}% (≥ {gain}) |')
 
     ft = {}
     for k in main_heads:
