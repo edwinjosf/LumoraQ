@@ -2,7 +2,8 @@
 
 **No, not in our re-creation.** With 5% of the labels, an 8-qubit head on a frozen ImageNet ResNet50 scored 2.1 to 2.2
 points *below* a classical head of the same size and 4.0 to 5.4 points below a plain linear head. It was behind both in all
-20 label draws, at both input sizes. The reported gain of up to 4.3 points did not appear at any label fraction.
+20 label draws, at both input sizes. The reported gain of up to 4.3 points did not appear at any label fraction,
+and with the whole backbone fine-tuned the 8-qubit head still trailed, by 0.6 and 1.1 points.
 
 ## What was tested
 
@@ -47,11 +48,16 @@ supported, and a 4.3-point gain is excluded in this setup.
 - **Other ImageNet weights.** With a modern ResNet50 checkpoint the 8-qubit head trails by 2.6 (matched) and 5.0 (linear).
 - **One untuned recipe for all heads.** The circuit falls much further behind (67.6 against 78.4 at 64 px). Tuning helps the
   circuit more than the classical heads, so our tuning did not cause the deficit.
+- **Whole backbone fine-tuned** (64 px, 5% of the labels, 10 draws). Differences shrink but the order stays the same: linear
+  93.36, matched classical 92.85, 8-qubit 92.30. The circuit trails the linear head by 1.06 points (95% CI 0.72 to 1.39,
+  0 of 10 draws ahead) and the matched head by 0.55 (0.14 to 1.02, 3 of 10 ahead, borderline at p = 0.049). A gain near 4.3
+  points is ruled out here too. The best backbone learning rate was the highest of the three tried, for every head.
 
 ## Could three seeds have shown the gain by chance?
 
 Not for the 8-qubit head in our setup: none of the 1,140 ways to pick three of our 20 draws gives it a lead over either
-baseline, under any recipe.
+baseline, under any frozen-backbone recipe. With the backbone fine-tuned, 6% of three-draw picks show a lead over the matched head, of
+at most 0.15 points.
 
 The 4-qubit pair is different. Heads with only 4 units vary by up to 8 points between draws, because some runs stop recognising a class
 (at 224 px and 10% labels, 8 of the 20 matched 4-unit runs do).

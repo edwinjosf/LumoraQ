@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Hybrid quantum--classical classifiers are often reported to outperform classical models on satellite imagery, usually against small, untuned or differently trained baselines. We re-examine this claim on EuroSAT under a leak-free protocol: one seeded split, train-only augmentation, a frozen backbone held in evaluation mode, matched and equally tuned classical counterparts, multiple seeds and paired significance tests. An 8-qubit variational quantum classifier (VQC) head and an 8-qubit fidelity-kernel support vector machine (QSVM) reach \VQCeM\% and 99.71\% on an easy 4-class subset, against \CLeM\% and 99.65\% for classical models of the same size; no difference on easy, median or hard subsets is significant. Across seven targeted tests (few labels, parameter count, label noise, all 10 classes, kernel geometry and tiny models on raw pixels) no quantum model beats its matched classical counterpart. The one apparent lead, on raw pixels, disappeared in a pre-registered 20-seed confirmation (VQC 51.66\% vs.\ weight-matched CNN 51.68\%, Wilcoxon $p=0.75$). Re-running a widely cited study that reported a 9-point quantum gain on EuroSAT, with the architecture and circuits taken from its authors' code, the gain does not replicate on RGB or on all 13 bands: the circuit and a classical layer in its place differ by under 0.6 points, and the paper's classical baselines, trained like its quantum models, reach the quantum model's accuracy. We conclude that, at this scale and on this data, quantum classifiers match classical baselines at best, and we release the protocol as a benchmark.
+Hybrid quantum--classical classifiers are often reported to outperform classical models on satellite imagery, usually against small, untuned or differently trained baselines. We re-examine this claim on EuroSAT under a leak-free protocol: one seeded split, train-only augmentation, a frozen backbone held in evaluation mode, matched and equally tuned classical counterparts, multiple seeds and paired significance tests. An 8-qubit variational quantum classifier (VQC) head and an 8-qubit fidelity-kernel support vector machine (QSVM) reach \VQCeM\% and 99.71\% on an easy 4-class subset, against \CLeM\% and 99.65\% for classical models of the same size; no difference on easy, median or hard subsets is significant. Across seven targeted tests (few labels, parameter count, label noise, all 10 classes, kernel geometry and tiny models on raw pixels) no quantum model beats its matched classical counterpart. The one apparent lead, on raw pixels, disappeared in a pre-registered 20-seed confirmation (VQC 51.66\% vs.\ weight-matched CNN 51.68\%, Wilcoxon $p=0.75$). Re-running a widely cited study that reported a 9-point quantum gain on EuroSAT, with the architecture and circuits taken from its authors' code, the gain does not replicate on RGB or on all 13 bands: the circuit and a classical layer in its place differ by under 0.6 points, and the paper's classical baselines, trained like its quantum models, reach the quantum model's accuracy. In a pre-registered re-creation of a reported low-label gain, an 8-qubit head trails both classical heads in all 20 label draws. We conclude that, at this scale and on this data, quantum classifiers match classical baselines at best, and we release the protocol as a benchmark.
 \end{abstract}
 
 \section{Introduction}
@@ -34,7 +34,8 @@ This paper asks a narrow question: \emph{under a fair, leak-free comparison, doe
 \item a leak-free evaluation protocol with matched classical counterparts for each quantum model (Sec.~\ref{sec:method});
 \item head-to-head results for VQC and QSVM on three 4-class subsets and on all 10 classes (Sec.~\ref{sec:main});
 \item seven targeted tests in settings where a quantum benefit has been argued, including a pre-registered confirmation (Sec.~\ref{sec:targeted});
-\item a re-run of~\cite{sebastianelli2022} from the authors' code, on RGB and 13-band EuroSAT, in which the reported gain does not replicate (Sec.~\ref{sec:seb}).
+\item a re-run of~\cite{sebastianelli2022} from the authors' code, on RGB and 13-band EuroSAT, in which the reported gain does not replicate (Sec.~\ref{sec:seb});
+\item a pre-registered re-creation of a reported low-label gain~\cite{bui2026}, which does not appear in our setup (Sec.~\ref{sec:lowlabel}).
 \end{itemize}
 
 \section{Protocol and models}\label{sec:method}
@@ -144,6 +145,31 @@ Classical v2 (dense 128, 64, 32) & 84.55 $\pm$ 1.54 & 94.81 $\pm$ 0.32 & 83\\
 
 The 9-point gain does not replicate. On RGB, the setting of the original code, the Real Amplitudes model reaches 85.8\%, not 92\%, and the same model with a dense layer in place of the circuit is within 0.6 points ($p=0.48$). Classical v2, trained with Adam instead of SGD, reaches 84.6\%. Classical v1 is unstable: its 8-unit ReLU layer loses units during training, and one seed fails to recognise Highway at all (F1 0.00), the same failure the paper reports for its no-entanglement circuit. With 13 bands every model reaches 93--95\% and all six lie within 2.2 points. The best model is a classical one (Classical v1, 95.3\%) and no difference to the Real Amplitudes model is significant. More spectral information raises every model by about 9 points, but it does not open a gap between quantum and classical. An earlier re-creation from the paper text alone, with an inferred architecture, gave the same conclusion (classical 16-node layer 88.4\% vs.\ entangled circuit 79.9\% on RGB). The reported gain is best explained by the different optimisers and the lack of a held-out test set, not by the circuit.
 
+\section{Testing a low-label gain}\label{sec:lowlabel}
+Bui and Vo~\cite{bui2026} attach a linear head, a parameter-matched classical head and 4- and 8-qubit circuit heads to a pretrained ResNet50, and report that the 8-qubit head gains up to 4.3 points on EuroSAT with 5\% of the training labels (three seeds). They claim no computational advantage. We had access to the abstract only, which does not state the bands, input size, circuit, optimiser, split, whether the backbone is frozen, or which baseline the gain refers to. What follows is therefore a re-creation, not a re-run.
+
+We use RGB and a frozen ImageNet ResNet50 on our split. All bottleneck heads share a 2048$\to$8 projection, BatchNorm and an 8$\to$10 readout. They differ in the middle block: a circuit ($R_Y$ encoding, three strongly entangling layers) or a dense layer, with 72 weights each. Every head was tuned over the same 16 settings on validation images. The analysis was pre-registered, with 20 random label draws.
+
+With 5\% of the labels (947 images) the 8-qubit head is behind both baselines in all 20 draws (Table~\ref{tab:lowlabel}). It trails the matched head by 2.1--2.2 points and the linear head by 4.0--5.4 points (Holm-corrected Wilcoxon $p<0.001$), and it also trails both at 10, 20 and 30\%. Its generalization gap is larger than the matched head's (17.8 vs.\ 15.4 points at 64~px), so we see no sign of implicit regularisation. Removing the CNOTs raises the circuit head by 2.5--3.3 points, to the level of a head with no middle block. Fine-tuning the whole ResNet50 (64~px, 5\% of the labels, 10 draws) narrows the differences but keeps the order: 92.30\% for the circuit, 92.85\% for the matched head ($-0.55$ points, 95\% CI $-1.02$ to $-0.14$) and 93.36\% for the linear head ($-1.06$, $-1.39$ to $-0.72$).
+
+\begin{table}[t]
+\centering\small
+\caption{Test accuracy (\%) with 5\% of the training labels, frozen ResNet50, mean $\pm$ s.d.\ over 20 label draws. 64~px is the native size; 224~px is upsampled.}\label{tab:lowlabel}
+\begin{tabular}{lcc}
+\toprule
+Head & 64 px & 224 px\\
+\midrule
+8-qubit circuit & 82.23 $\pm$ 1.17 & 88.95 $\pm$ 0.83\\
+\quad without entanglement & 85.52 $\pm$ 0.55 & 91.46 $\pm$ 0.29\\
+Matched dense, 8 units & 84.45 $\pm$ 0.51 & 91.07 $\pm$ 0.55\\
+No middle block & 85.53 $\pm$ 0.57 & 91.94 $\pm$ 0.42\\
+Linear head & 87.67 $\pm$ 0.30 & 92.98 $\pm$ 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seed count matters here. With the frozen backbone, no choice of three of our 20 draws puts the 8-qubit head ahead of either baseline. For the narrower 4-qubit pair, whose matched 4-unit head sometimes stops recognising a class, 7\% (224~px) to 20\% (64~px) of three-draw subsets show a quantum lead of at least 4.3 points, although the mean difference over 20 draws is $+0.8$ and $-1.4$ points. This last check was added after seeing the results.
+
 \section{Discussion}
 On EuroSAT, small quantum models work as well as classical models of the same size, but the circuit is not what does the work. This matches the benchmarking literature~\cite{bowles2024} and the link between trainability and classical simulability~\cite{cerezo2023}. Published EuroSAT gains rest on weak or missing classical baselines, single runs and no significance tests. Our own data produced an apparent lead under the same conditions, which a pre-registered check then removed. We therefore recommend that QML studies on classical images report (i) a classical counterpart that differs only in the quantum block, tuned on the same budget; (ii) a no-block ablation; (iii) several seeds and a paired test; and (iv) pre-registration for any result found after exploratory runs.
 
@@ -157,6 +183,7 @@ We thank Dr.\ Prabhu Rajagopal for supervision and advice.
 
 \begin{thebibliography}{99}\small
 \bibitem{bowles2024} J.~Bowles, S.~Ahmed, M.~Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' arXiv:2403.07059, 2024.
+\bibitem{bui2026} C.~V.~Bui, Q.-T.~Vo, ``Generalization behavior of variational quantum heads in extreme low-label multispectral classification,'' in \emph{Proc.\ 3rd Int.\ Conf.\ on Electronics, Communications and Intelligent Science (ECIS)}, IEEE, 2026, doi:10.1109/ECIS69634.2026.11604456.
 \bibitem{cerezo2023} M.~Cerezo et al., ``Does provable absence of barren plateaus imply classical simulability?'' arXiv:2312.09121, 2023.
 \bibitem{havlicek2019} V.~Havl\'{i}\v{c}ek et al., ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol.~567, pp.~209--212, 2019.
 \bibitem{helber2019} P.~Helber, B.~Bischke, A.~Dengel, D.~Borth, ``EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification,'' \emph{IEEE JSTARS}, vol.~12, no.~7, pp.~2217--2226, 2019.
