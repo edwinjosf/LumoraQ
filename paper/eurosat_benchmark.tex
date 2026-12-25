@@ -128,6 +128,7 @@ We trained the authors' three circuits, their two classical networks and one ext
 \begin{table}[t]
 \centering\small
 \caption{Re-run of~\cite{sebastianelli2022} from the authors' code, 10 classes, test accuracy (\%), mean $\pm$ s.d.\ over 3 seeds. $\Delta$: paired difference to the Real Amplitudes model (paired $t$-test $p$).}\label{tab:seb}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
 Model & RGB & 13 bands & Paper\\
@@ -140,7 +141,7 @@ No-entanglement circuit & 83.89 $\pm$ 1.12 & 94.48 $\pm$ 1.59 & 79\\
 Classical v1 (dense 8, 16) & 67.43 $\pm$ 11.67 & 95.27 $\pm$ 0.44 & 82--83\\
 Classical v2 (dense 128, 64, 32) & 84.55 $\pm$ 1.54 & 94.81 $\pm$ 0.32 & 83\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The 9-point gain does not replicate. On RGB, the setting of the original code, the Real Amplitudes model reaches 85.8\%, not 92\%, and the same model with a dense layer in place of the circuit is within 0.6 points ($p=0.48$). Classical v2, trained with Adam instead of SGD, reaches 84.6\%. Classical v1 is unstable: its 8-unit ReLU layer loses units during training, and one seed fails to recognise Highway at all (F1 0.00), the same failure the paper reports for its no-entanglement circuit. With 13 bands every model reaches 93--95\% and all six lie within 2.2 points. The best model is a classical one (Classical v1, 95.3\%) and no difference to the Real Amplitudes model is significant. More spectral information raises every model by about 9 points, but it does not open a gap between quantum and classical. An earlier re-creation from the paper text alone, with an inferred architecture, gave the same conclusion (classical 16-node layer 88.4\% vs.\ entangled circuit 79.9\% on RGB). The reported gain is best explained by the different optimisers and the lack of a held-out test set, not by the circuit.
