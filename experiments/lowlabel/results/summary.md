@@ -131,3 +131,11 @@ Share of all 1,140 three-draw subsets of our 20 draws in which the circuit leads
 | 224 px, one untuned recipe | 4-qubit circuit | Standard linear head | 5% | -23.58 | -11.89 | 0.0% | 0.0% (≥ 4.3) |
 | 224 px, one untuned recipe | 4-qubit circuit | Matched dense, 4 units | 5% | +1.41 | +18.07 | 59.8% | 33.7% (≥ 4.3) |
 | 224 px, one untuned recipe | 8 qubits, no entanglement | Matched dense, 8 units | 5% | +1.95 | +4.33 | 100.0% | 0.1% (≥ 4.3) |
+
+## Whole backbone fine-tuned, 5% labels, 64 px, 10 draws
+
+| Head | Test accuracy | 8-qubit circuit minus this head (95% CI) |
+|---|---|---|
+| Standard linear head | 93.36 ± 0.66 | -1.06 (-1.39, -0.72) |
+| Matched dense, 8 units | 92.85 ± 0.29 | -0.55 (-1.02, -0.14) |
+| 8-qubit circuit | 92.30 ± 0.73 | - |
