@@ -47,13 +47,22 @@ baseline. Under the pre-registered rule, the claim that the gain comes from the 
   noise of the full circuits (difference -0.20, 95% CI -0.66 to +0.16).
 - **Choosing the epoch by validation accuracy** instead of taking the last one does not change the picture (-0.52 against the classical block).
 
-The residual version, the single generic circuit and a small CNN are still running and will be added here.
+- **Tailoring circuits to bands makes no difference here.** The paper's central idea is a circuit designed for each channel, reported as 1.8 points better
+  than the best generic one. In 5 seeds the two tie (92.44 for the generic circuit, difference -0.03, 95% CI -0.55 to +0.54).
+- **A small ordinary CNN does better.** With 8,258 weights in total, fewer than QMC-Net, it reaches 93.52 ± 0.39 (10 seeds, ahead in all 10).
+- **The residual version does not replicate.** The paper reports 94.69%, an improvement of 0.9 points. Here it overfits (about 99% on training images) and
+  drops to 90.29 (5 seeds). The classical block with the same residual layer gets 91.83 and is ahead in 5 of 5 seeds.
+- **A gentler start does not rescue the circuits.** Added after seeing the main result: starting all angles near zero gives 92.42 (5 seeds), the same
+  as the standard start on those seeds.
+
+With 5 seeds the smallest possible p-value is 0.06, so the 5-seed comparisons are descriptive.
 
 ## Limits
 
 - **Our QMC-Net is 1.6 points below the paper's 93.80%**, and our best seed reached 92.9%. The paper does not state the input scaling, dropout,
   initial angles or embedding axis, and the authors' code was not available to us. Some choice of theirs may suit the circuits better. It would have to add at least
   0.6 points to the circuits and nothing to the classical block to close the gap.
+- The residual result also shows that our training setup differs from theirs somewhere: the paper's curves show no overfitting.
 - Input scaling matters a lot (4 to 7 points for the quantum model after 10 epochs). It was picked on validation data of a separate seed; the scaling used was the
   best of three for the quantum model as well as for the classical blocks.
 - No model was tuned. All use the paper's learning rate, batch size and number of epochs.

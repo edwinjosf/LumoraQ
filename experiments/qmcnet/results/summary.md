@@ -11,6 +11,7 @@
 | Small CNN (separate model) | 8,258 | 10 | 93.52 ± 0.39 | 93.89 ± 0.25 |  |
 | QMC-Net circuits + residual | 21,828 | 5 | 90.29 ± 0.72 | 91.29 ± 0.36 | 94.69 |
 | Classical block + residual | 21,815 | 5 | 91.83 ± 0.26 | 92.49 ± 0.44 |  |
+| QMC-Net circuits, small initial angles (exploratory) | 9,396 | 5 | 92.42 ± 0.61 | 92.71 ± 0.39 |  |
 
 ## Paired differences (points)
 
@@ -25,3 +26,6 @@
 | Classical block, same size minus Nothing (paper's ablation) | 10 | +7.03 (+6.73, +7.34) | 10/10 | 0.002 | +6.65 |
 | QMC-Net circuits + residual minus Classical block + residual | 5 | -1.54 (-2.21, -0.81) | 0/5 | 0.062 | -1.20 |
 | QMC-Net circuits + residual minus QMC-Net circuits | 5 | -2.12 (-2.90, -1.61) | 0/5 | 0.062 | -1.20 |
+| QMC-Net circuits, small initial angles (exploratory) minus QMC-Net circuits | 5 | +0.01 (-0.33, +0.35) | 2/5 | 0.88 | +0.22 |
+| QMC-Net circuits, small initial angles (exploratory) minus Classical block, same size | 5 | -0.78 (-1.24, -0.08) | 1/5 | 0.12 | -0.36 |
+| QMC-Net circuits, small initial angles (exploratory) minus Circuits without entanglement | 5 | -0.63 (-0.87, -0.36) | 0/5 | 0.062 | -0.39 |
