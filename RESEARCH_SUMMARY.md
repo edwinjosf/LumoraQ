@@ -19,16 +19,47 @@ models replace this head with a Variational Quantum Classifier (VQC)
 implemented in PennyLane, using AngleEmbedding for data encoding and
 BasicEntanglerLayers as the trainable ansatz.
 
-All models were trained on the same 70/15/15 train/validation/test split
-(18,900 / 4,050 / 4,050 images) and evaluated on the same held-out 4,050-image
-test set, allowing direct comparison.
+## Corrected results (December 2026)
 
-| Model                     | Architecture                          | Test Accuracy |
-|---------------------------|----------------------------------------|---------------|
-| BaselineCNN               | 2 conv layers, classical head          | 84.10% (val)  |
-| StrongCNN                 | 4 conv layers + BN/Dropout, classical head | 93%       |
-| HybridModel (4-qubit VQC) | StrongCNN features + 4-qubit VQC head  | 59%           |
-| HybridModel (8-qubit VQC) | StrongCNN features + 8-qubit VQC head  | 76%           |
+The June 2026 numbers further down were measured with three faults, now fixed in `src/`:
+
+1. **Test images were used in training.** Each notebook drew its own split, so about 70% of the
+   test images had been used to train the backbone.
+2. **Validation and test images were augmented** in the hybrid runs.
+3. **The frozen backbone was not fully frozen.** Its BatchNorm statistics kept changing.
+
+The four models were retrained with one fixed split (18,900 / 4,050 / 4,050 images) and evaluated once
+on its test images. Details are in [experiments/headline](experiments/headline/README.md).
+
+| Model | June 2026 | Corrected test accuracy |
+|---|---|---|
+| BaselineCNN | 84.10% (validation) | 83.95% |
+| StrongCNN | 93.26% | 90.44% |
+| Hybrid, 4-qubit VQC | 63.04% | 62.19 ± 2.80% |
+| Hybrid, 8-qubit VQC | 78.35% | 70.56 ± 6.38% |
+
+The hybrid results depend strongly on the random seed: the 8-qubit model ranges from 62.3% to 77.3%
+over five seeds.
+The June figures of 64.10% and 78.35%, two runs of the same 8-qubit design, lie inside or just above
+that range, so a single run says little. The 8-qubit model beats the 4-qubit one by 8.4 points on average, not the 15 points reported in June.
+The two CNN rows are single runs. Better training settings raise the accuracies a lot: with tuned training and a
+stronger backbone, an 8-qubit head reaches 94.6% and a classical 8-unit head 95.6% (`experiments/4class`).
+
+These four models are not a fair quantum-classical comparison, because their heads differ in size and
+tuning. Matched comparisons are in [experiments/](experiments/README.md): no 8-qubit model there
+has a significant lead over the best classical model of matching size once the result is repeated over seeds.
+
+The trainable parameter counts below are also wrong. The hybrids train 1,094 weights (4 qubits) and 2,178
+(8 qubits), of which only 8 and 16 are circuit angles. BaselineCNN has 1.06M weights and StrongCNN 4.26M.
+
+---
+
+**The sections below are the June 2026 write-up. They are kept as a record and use the old numbers.**
+
+## June 2026: first runs, backbone trained from scratch
+
+The classical accuracies were those in the table above. The hybrid models scored 59% with 4 qubits
+and 76% with 8.
 
 ## Key Finding 1: The 4-Qubit Bottleneck Causes Systematic Pairwise Class Collapse
 
@@ -105,7 +136,7 @@ additional gains.
 
 ---
 
-## Updated Results — Pretrained Backbone
+## June 2026: second runs, pretrained backbone
 
 A second experimental run was conducted with a key architectural change: rather
 than training the full hybrid model end-to-end from random initialization, the
@@ -206,7 +237,7 @@ classifier's needs.
 seeds should be characterized to understand the stability of the quantum
 training procedure and establish confidence intervals around reported results.
 
-## Conclusion
+## Conclusion (June 2026)
 
 This work demonstrates a complete, working hybrid quantum-classical pipeline
 for satellite image classification, with results directly comparable to a strong

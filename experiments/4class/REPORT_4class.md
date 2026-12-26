@@ -2,7 +2,7 @@
 
 **Headline:** on the best-case 4-class subset (Forest, Highway, Residential, SeaLake), the
 8-qubit hybrid reaches **99.63 % ± 0.03 % held-out test accuracy** (5 seeds, frozen backbone),
-compared with 78.35 % for the earlier 10-class 8-qubit hybrid.
+compared with 70.56 ± 6.38 % for the 10-class 8-qubit hybrid (`experiments/headline`; first reported as 78.35 %).
 
 This subset was **picked because it is the easiest** (see "Choosing the classes"), so treat it as a
 best case. A classical head of the same size does just as well on it (99.65 %), and on the
@@ -47,8 +47,8 @@ fine-tuned **98.20 ± 0.16** (3 seeds: 98.16, 98.41, 98.03). That is still a lit
    backbones stay in eval mode, so BatchNorm statistics don't drift. The test split is used only
    in step 3.
 3. **Backbone retrained on that split** (`step1_backbone.py`, 30 epochs, AdamW + cosine,
-   10-class test 95.78 % vs 93 % before). The released StrongCNN checkpoint was trained on an
-   unseeded split, so it had likely seen some of these test images. It is not used.
+   10-class test 95.78 %). The released StrongCNN checkpoint was trained on an
+   unseeded split, so it had seen about 70 % of these test images. It is not used.
 4. **Batched circuit simulation** (PennyLane parameter broadcasting) instead of a Python loop over
    samples. A 128-sample forward+backward pass now takes about 0.1 s.
 
