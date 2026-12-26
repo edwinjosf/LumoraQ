@@ -1,0 +1,39 @@
+split sizes 18900 4050 4050
+  ep   1  loss 1.0499  val 0.7343  (104s)
+  ep   2  loss 0.6380  val 0.7383  (105s)
+  ep   3  loss 0.4973  val 0.8096  (105s)
+  ep   4  loss 0.4522  val 0.8600  (114s)
+  ep   5  loss 0.3849  val 0.8348  (122s)
+  ep   6  loss 0.3419  val 0.9022  (116s)
+  ep   7  loss 0.3399  val 0.8743  (120s)
+  ep   8  loss 0.2993  val 0.8264  (121s)
+  ep   9  loss 0.2641  val 0.8064  (117s)
+  ep  10  loss 0.2499  val 0.8948  (113s)
+  ep  11  loss 0.2304  val 0.9232  (108s)
+  ep  12  loss 0.2056  val 0.9314  (109s)
+  ep  13  loss 0.1857  val 0.9165  (110s)
+  ep  14  loss 0.1817  val 0.9319  (108s)
+  ep  15  loss 0.1638  val 0.9230  (103s)
+  ep  16  loss 0.1480  val 0.9449  (102s)
+  ep  17  loss 0.1408  val 0.9425  (101s)
+  ep  18  loss 0.1216  val 0.9393  (107s)
+  ep  19  loss 0.1184  val 0.9536  (111s)
+  ep  20  loss 0.1097  val 0.9548  (103s)
+  ep  21  loss 0.1021  val 0.9514  (101s)
+  ep  22  loss 0.0922  val 0.9546  (99s)
+  ep  23  loss 0.0832  val 0.9541  (102s)
+  ep  24  loss 0.0803  val 0.9617  (103s)
+  ep  25  loss 0.0742  val 0.9632  (105s)
+  ep  26  loss 0.0676  val 0.9632  (99s)
+  ep  27  loss 0.0667  val 0.9610  (104s)
+  ep  28  loss 0.0647  val 0.9625  (101s)
+  ep  29  loss 0.0661  val 0.9627  (104s)
+  ep  30  loss 0.0603  val 0.9635  (101s)
+10-class StrongCNN  val 0.9635  test 0.9578
+top 5:
+  {'classes': ['Forest', 'Highway', 'Residential', 'SeaLake'], 'val_acc_restricted': 0.9982608695652174}
+  {'classes': ['Forest', 'PermanentCrop', 'Residential', 'SeaLake'], 'val_acc_restricted': 0.9982608695652174}
+  {'classes': ['Forest', 'Highway', 'Industrial', 'SeaLake'], 'val_acc_restricted': 0.9981818181818182}
+  {'classes': ['AnnualCrop', 'Forest', 'Industrial', 'SeaLake'], 'val_acc_restricted': 0.9971014492753624}
+  {'classes': ['Forest', 'Highway', 'PermanentCrop', 'SeaLake'], 'val_acc_restricted': 0.996969696969697}
+picked: {'easy': ['Forest', 'Highway', 'Residential', 'SeaLake'], 'median': ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture'], 'hard': ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop']}

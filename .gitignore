@@ -17,3 +17,13 @@ Thumbs.db
 # Environment
 venv/
 .env
+
+# 4-class experiment checkpoints
+checkpoints/**/*.pth
+
+# cached backbone features (step 4)
+checkpoints/**/*.npz
+checkpoints/**/*.pt
+
+# low-label study: cached images/features live outside the repo tree
+experiments/lowlabel/__pycache__/

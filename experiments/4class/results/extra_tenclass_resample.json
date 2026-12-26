@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "resample": 0,
+      "n_train": 15120,
+      "qsvm": {
+        "test_acc": 0.9479012345679012,
+        "val_acc": 0.9523456790123457,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.1,
+          "C": 1000,
+          "val_acc": 0.9523456790123457,
+          "offdiag_mean": 0.8574659110796189,
+          "offdiag_std": 0.07166462923041365
+        },
+        "n_support": 1249
+      },
+      "rbf": {
+        "test_acc": 0.9488888888888889,
+        "val_acc": 0.9530864197530864,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 100,
+          "val_acc": 0.9530864197530864,
+          "offdiag_mean": 0.5768109592472042,
+          "offdiag_std": 0.17654275688387797
+        },
+        "n_support": 1346
+      },
+      "mcnemar": {
+        "qsvm_right_rbf_wrong": 7,
+        "rbf_right_qsvm_wrong": 11,
+        "p_value": 0.480682373046875
+      }
+    },
+    {
+      "resample": 1,
+      "n_train": 15120,
+      "qsvm": {
+        "test_acc": 0.9479012345679012,
+        "val_acc": 0.9501234567901234,
+        "config": {
+          "model": "qsvm",
+          "fmap": "zz",
+          "bandwidth": 0.1,
+          "C": 100,
+          "val_acc": 0.9501234567901234,
+          "offdiag_mean": 0.8584660345667503,
+          "offdiag_std": 0.07034003736733144
+        },
+        "n_support": 1526
+      },
+      "rbf": {
+        "test_acc": 0.9476543209876543,
+        "val_acc": 0.951358024691358,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.375,
+          "C": 10,
+          "val_acc": 0.951358024691358,
+          "offdiag_mean": 0.05229306678452193,
+          "offdiag_std": 0.13073266490099397
+        },
+        "n_support": 1996
+      },
+      "mcnemar": {
+        "qsvm_right_rbf_wrong": 34,
+        "rbf_right_qsvm_wrong": 33,
+        "p_value": 1.0
+      }
+    },
+    {
+      "resample": 2,
+      "n_train": 15120,
+      "qsvm": {
+        "test_acc": 0.951358024691358,
+        "val_acc": 0.9530864197530864,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.3,
+          "C": 100,
+          "val_acc": 0.9530864197530864,
+          "offdiag_mean": 0.5133829677472085,
+          "offdiag_std": 0.1959631370912814
+        },
+        "n_support": 1314
+      },
+      "rbf": {
+        "test_acc": 0.951358024691358,
+        "val_acc": 0.9525925925925925,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.0375,
+          "C": 100,
+          "val_acc": 0.9525925925925925,
+          "offdiag_mean": 0.5765584964472845,
+          "offdiag_std": 0.17612903694950946
+        },
+        "n_support": 1302
+      },
+      "mcnemar": {
+        "qsvm_right_rbf_wrong": 5,
+        "rbf_right_qsvm_wrong": 5,
+        "p_value": 1.0
+      }
+    },
+    {
+      "resample": 3,
+      "n_train": 15120,
+      "qsvm": {
+        "test_acc": 0.9518518518518518,
+        "val_acc": 0.9543209876543209,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.2,
+          "C": 1000,
+          "val_acc": 0.9543209876543209,
+          "offdiag_mean": 0.7331507101965026,
+          "offdiag_std": 0.1273818849060909
+        },
+        "n_support": 1183
+      },
+      "rbf": {
+        "test_acc": 0.951358024691358,
+        "val_acc": 0.9543209876543209,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 100,
+          "val_acc": 0.9543209876543209,
+          "offdiag_mean": 0.2193315134551766,
+          "offdiag_std": 0.20622807758952297
+        },
+        "n_support": 1387
+      },
+      "mcnemar": {
+        "qsvm_right_rbf_wrong": 24,
+        "rbf_right_qsvm_wrong": 22,
+        "p_value": 0.8829959121223965
+      }
+    },
+    {
+      "resample": 4,
+      "n_train": 15120,
+      "qsvm": {
+        "test_acc": 0.948395061728395,
+        "val_acc": 0.9518518518518518,
+        "config": {
+          "model": "qsvm",
+          "fmap": "ry",
+          "bandwidth": 0.75,
+          "C": 10,
+          "val_acc": 0.9518518518518518,
+          "offdiag_mean": 0.07931995596098479,
+          "offdiag_std": 0.1550690199739349
+        },
+        "n_support": 1889
+      },
+      "rbf": {
+        "test_acc": 0.9496296296296296,
+        "val_acc": 0.9520987654320988,
+        "config": {
+          "model": "rbf",
+          "gamma": 0.125,
+          "C": 10,
+          "val_acc": 0.9520987654320988,
+          "offdiag_mean": 0.22087619929721802,
+          "offdiag_std": 0.20657623676401093
+        },
+        "n_support": 1564
+      },
+      "mcnemar": {
+        "qsvm_right_rbf_wrong": 15,
+        "rbf_right_qsvm_wrong": 20,
+        "p_value": 0.4995598332025112
+      }
+    }
+  ],
+  "note": "80% stratified train subsets; tuning on 5000 of them; same val/test"
+}

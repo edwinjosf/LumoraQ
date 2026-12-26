@@ -1,0 +1,7 @@
+median ['Forest', 'HerbaceousVegetation', 'Highway', 'Pasture'] frozen quantum cfg={'head': 'quantum', 'ansatz': 'basic', 'layers': 4, 'readout': 'linear', 'lr': 0.01, 'val_acc': 0.9879364967346191}
+  seed 0: val 0.9854  TEST 0.9848
+  seed 1: val 0.9873  TEST 0.9822
+  seed 2: val 0.9867  TEST 0.9854
+  seed 3: val 0.9873  TEST 0.9854
+  seed 4: val 0.9860  TEST 0.9829
+  => TEST 0.9841 ± 0.0013

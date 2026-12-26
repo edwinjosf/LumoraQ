@@ -1,0 +1,35 @@
+10 classes: train 18900 val 4050 test 4050
+  classical8 seed 0: val 0.9622 test 0.9565  (4s)
+  classical8 seed 1: val 0.9627 test 0.9553  (2s)
+  classical8 seed 2: val 0.9642 test 0.9565  (2s)
+  vqc_L4     seed 0: val 0.9474 test 0.9422  (236s)
+  vqc_L4     seed 1: val 0.9469 test 0.9469  (242s)
+  vqc_L4     seed 2: val 0.9521 test 0.9496  (243s)
+  linear256  seed 0: val 0.9637 test 0.9543  (1s)
+  linear256  seed 1: val 0.9652 test 0.9568  (1s)
+  linear256  seed 2: val 0.9647 test 0.9590  (1s)
+    qsvm ry b=0.05  best val 0.9469  offdiag 0.9802 ± 0.0108
+    qsvm ry b=0.1   best val 0.9499  offdiag 0.9235 ± 0.0405
+    qsvm ry b=0.2   best val 0.9481  offdiag 0.7334 ± 0.1263
+    qsvm ry b=0.3   best val 0.9509  offdiag 0.5139 ± 0.1956
+    qsvm ry b=0.5   best val 0.9521  offdiag 0.2093 ± 0.2136
+    qsvm ry b=0.75  best val 0.9494  offdiag 0.0786 ± 0.1551
+    qsvm ry b=1.0   best val 0.9491  offdiag 0.0394 ± 0.1102
+    qsvm zz b=0.05  best val 0.9506  offdiag 0.9612 ± 0.0209
+    qsvm zz b=0.1   best val 0.9499  offdiag 0.8578 ± 0.0706
+    qsvm zz b=0.2   best val 0.9509  offdiag 0.5793 ± 0.1643
+    qsvm zz b=0.3   best val 0.9514  offdiag 0.3433 ± 0.1941
+    qsvm zz b=0.5   best val 0.9430  offdiag 0.1151 ± 0.1294
+    qsvm zz b=0.75  best val 0.9227  offdiag 0.0283 ± 0.0588
+    qsvm zz b=1.0   best val 0.8674  offdiag 0.0116 ± 0.0291
+    rbf gamma=0.0013   best val 0.9464
+    rbf gamma=0.0037   best val 0.9499
+    rbf gamma=0.0125   best val 0.9494
+    rbf gamma=0.0375   best val 0.9509
+    rbf gamma=0.1250   best val 0.9531
+    rbf gamma=0.3750   best val 0.9511
+    rbf gamma=1.2500   best val 0.9452
+  qsvm: TEST 0.9528  cfg {'model': 'qsvm', 'fmap': 'ry', 'bandwidth': 0.5, 'C': 10, 'val_acc': 0.9520987654320988, 'offdiag_mean': 0.20925176170815385, 'offdiag_std': 0.21360948044586428}
+  rbf: TEST 0.9509  cfg {'model': 'rbf', 'gamma': 0.125, 'C': 10, 'val_acc': 0.9530864197530864, 'offdiag_mean': 0.21933700904430004, 'offdiag_std': 0.20657664224802408}
+  McNemar {'qsvm_right_rbf_wrong': 11, 'rbf_right_qsvm_wrong': 3, 'p_value': 0.057373046875}
+done in 1146s

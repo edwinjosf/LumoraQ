@@ -1,0 +1,20 @@
+== hard: ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop']  train 7350  val 1575
+  q basic    L2 linear lr0.01  val 0.9606
+  q basic    L2 direct lr0.01  val 0.9594
+  q basic    L4 linear lr0.01  val 0.9619
+  q basic    L4 direct lr0.01  val 0.9625
+  q basic    L6 linear lr0.01  val 0.9638
+  q basic    L6 direct lr0.01  val 0.9619
+  q strong   L2 linear lr0.01  val 0.9600
+  q strong   L2 direct lr0.01  val 0.9568
+  q strong   L4 linear lr0.01  val 0.9600
+  q strong   L4 direct lr0.01  val 0.9619
+  q strong   L6 linear lr0.01  val 0.9562
+  q strong   L6 direct lr0.01  val 0.9600
+  q reupload L2 linear lr0.01  val 0.9537
+  q reupload L2 direct lr0.01  val 0.9530
+  q reupload L4 linear lr0.01  val 0.9467
+  q reupload L4 direct lr0.01  val 0.9575
+  q reupload L6 linear lr0.01  val 0.9505
+  q reupload L6 direct lr0.01  val 0.9543
+  classical8 lr0.01  val 0.9613

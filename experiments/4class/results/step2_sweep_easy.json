@@ -1,0 +1,159 @@
+{
+  "classes": [
+    "Forest",
+    "Highway",
+    "Residential",
+    "SeaLake"
+  ],
+  "rows": [
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 2,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9976811408996582
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 2,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9982608556747437
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 4,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9976811408996582
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 4,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9982608556747437
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 6,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9982608556747437
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 6,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9988405704498291
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 2,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9982608556747437
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 2,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9976811408996582
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 4,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9988405704498291
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 4,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9988405704498291
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 6,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9982608556747437
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 6,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9988405704498291
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 2,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9976811408996582
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 2,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9988405704498291
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 4,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9965217113494873
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 4,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9971014261245728
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 6,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9976811408996582
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 6,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9959420561790466
+    },
+    {
+      "head": "classical8",
+      "lr": 0.01,
+      "val_acc": 0.9988405704498291
+    }
+  ]
+}

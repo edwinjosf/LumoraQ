@@ -1,0 +1,20 @@
+== easy: ['Forest', 'Highway', 'Residential', 'SeaLake']  train 8050  val 1725
+  q basic    L2 linear lr0.01  val 0.9977
+  q basic    L2 direct lr0.01  val 0.9983
+  q basic    L4 linear lr0.01  val 0.9977
+  q basic    L4 direct lr0.01  val 0.9983
+  q basic    L6 linear lr0.01  val 0.9983
+  q basic    L6 direct lr0.01  val 0.9988
+  q strong   L2 linear lr0.01  val 0.9983
+  q strong   L2 direct lr0.01  val 0.9977
+  q strong   L4 linear lr0.01  val 0.9988
+  q strong   L4 direct lr0.01  val 0.9988
+  q strong   L6 linear lr0.01  val 0.9983
+  q strong   L6 direct lr0.01  val 0.9988
+  q reupload L2 linear lr0.01  val 0.9977
+  q reupload L2 direct lr0.01  val 0.9988
+  q reupload L4 linear lr0.01  val 0.9965
+  q reupload L4 direct lr0.01  val 0.9971
+  q reupload L6 linear lr0.01  val 0.9977
+  q reupload L6 direct lr0.01  val 0.9959
+  classical8 lr0.01  val 0.9988
