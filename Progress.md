@@ -1,8 +1,11 @@
 # LumoraQ — Progress Log
 
+> The test accuracies logged for June 2026 (93%, 63.04%, 78.35%) were measured partly on images the
+> models or their backbone had been trained on. Corrected numbers are under [December 2026](#december-2026).
+
 ---
 
-## June 9, 2025
+## June 9, 2026
 
 ### Project Initialization
 - Created fresh GitHub repository with proper structure
@@ -117,7 +120,7 @@ Full evaluation of the best StrongCNN checkpoint (`strong_cnn_best.pth`) on the 
 
 ---
 
-## June 13, 2025
+## June 13, 2026
 
 ### Quantum Phase — Infrastructure
 
@@ -125,7 +128,6 @@ Full evaluation of the best StrongCNN checkpoint (`strong_cnn_best.pth`) on the 
 - Implemented `HybridModel` in `src/models.py` — StrongCNN pretrained feature extractor + VQC classifier head
 - Updated `src/train.py` — added optional optimizer parameter and versioned checkpoint saving
 - Updated `src/utils.py` — added `get_quantum_device()` (returns CPU; PennyLane simulator not MPS-compatible)
-- Added `get_small_dataloaders()` to `src/dataset.py` for faster quantum iteration
 - Made `quantum.py` configurable via `make_quantum_layer(n_qubits, n_layers)` — qubit count controlled per notebook
 - Added versioned checkpoint saving to `src/train.py` — prevents results being overwritten between runs
 
@@ -197,7 +199,7 @@ Full evaluation of the best StrongCNN checkpoint (`strong_cnn_best.pth`) on the 
 
 ---
 
-## June 14, 2025
+## June 14, 2026
 
 ### Experiment 5 — HybridModel 8-qubit VQC
 
@@ -273,6 +275,34 @@ Full evaluation of the best StrongCNN checkpoint (`strong_cnn_best.pth`) on the 
 - Quantum phase complete
 - Both 4-qubit and 8-qubit hybrid models benchmarked against 93% classical baseline
 - Key finding: 8-qubit VQC with pretrained backbone achieves 78.35% — only 14.65 points behind classical with 1,086 parameters vs 1.5 million
+
+---
+
+## December 2026
+
+### Evaluation fixes and rerun
+
+- One fixed, stratified split for the whole repository (`split_indices` in `src/dataset.py`)
+- Augmentation on training images only
+- Frozen backbone stays in evaluation mode
+- Notebook 04 now builds a 4-qubit model (it had been building an 8-qubit one)
+
+| Model | June 2026 | Corrected test accuracy |
+|---|---|---|
+| BaselineCNN | 84.10% (val) | 83.95% |
+| StrongCNN | 93.26% | 90.44% |
+| HybridModel 4-qubit VQC | 63.04% | 62.19 ± 2.80% |
+| HybridModel 8-qubit VQC | 78.35% | 70.56 ± 6.38% |
+
+The hybrids train 1,094 (4-qubit) and 2,178 (8-qubit) weights, not the ~540 and ~1,086 logged in June.
+Details: [experiments/headline](experiments/headline/README.md).
+
+### New studies
+
+- [4class](experiments/4class/REPORT_4class.md): 8-qubit VQC and QSVM against matched classical models
+- [sebastianelli](experiments/sebastianelli/results/summary.md): re-run of a published 9-point quantum gain, on RGB and 13 bands
+- [lowlabel](experiments/lowlabel/REPORT.md): test of a reported gain with 5% of the labels
+- [paper](paper/): draft built from these studies
 
 ---
 
