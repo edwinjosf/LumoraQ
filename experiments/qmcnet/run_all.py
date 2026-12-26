@@ -10,6 +10,8 @@ JOBS = [(m, s) for s in range(10) for m in ('qmc', 'dense', 'none', 'cos', 'noen
 JOBS += [('cnn', s) for s in range(10)]
 JOBS += [(m, s) for s in range(5) for m in ('dense+res', 'realamp', 'qmc+res')]
 
+# exploratory, added after the main result: python train.py qmc-small <0-4> --out results/exploratory
+
 
 def worker(core, q):
     while True:

@@ -14,13 +14,13 @@ RES = os.path.join(HERE, 'results')
 NAMES = {'qmc': 'QMC-Net circuits', 'dense': 'Classical block, same size', 'noent': 'Circuits without entanglement',
          'cos': 'Cosine, no weights', 'none': "Nothing (paper's ablation)", 'realamp': 'One generic circuit for all bands',
          'cnn': 'Small CNN (separate model)', 'qmc+res': 'QMC-Net circuits + residual',
-         'dense+res': 'Classical block + residual'}
+         'dense+res': 'Classical block + residual', 'qmc-small': 'QMC-Net circuits, small initial angles (exploratory)'}
 PAPER = {'qmc': 93.80, 'none': 84.54, 'realamp': 92.04, 'qmc+res': 94.69}
 
 
 def load():
     R = {}
-    for f in glob.glob(os.path.join(RES, 'final', '*.json')):
+    for f in glob.glob(os.path.join(RES, 'final', '*.json')) + glob.glob(os.path.join(RES, 'exploratory', '*.json')):
         d = json.load(open(f))
         R.setdefault(d['model'], {})[d['seed']] = d
     return R
@@ -55,7 +55,8 @@ def main():
     holm[prim[hi]] = max(holm[prim[lo]], p[hi])
     md += ['\n## Paired differences (points)\n', '| Comparison | Seeds | Last epoch (95% CI) | Seeds ahead | p | Best validation epoch |', '|---|---|---|---|---|---|']
     for a, b in prim + [('qmc', 'noent'), ('qmc', 'cos'), ('qmc', 'cnn'), ('qmc', 'realamp'), ('dense', 'none'),
-                        ('qmc+res', 'dense+res'), ('qmc+res', 'qmc')]:
+                        ('qmc+res', 'dense+res'), ('qmc+res', 'qmc'), ('qmc-small', 'qmc'),
+                        ('qmc-small', 'dense'), ('qmc-small', 'noent')]:
         d = paired(R, a, b)
         if len(d) < 2:
             continue

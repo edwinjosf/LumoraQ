@@ -7,7 +7,10 @@
 | Circuits without entanglement | 9,267 | 10 | 92.99 ± 0.37 | 92.96 ± 0.33 |  |
 | Cosine, no weights | 8,853 | 10 | 92.42 ± 0.38 | 92.57 ± 0.35 |  |
 | Nothing (paper's ablation) | 8,853 | 10 | 85.78 ± 0.47 | 86.15 ± 0.51 | 84.54 |
-| Small CNN (separate model) | 8,258 | 7 | 93.41 ± 0.36 | 93.86 ± 0.24 |  |
+| One generic circuit for all bands | 9,001 | 5 | 92.44 ± 0.45 | 92.43 ± 0.35 | 92.04 |
+| Small CNN (separate model) | 8,258 | 10 | 93.52 ± 0.39 | 93.89 ± 0.25 |  |
+| QMC-Net circuits + residual | 21,828 | 5 | 90.29 ± 0.72 | 91.29 ± 0.36 | 94.69 |
+| Classical block + residual | 21,815 | 5 | 91.83 ± 0.26 | 92.49 ± 0.44 |  |
 
 ## Paired differences (points)
 
@@ -17,5 +20,8 @@
 | QMC-Net circuits minus Classical block, same size | 10 | -0.60 (-0.92, -0.27) | 2/10 | 0.014 (Holm) | -0.52 |
 | QMC-Net circuits minus Circuits without entanglement | 10 | -0.77 (-1.11, -0.47) | 0/10 | 0.002 | -0.67 |
 | QMC-Net circuits minus Cosine, no weights | 10 | -0.20 (-0.66, +0.16) | 3/10 | 0.44 | -0.29 |
-| QMC-Net circuits minus Small CNN (separate model) | 7 | -1.05 (-1.39, -0.73) | 0/7 | 0.016 | -1.47 |
+| QMC-Net circuits minus Small CNN (separate model) | 10 | -1.31 (-1.74, -0.93) | 0/10 | 0.002 | -1.60 |
+| QMC-Net circuits minus One generic circuit for all bands | 5 | -0.03 (-0.55, +0.54) | 2/5 | 1 | +0.06 |
 | Classical block, same size minus Nothing (paper's ablation) | 10 | +7.03 (+6.73, +7.34) | 10/10 | 0.002 | +6.65 |
+| QMC-Net circuits + residual minus Classical block + residual | 5 | -1.54 (-2.21, -0.81) | 0/5 | 0.062 | -1.20 |
+| QMC-Net circuits + residual minus QMC-Net circuits | 5 | -2.12 (-2.90, -1.61) | 0/5 | 0.062 | -1.20 |
