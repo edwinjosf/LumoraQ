@@ -1,0 +1,37 @@
+{
+  "strong_cnn_results.json": {
+    "notebook": "03",
+    "recorded_accuracy": 0.9325925925925926,
+    "split_recovered": true,
+    "test_images_in_backbone_training": 0.705679012345679
+  },
+  "vqc_4q_fulldataset_results_v2.json": {
+    "notebook": "04",
+    "recorded_accuracy": 0.6303703703703704,
+    "split_recovered": true,
+    "test_images_in_backbone_training": 0.702716049382716
+  },
+  "vqc_8q_fulldataset_results.json": {
+    "notebook": "05",
+    "recorded_accuracy": 0.6409876543209877,
+    "split_recovered": true,
+    "test_images_in_backbone_training": 0.6982716049382716
+  },
+  "vqc_8q_fulldataset_results_v2.json": {
+    "notebook": "05",
+    "recorded_accuracy": 0.7834567901234568,
+    "split_recovered": false,
+    "test_images_in_backbone_training": 0.6982716049382716
+  },
+  "strong_cnn": {
+    "notebook_03_test": 0.9325925925925926,
+    "only_images_not_trained_on": 0.9278523489932886,
+    "own_test_split": 0.9254320987654321,
+    "own_val_split": 0.9212345679012346,
+    "own_val_split_augmented": 0.9039506172839507
+  },
+  "qubits_in_released_checkpoints": {
+    "hybrid_vqc_fulldataset_best.pth": 8,
+    "hybrid_vqc_8q_fulldataset_best.pth": 8
+  }
+}
