@@ -81,6 +81,12 @@ class SmallCNN(nn.Module):
 def build(name):
     if name == 'cnn':
         return SmallCNN()
+    if name == 'qmc-small':                 # exploratory: circuits start close to the identity
+        m = QMCNet('qmc')
+        with torch.no_grad():
+            for p in m.mid.parameters():
+                p.uniform_(-.1, .1)
+        return m
     kind, _, res = name.partition('+')
     return QMCNet(kind, res == 'res')
 
