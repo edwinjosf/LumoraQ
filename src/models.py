@@ -47,7 +47,7 @@ class StrongCNN(nn.Module):
 from src.quantum import VQCClassifier
 
 class HybridModel(nn.Module):
-    def __init__(self, n_classes=10):
+    def __init__(self, n_qubits=8, n_layers=2, n_classes=10, entangler='cnot'):
         super().__init__()
 
         # StrongCNN as feature extractor — everything except the classifier
@@ -65,8 +65,14 @@ class HybridModel(nn.Module):
         self.dropout = nn.Dropout(0.4)
         self.fc      = nn.Linear(64 * 16 * 16, 256)
 
-        # Quantum classifier head
-        self.vqc = VQCClassifier(in_features=256, n_qubits=8, n_classes=n_classes)
+        # Quantum classifier head — n_qubits controlled per notebook
+        self.vqc = VQCClassifier(
+            in_features=256,
+            n_qubits=n_qubits,
+            n_layers=n_layers,
+            n_classes=n_classes,
+            entangler=entangler
+        )
 
     def forward(self, x):
         x = self.features(x)
