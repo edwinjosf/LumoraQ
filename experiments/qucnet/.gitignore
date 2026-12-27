@@ -1,0 +1,5 @@
+*.so
+*.npy
+*.ckpt
+*.log
+__pycache__/
