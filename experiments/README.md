@@ -1,6 +1,6 @@
 # Experiments
 
-All studies use the same stratified 70/15/15 split (seed 1234, the one in `src/dataset.py`), augment
+Except where noted, the studies use the same stratified 70/15/15 split (seed 1234, the one in `src/dataset.py`), augment
 training images only (where augmentation is used), choose settings on validation images and use the
 test images once per run. Part of the Sebastianelli study uses the 13-band images instead of RGB.
 
@@ -10,6 +10,7 @@ test images once per run. Part of the Sebastianelli study uses the 13-band image
 | [4class/](4class/) | Do an 8-qubit VQC head and QSVM beat matched classical models? Includes the targeted tests and the pre-registered raw-pixel study | [REPORT_4class.md](4class/REPORT_4class.md), [pre-registration](4class/PREREGISTRATION_step8.md) | 3, 4 |
 | [sebastianelli/](sebastianelli/) | Does the 9-point gain of Sebastianelli et al. (2022) replicate, on RGB and 13 bands? | [summary.md](sebastianelli/results/summary.md) | 5 |
 | [lowlabel/](lowlabel/) | Does an 8-qubit head win with 5% of the labels, as Bui and Vo (2026) report? | [REPORT.md](lowlabel/REPORT.md), [pre-registration](lowlabel/PREREGISTRATION.md) | 6 |
+| [qucnet/](qucnet/) | Do the 16 quantum circuits of QuCNet (CVPR 2026) add accuracy? Uses its own 80/20 split per seed, as that paper does | [REPORT.md](qucnet/REPORT.md), [pre-registration](qucnet/PREREGISTRATION.md) | not used |
 
 ## Rebuilding the tables
 
@@ -19,6 +20,7 @@ The per-run results are in the repository, so the tables and figures can be rebu
 (cd experiments/4class && for s in make_report make_qsvm_report make_extra_report make_rawpixels_report make_confirm_report; do python $s.py; done)
 (cd experiments/sebastianelli && python make_report.py)
 (cd experiments/lowlabel && python analyse.py)
+(cd experiments/qucnet && python analyse.py)
 python paper/make_numbers.py        # paper/numbers.tex
 ```
 
