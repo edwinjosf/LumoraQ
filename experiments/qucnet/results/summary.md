@@ -22,7 +22,10 @@
 
 | Model | Weights | Seeds | Test accuracy, last epoch (%) | Best epoch picked on the test images (%) |
 |---|---|---|---|---|
-| QuCNet circuits | 78,106 | 2 | 97.19 ± 0.00 | 97.30 ± 0.03 |
-| No circuits, features repeated | 78,042 | 2 | 97.23 ± 0.12 | 97.42 ± 0.04 |
+| QuCNet circuits | 78,106 | 10 | 97.29 ± 0.22 | 97.42 ± 0.18 |
+| No circuits, features repeated | 78,042 | 10 | 97.30 ± 0.24 | 97.44 ± 0.21 |
 
-Circuits minus no circuits by seed: -0.13, +0.04
+| Circuits minus none, 200 epochs | Seeds | Mean (95% t interval) | Range over seeds | Seeds ahead | Wilcoxon p |
+|---|---|---|---|---|---|
+| **Test: new seeds only** (2 to 9) | 8 | +0.00 (-0.30, +0.31) | -0.30 to +0.80 | 4/8 | 0.64 |
+| All seeds (0 and 1 were known before the plan) | 10 | -0.01 (-0.24, +0.23) | -0.30 to +0.80 | 5/10 | 0.56 |
