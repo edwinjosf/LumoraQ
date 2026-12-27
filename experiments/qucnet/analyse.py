@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.stats import wilcoxon
+from scipy.stats import t, wilcoxon
 
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results')
 NAMES = {'qucnet': 'QuCNet circuits', 'trig': 'Classical block, same size', 'noent': 'Circuits without entanglement',
@@ -31,6 +31,10 @@ def paired(R, a, b, key='acc'):
 def boot(d, n=20000):
     g = np.random.RandomState(0)
     return np.percentile(d[g.randint(0, len(d), (n, len(d)))].mean(1), [2.5, 97.5])
+
+
+def t_interval(d):
+    return t.interval(.95, len(d) - 1, d.mean(), d.std(ddof=1) / len(d) ** .5)
 
 
 def tables(R, title):
@@ -62,8 +66,16 @@ def main():
     L = load('long')
     if L:
         md += [''] + tables(L, '200 epochs')
-        d = paired(L, 'qucnet', 'tile')
-        md.append('\nCircuits minus no circuits by seed: ' + ', '.join(f'{v:+.2f}' for v in d))
+        md += ['\n| Circuits minus none, 200 epochs | Seeds | Mean (95% t interval) | Range over seeds | Seeds ahead | Wilcoxon p |', '|---|---|---|---|---|---|']
+        both = sorted(set(L['qucnet']) & set(L['tile']))
+        for name, seeds in (('**Test: new seeds only** (2 to 9)', [s for s in both if s > 1]), ('All seeds (0 and 1 were known before the plan)', both)):
+            d = 100 * np.array([L['qucnet'][s]['acc'] - L['tile'][s]['acc'] for s in seeds])
+            if len(d) < 3:
+                continue
+            l, h = t_interval(d)
+            p = wilcoxon(d).pvalue
+            md.append(f'| {name} | {len(d)} | {d.mean():+.2f} ({l:+.2f}, {h:+.2f}) | {d.min():+.2f} to {d.max():+.2f} | {(d > 0).sum()}/{len(d)} | {p:.2g} |')
+            stats['long new' if min(seeds) > 1 else 'long all'] = dict(mean=d.mean(), ci=[l, h], sd=d.std(ddof=1), ahead=int((d > 0).sum()), n=len(d), p=p, seeds=seeds, values=d.tolist())
     with open(os.path.join(RES, 'summary.md'), 'w') as f:
         f.write('\n'.join(md) + '\n')
     with open(os.path.join(RES, 'stats.json'), 'w') as f:
