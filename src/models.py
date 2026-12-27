@@ -47,10 +47,15 @@ class StrongCNN(nn.Module):
         return self.classifier(x)
 
 
+from src.dataset import SPLIT_SEED
 from src.quantum import VQCClassifier
 
+# The backbone must be trained on the training part of the same split, otherwise it has
+# already seen test images. The split seed is part of the name so that a checkpoint from
+# another split (such as the v1.0-classical release) is not picked up by accident.
+STRONG_CNN_NAME = f'strong_cnn_split{SPLIT_SEED}'
 CHECKPOINT_PATH = os.path.join(
-    os.path.dirname(__file__), '..', 'checkpoints', 'strong_cnn_best.pth'
+    os.path.dirname(__file__), '..', 'checkpoints', f'{STRONG_CNN_NAME}_best.pth'
 )
 
 class HybridModel(nn.Module):
@@ -58,6 +63,10 @@ class HybridModel(nn.Module):
         super().__init__()
 
         # Load pretrained StrongCNN weights
+        if not os.path.exists(CHECKPOINT_PATH):
+            raise FileNotFoundError(
+                f'{CHECKPOINT_PATH} not found. Run notebooks/02_strong_cnn.ipynb first.'
+            )
         backbone = StrongCNN(num_classes=n_classes)
         backbone.load_state_dict(
             torch.load(CHECKPOINT_PATH, map_location='cpu')
@@ -85,6 +94,13 @@ class HybridModel(nn.Module):
             n_layers=n_layers,
             n_classes=n_classes
         )
+
+    def train(self, mode=True):
+        # requires_grad=False does not stop BatchNorm from updating its running
+        # statistics, so the frozen blocks have to stay in eval mode.
+        super().train(mode)
+        self.features.eval()
+        return self
 
     def forward(self, x):
         x = self.features(x)

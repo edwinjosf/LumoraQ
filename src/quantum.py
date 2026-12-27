@@ -1,5 +1,4 @@
 import pennylane as qml
-import torch
 import torch.nn as nn
 
 
@@ -29,6 +28,6 @@ class VQCClassifier(nn.Module):
 
     def forward(self, x):
         x = self.pre(x)
-        x = torch.stack([self.qlayer(x[i]) for i in range(x.shape[0])])
+        x = self.qlayer(x)   # whole batch in one simulation
         x = self.post(x)
         return x

@@ -1,0 +1,15 @@
+  noise 0.2 seed 3: vqc 0.9537  classical8 0.9568  none8 0.9562
+  noise 0.2 seed 4: vqc 0.9479  classical8 0.9587  none8 0.9594
+  noise 0.2 seed 5: vqc 0.9587  classical8 0.9530  none8 0.9562
+  noise 0.2 seed 6: vqc 0.9638  classical8 0.9581  none8 0.9530
+  noise 0.2 seed 7: vqc 0.9524  classical8 0.9524  none8 0.9543
+  noise 0.2 seed 8: vqc 0.9524  classical8 0.9568  none8 0.9549
+  noise 0.2 seed 9: vqc 0.9537  classical8 0.9530  none8 0.9530
+  noise 0.4 seed 3: vqc 0.9498  classical8 0.9524  none8 0.9511
+  noise 0.4 seed 4: vqc 0.9473  classical8 0.9435  none8 0.9454
+  noise 0.4 seed 5: vqc 0.9530  classical8 0.9543  none8 0.9543
+  noise 0.4 seed 6: vqc 0.9530  classical8 0.9492  none8 0.9454
+  noise 0.4 seed 7: vqc 0.9562  classical8 0.9517  none8 0.9524
+  noise 0.4 seed 8: vqc 0.9537  classical8 0.9517  none8 0.9543
+  noise 0.4 seed 9: vqc 0.9505  classical8 0.9498  none8 0.9505
+done in 1835s

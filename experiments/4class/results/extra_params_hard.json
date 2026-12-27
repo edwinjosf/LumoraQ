@@ -1,0 +1,462 @@
+{
+  "subset": "hard",
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "lr": 0.01,
+  "rows": [
+    {
+      "seed": 0,
+      "val_acc": 0.9466666579246521,
+      "test_acc": 0.9453968405723572,
+      "total_params": 530,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 2,
+      "layers": 0
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9517460465431213,
+      "test_acc": 0.9453968405723572,
+      "total_params": 530,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 2,
+      "layers": 0
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9530158638954163,
+      "test_acc": 0.9453968405723572,
+      "total_params": 530,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 2,
+      "layers": 0
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9561904668807983,
+      "test_acc": 0.9422222375869751,
+      "total_params": 536,
+      "middle_params": 6,
+      "kind": "classical",
+      "width": 2,
+      "layers": 0
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9530158638954163,
+      "test_acc": 0.939047634601593,
+      "total_params": 536,
+      "middle_params": 6,
+      "kind": "classical",
+      "width": 2,
+      "layers": 0
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9511111378669739,
+      "test_acc": 0.9447619318962097,
+      "total_params": 536,
+      "middle_params": 6,
+      "kind": "classical",
+      "width": 2,
+      "layers": 0
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.7936508059501648,
+      "test_acc": 0.766349196434021,
+      "total_params": 532,
+      "middle_params": 2,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 1
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.7460317611694336,
+      "test_acc": 0.7365079522132874,
+      "total_params": 532,
+      "middle_params": 2,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 1
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.7117460370063782,
+      "test_acc": 0.7111111283302307,
+      "total_params": 532,
+      "middle_params": 2,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 1
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9485714435577393,
+      "test_acc": 0.9485714435577393,
+      "total_params": 534,
+      "middle_params": 4,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 2
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9492063522338867,
+      "test_acc": 0.9409523606300354,
+      "total_params": 534,
+      "middle_params": 4,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 2
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9466666579246521,
+      "test_acc": 0.9441269636154175,
+      "total_params": 534,
+      "middle_params": 4,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 2
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.939047634601593,
+      "test_acc": 0.9365079402923584,
+      "total_params": 538,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 4
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9536507725715637,
+      "test_acc": 0.9485714435577393,
+      "total_params": 538,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 4
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9536507725715637,
+      "test_acc": 0.9498412609100342,
+      "total_params": 538,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 2,
+      "layers": 4
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.961904764175415,
+      "test_acc": 0.9561904668807983,
+      "total_params": 1056,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 4,
+      "layers": 0
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9638095498085022,
+      "test_acc": 0.9555555582046509,
+      "total_params": 1056,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 4,
+      "layers": 0
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9650793671607971,
+      "test_acc": 0.9593650698661804,
+      "total_params": 1056,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 4,
+      "layers": 0
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9638095498085022,
+      "test_acc": 0.9561904668807983,
+      "total_params": 1076,
+      "middle_params": 20,
+      "kind": "classical",
+      "width": 4,
+      "layers": 0
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9606349468231201,
+      "test_acc": 0.9561904668807983,
+      "total_params": 1076,
+      "middle_params": 20,
+      "kind": "classical",
+      "width": 4,
+      "layers": 0
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9599999785423279,
+      "test_acc": 0.9549206495285034,
+      "total_params": 1076,
+      "middle_params": 20,
+      "kind": "classical",
+      "width": 4,
+      "layers": 0
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9561904668807983,
+      "test_acc": 0.9473015666007996,
+      "total_params": 1060,
+      "middle_params": 4,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 1
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9517460465431213,
+      "test_acc": 0.9511111378669739,
+      "total_params": 1060,
+      "middle_params": 4,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 1
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.7771428823471069,
+      "test_acc": 0.7739682793617249,
+      "total_params": 1060,
+      "middle_params": 4,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 1
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.954285740852356,
+      "test_acc": 0.9473015666007996,
+      "total_params": 1064,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 2
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9536507725715637,
+      "test_acc": 0.9479365348815918,
+      "total_params": 1064,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 2
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9549206495285034,
+      "test_acc": 0.9453968405723572,
+      "total_params": 1064,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 2
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9593650698661804,
+      "test_acc": 0.9523809552192688,
+      "total_params": 1072,
+      "middle_params": 16,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 4
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9561904668807983,
+      "test_acc": 0.9485714435577393,
+      "total_params": 1072,
+      "middle_params": 16,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 4
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9606349468231201,
+      "test_acc": 0.9530158638954163,
+      "total_params": 1072,
+      "middle_params": 16,
+      "kind": "quantum",
+      "width": 4,
+      "layers": 4
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.961904764175415,
+      "test_acc": 0.958730161190033,
+      "total_params": 2108,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 8,
+      "layers": 0
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9612698554992676,
+      "test_acc": 0.9555555582046509,
+      "total_params": 2108,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 8,
+      "layers": 0
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9682539701461792,
+      "test_acc": 0.9568253755569458,
+      "total_params": 2108,
+      "middle_params": 0,
+      "kind": "none",
+      "width": 8,
+      "layers": 0
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.96317458152771,
+      "test_acc": 0.9561904668807983,
+      "total_params": 2180,
+      "middle_params": 72,
+      "kind": "classical",
+      "width": 8,
+      "layers": 0
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9657142758369446,
+      "test_acc": 0.9523809552192688,
+      "total_params": 2180,
+      "middle_params": 72,
+      "kind": "classical",
+      "width": 8,
+      "layers": 0
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.96317458152771,
+      "test_acc": 0.9568253755569458,
+      "total_params": 2180,
+      "middle_params": 72,
+      "kind": "classical",
+      "width": 8,
+      "layers": 0
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.957460343837738,
+      "test_acc": 0.9549206495285034,
+      "total_params": 2116,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 1
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.954285740852356,
+      "test_acc": 0.9517460465431213,
+      "total_params": 2116,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 1
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9625396728515625,
+      "test_acc": 0.9523809552192688,
+      "total_params": 2116,
+      "middle_params": 8,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 1
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9606349468231201,
+      "test_acc": 0.9580952525138855,
+      "total_params": 2124,
+      "middle_params": 16,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 2
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.958730161190033,
+      "test_acc": 0.9555555582046509,
+      "total_params": 2124,
+      "middle_params": 16,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 2
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.961904764175415,
+      "test_acc": 0.9555555582046509,
+      "total_params": 2124,
+      "middle_params": 16,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 2
+    },
+    {
+      "seed": 0,
+      "val_acc": 0.9650793671607971,
+      "test_acc": 0.9568253755569458,
+      "total_params": 2140,
+      "middle_params": 32,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 4
+    },
+    {
+      "seed": 1,
+      "val_acc": 0.9606349468231201,
+      "test_acc": 0.958730161190033,
+      "total_params": 2140,
+      "middle_params": 32,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 4
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.9612698554992676,
+      "test_acc": 0.9536507725715637,
+      "total_params": 2140,
+      "middle_params": 32,
+      "kind": "quantum",
+      "width": 8,
+      "layers": 4
+    }
+  ]
+}

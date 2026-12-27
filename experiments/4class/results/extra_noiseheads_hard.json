@@ -1,0 +1,369 @@
+{
+  "subset": "hard",
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "vqc_config": {
+    "head": "quantum",
+    "ansatz": "basic",
+    "layers": 6,
+    "readout": "linear",
+    "lr": 0.01,
+    "val_acc": 0.9638095498085022
+  },
+  "rows": [
+    {
+      "rate": 0.2,
+      "seed": 3,
+      "vqc": {
+        "seed": 3,
+        "val_acc": 0.9606349468231201,
+        "test_acc": 0.9536507725715637,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 3,
+        "val_acc": 0.9612698554992676,
+        "test_acc": 0.9568253755569458,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 3,
+        "val_acc": 0.9625396728515625,
+        "test_acc": 0.9561904668807983,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 4,
+      "vqc": {
+        "seed": 4,
+        "val_acc": 0.9638095498085022,
+        "test_acc": 0.9479365348815918,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 4,
+        "val_acc": 0.9561904668807983,
+        "test_acc": 0.958730161190033,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 4,
+        "val_acc": 0.958730161190033,
+        "test_acc": 0.9593650698661804,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 5,
+      "vqc": {
+        "seed": 5,
+        "val_acc": 0.958730161190033,
+        "test_acc": 0.958730161190033,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 5,
+        "val_acc": 0.96317458152771,
+        "test_acc": 0.9530158638954163,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 5,
+        "val_acc": 0.9625396728515625,
+        "test_acc": 0.9561904668807983,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 6,
+      "vqc": {
+        "seed": 6,
+        "val_acc": 0.9644444584846497,
+        "test_acc": 0.9638095498085022,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 6,
+        "val_acc": 0.9644444584846497,
+        "test_acc": 0.9580952525138855,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 6,
+        "val_acc": 0.9638095498085022,
+        "test_acc": 0.9530158638954163,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 7,
+      "vqc": {
+        "seed": 7,
+        "val_acc": 0.9561904668807983,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 7,
+        "val_acc": 0.9625396728515625,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 7,
+        "val_acc": 0.9625396728515625,
+        "test_acc": 0.954285740852356,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 8,
+      "vqc": {
+        "seed": 8,
+        "val_acc": 0.9593650698661804,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 8,
+        "val_acc": 0.9580952525138855,
+        "test_acc": 0.9568253755569458,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 8,
+        "val_acc": 0.9599999785423279,
+        "test_acc": 0.9549206495285034,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.2,
+      "seed": 9,
+      "vqc": {
+        "seed": 9,
+        "val_acc": 0.9593650698661804,
+        "test_acc": 0.9536507725715637,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 9,
+        "val_acc": 0.9644444584846497,
+        "test_acc": 0.9530158638954163,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 9,
+        "val_acc": 0.96317458152771,
+        "test_acc": 0.9530158638954163,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 3,
+      "vqc": {
+        "seed": 3,
+        "val_acc": 0.957460343837738,
+        "test_acc": 0.9498412609100342,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 3,
+        "val_acc": 0.9568253755569458,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 3,
+        "val_acc": 0.954285740852356,
+        "test_acc": 0.9511111378669739,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 4,
+      "vqc": {
+        "seed": 4,
+        "val_acc": 0.957460343837738,
+        "test_acc": 0.9473015666007996,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 4,
+        "val_acc": 0.961904764175415,
+        "test_acc": 0.94349205493927,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 4,
+        "val_acc": 0.9606349468231201,
+        "test_acc": 0.9453968405723572,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 5,
+      "vqc": {
+        "seed": 5,
+        "val_acc": 0.957460343837738,
+        "test_acc": 0.9530158638954163,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 5,
+        "val_acc": 0.9568253755569458,
+        "test_acc": 0.954285740852356,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 5,
+        "val_acc": 0.957460343837738,
+        "test_acc": 0.954285740852356,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 6,
+      "vqc": {
+        "seed": 6,
+        "val_acc": 0.9599999785423279,
+        "test_acc": 0.9530158638954163,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 6,
+        "val_acc": 0.9561904668807983,
+        "test_acc": 0.9492063522338867,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 6,
+        "val_acc": 0.958730161190033,
+        "test_acc": 0.9453968405723572,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 7,
+      "vqc": {
+        "seed": 7,
+        "val_acc": 0.9555555582046509,
+        "test_acc": 0.9561904668807983,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 7,
+        "val_acc": 0.96317458152771,
+        "test_acc": 0.9517460465431213,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 7,
+        "val_acc": 0.958730161190033,
+        "test_acc": 0.9523809552192688,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 8,
+      "vqc": {
+        "seed": 8,
+        "val_acc": 0.9523809552192688,
+        "test_acc": 0.9536507725715637,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 8,
+        "val_acc": 0.9606349468231201,
+        "test_acc": 0.9517460465431213,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 8,
+        "val_acc": 0.9561904668807983,
+        "test_acc": 0.954285740852356,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    },
+    {
+      "rate": 0.4,
+      "seed": 9,
+      "vqc": {
+        "seed": 9,
+        "val_acc": 0.9593650698661804,
+        "test_acc": 0.9504761695861816,
+        "total_params": 2156,
+        "middle_params": 48
+      },
+      "classical8": {
+        "seed": 9,
+        "val_acc": 0.9606349468231201,
+        "test_acc": 0.9498412609100342,
+        "total_params": 2180,
+        "middle_params": 72
+      },
+      "none8": {
+        "seed": 9,
+        "val_acc": 0.9644444584846497,
+        "test_acc": 0.9504761695861816,
+        "total_params": 2108,
+        "middle_params": 0
+      }
+    }
+  ]
+}
