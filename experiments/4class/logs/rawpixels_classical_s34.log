@@ -1,0 +1,6 @@
+  mlp_tanh seed 3: lr 0.1 ep 100  val 0.5270  TEST 0.4724  params 130  (25s)
+  mlp_tanh seed 4: lr 0.1 ep 25  val 0.5333  TEST 0.4883  params 130  (23s)
+  mlp_relu seed 3: lr 0.03 ep 25  val 0.5244  TEST 0.4692  params 130  (24s)
+  mlp_relu seed 4: lr 0.01 ep 100  val 0.5333  TEST 0.4679  params 130  (23s)
+  fourier  seed 3: lr 0.1 ep 300  val 0.5276  TEST 0.4946  params 131  (34s)
+  fourier  seed 4: lr 0.3 ep 300  val 0.5314  TEST 0.4927  params 131  (33s)

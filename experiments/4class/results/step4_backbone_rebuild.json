@@ -1,0 +1,25 @@
+{
+  "note": "10-class backbone rebuilt for step 4 (same script, split and seed; PyTorch 2.15 on CPU, not bit-identical to the step-3 backbone)",
+  "val_acc_10class": 0.9661728143692017,
+  "test_acc_10class": 0.9565432071685791,
+  "picked_by_rebuilt_backbone": {
+    "easy": [
+      "Forest",
+      "Highway",
+      "Residential",
+      "SeaLake"
+    ],
+    "median": [
+      "AnnualCrop",
+      "Forest",
+      "PermanentCrop",
+      "SeaLake"
+    ],
+    "hard": [
+      "AnnualCrop",
+      "HerbaceousVegetation",
+      "PermanentCrop",
+      "River"
+    ]
+  }
+}

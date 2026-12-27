@@ -1,0 +1,65 @@
+{
+  "subset": "hard",
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "rows": [
+    {
+      "kind": "mlp_tanh",
+      "seed": 3,
+      "lr": 0.1,
+      "epochs": 100,
+      "val_acc": 0.5269841551780701,
+      "test_acc": 0.47238096594810486,
+      "params": 130
+    },
+    {
+      "kind": "mlp_tanh",
+      "seed": 4,
+      "lr": 0.1,
+      "epochs": 25,
+      "val_acc": 0.5333333611488342,
+      "test_acc": 0.48825398087501526,
+      "params": 130
+    },
+    {
+      "kind": "mlp_relu",
+      "seed": 3,
+      "lr": 0.03,
+      "epochs": 25,
+      "val_acc": 0.5244444608688354,
+      "test_acc": 0.4692063629627228,
+      "params": 130
+    },
+    {
+      "kind": "mlp_relu",
+      "seed": 4,
+      "lr": 0.01,
+      "epochs": 100,
+      "val_acc": 0.5333333611488342,
+      "test_acc": 0.46793651580810547,
+      "params": 130
+    },
+    {
+      "kind": "fourier",
+      "seed": 3,
+      "lr": 0.1,
+      "epochs": 300,
+      "val_acc": 0.5276190638542175,
+      "test_acc": 0.4946031868457794,
+      "params": 131
+    },
+    {
+      "kind": "fourier",
+      "seed": 4,
+      "lr": 0.3,
+      "epochs": 300,
+      "val_acc": 0.5314285755157471,
+      "test_acc": 0.49269840121269226,
+      "params": 131
+    }
+  ]
+}
