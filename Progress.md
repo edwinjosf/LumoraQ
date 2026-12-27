@@ -302,6 +302,7 @@ Details: [experiments/headline](experiments/headline/README.md).
 - [4class](experiments/4class/REPORT_4class.md): 8-qubit VQC and QSVM against matched classical models
 - [sebastianelli](experiments/sebastianelli/results/summary.md): re-run of a published 9-point quantum gain, on RGB and 13 bands
 - [lowlabel](experiments/lowlabel/REPORT.md): test of a reported gain with 5% of the labels
+- [qubits16](experiments/qubits16/REPORT.md): 4, 8 and 16 qubits with tuned training. 16 qubits score 96.23%, 8 qubits 96.16%, and no circuit 96.21%
 - [paper](paper/): draft built from these studies
 
 ---
@@ -309,7 +310,7 @@ Details: [experiments/headline](experiments/headline/README.md).
 ## Next Steps
 
 - [ ] Longer training runs — neither model converged at epoch 15, further gains expected
-- [ ] Test 16-qubit circuit — does the 4→8 qubit improvement trend continue?
+- [x] Test 16-qubit circuit — does the 4→8 qubit improvement trend continue? No, see [qubits16](experiments/qubits16/REPORT.md)
 - [ ] Alternative ansatz designs — data re-uploading circuits, hardware-efficient ansatze
 - [ ] Real IBM Quantum hardware validation (free tier via Qiskit)
 - [ ] Fine-tune pretrained backbone jointly with quantum head after initial quantum training

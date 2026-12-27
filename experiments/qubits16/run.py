@@ -2,6 +2,7 @@
 
     python run.py tune      # validation images only, tuning seeds 900-902 -> results/tuning.json
     python run.py final     # best settings, seeds 0-9, test images scored once per run -> results/final.json
+    python run.py highlr    # added after the results: chosen settings at learning rate 0.1, validation only
 """
 import itertools
 import json
@@ -82,5 +83,7 @@ def best_settings():
 if __name__ == '__main__':
     if sys.argv[1] == 'tune':
         run([(b, w, c, s, False) for b, w in models() for c in grid(b) for s in TUNE_SEEDS], 'tuning.json')
-    else:
+    elif sys.argv[1] == 'highlr':
+        run([(b, w, {**c, 'lr': .1}, s, False) for (b, w), c in best_settings().items() if b != 'linear' for s in TUNE_SEEDS], 'high_lr.json')
+    elif sys.argv[1] == 'final':
         run([(b, w, c, s, True) for (b, w), c in best_settings().items() for s in SEEDS], 'final.json')
