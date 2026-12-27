@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FINAL = [[h, str(s), '--no-augment'] for s in range(10) for h in ('qucnet', 'trig', 'tile', 'noent', 'linear')]
-LONG = [[h, str(s), '--epochs', '200', '--no-augment', '--out', os.path.join(HERE, 'results', 'long')] for s in range(2) for h in ('qucnet', 'tile')]
+LONG = [[h, str(s), '--epochs', '200', '--no-augment', '--out', os.path.join(HERE, 'results', 'long')] for s in range(10) for h in ('qucnet', 'tile')]
 
 
 def one(args):
