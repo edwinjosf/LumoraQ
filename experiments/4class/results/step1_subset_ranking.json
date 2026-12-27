@@ -1,0 +1,1914 @@
+{
+  "picked": {
+    "easy": [
+      "Forest",
+      "Highway",
+      "Residential",
+      "SeaLake"
+    ],
+    "median": [
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Pasture"
+    ],
+    "hard": [
+      "AnnualCrop",
+      "HerbaceousVegetation",
+      "Pasture",
+      "PermanentCrop"
+    ]
+  },
+  "ranking": [
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9982608695652174
+    },
+    {
+      "classes": [
+        "Forest",
+        "PermanentCrop",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9982608695652174
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Industrial",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9981818181818182
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Industrial",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9971014492753624
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.996969696969697
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9968253968253968
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9966666666666667
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9963636363636363
+    },
+    {
+      "classes": [
+        "Forest",
+        "Pasture",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9963636363636363
+    },
+    {
+      "classes": [
+        "Highway",
+        "Pasture",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9961904761904762
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9955555555555555
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9953333333333333
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.995
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9949206349206349
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Highway",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9947826086956522
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9947826086956522
+    },
+    {
+      "classes": [
+        "Forest",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9947826086956522
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Industrial",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9946666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Highway",
+        "Industrial"
+      ],
+      "val_acc_restricted": 0.9945454545454545
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9945454545454545
+    },
+    {
+      "classes": [
+        "Highway",
+        "PermanentCrop",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9945454545454545
+    },
+    {
+      "classes": [
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9945454545454545
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Industrial",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9942857142857143
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Highway",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9942028985507246
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Industrial",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9942028985507246
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Industrial",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9942028985507246
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9942028985507246
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9939393939393939
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9939393939393939
+    },
+    {
+      "classes": [
+        "Forest",
+        "PermanentCrop",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9939393939393939
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Pasture",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9936507936507937
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9936231884057971
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9936231884057971
+    },
+    {
+      "classes": [
+        "Forest",
+        "PermanentCrop",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9933333333333333
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9933333333333333
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Pasture",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9933333333333333
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9930434782608696
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9930434782608696
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9927777777777778
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Industrial",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9927272727272727
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Pasture",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9927272727272727
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9924637681159421
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9923809523809524
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Industrial",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9923809523809524
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9923809523809524
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9923809523809524
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9923809523809524
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9921212121212121
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9921212121212121
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Industrial",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9918840579710145
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9918840579710145
+    },
+    {
+      "classes": [
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9917460317460317
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial"
+      ],
+      "val_acc_restricted": 0.9915151515151515
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Industrial",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9915151515151515
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9915151515151515
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9915151515151515
+    },
+    {
+      "classes": [
+        "Industrial",
+        "PermanentCrop",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9915151515151515
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.991304347826087
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9911111111111112
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9911111111111112
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9911111111111112
+    },
+    {
+      "classes": [
+        "Forest",
+        "Pasture",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9911111111111112
+    },
+    {
+      "classes": [
+        "Industrial",
+        "PermanentCrop",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9911111111111112
+    },
+    {
+      "classes": [
+        "Pasture",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9911111111111112
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.990909090909091
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.990909090909091
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.990909090909091
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9905555555555555
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9904761904761905
+    },
+    {
+      "classes": [
+        "Forest",
+        "Pasture",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9904761904761905
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9904761904761905
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9904761904761905
+    },
+    {
+      "classes": [
+        "Highway",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9903030303030304
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Industrial"
+      ],
+      "val_acc_restricted": 0.9901449275362318
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9901449275362318
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Industrial",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9901449275362318
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.99
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Pasture",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.99
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Highway",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9898412698412699
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Industrial",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9898412698412699
+    },
+    {
+      "classes": [
+        "Forest",
+        "Pasture",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9898412698412699
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Industrial",
+        "River"
+      ],
+      "val_acc_restricted": 0.9896969696969697
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Industrial",
+        "River"
+      ],
+      "val_acc_restricted": 0.9896969696969697
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9896969696969697
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9896969696969697
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9895652173913043
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9895652173913043
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Industrial",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9893333333333333
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9893333333333333
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9893333333333333
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Industrial",
+        "River"
+      ],
+      "val_acc_restricted": 0.9892063492063492
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9892063492063492
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9892063492063492
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Industrial",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9890909090909091
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9890909090909091
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9890909090909091
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9886666666666667
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Pasture",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9886666666666667
+    },
+    {
+      "classes": [
+        "Industrial",
+        "PermanentCrop",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9885714285714285
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9884848484848485
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Highway",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9884057971014493
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Industrial",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9884057971014493
+    },
+    {
+      "classes": [
+        "Forest",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.988
+    },
+    {
+      "classes": [
+        "Highway",
+        "Pasture",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.988
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9879365079365079
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9879365079365079
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Pasture",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9878787878787879
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9878787878787879
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9878787878787879
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Highway",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9878260869565217
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9873333333333333
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Pasture",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9873015873015873
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Industrial",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "Forest",
+        "Pasture",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "Highway",
+        "Pasture",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "Highway",
+        "PermanentCrop",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "Highway",
+        "PermanentCrop",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9866666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9860869565217392
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Pasture",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9860606060606061
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9860606060606061
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.986031746031746
+    },
+    {
+      "classes": [
+        "Highway",
+        "Pasture",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.986
+    },
+    {
+      "classes": [
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.986
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9855072463768116
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9854545454545455
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Pasture",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9853968253968254
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9853968253968254
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9853333333333333
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.984927536231884
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "PermanentCrop",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.984927536231884
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "River"
+      ],
+      "val_acc_restricted": 0.9847619047619047
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9846666666666667
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.984561403508772
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9842424242424243
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Pasture",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9841269841269841
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.984
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.984
+    },
+    {
+      "classes": [
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.983859649122807
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Industrial",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9836363636363636
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9836363636363636
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "River"
+      ],
+      "val_acc_restricted": 0.9836363636363636
+    },
+    {
+      "classes": [
+        "Highway",
+        "Pasture",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9833333333333333
+    },
+    {
+      "classes": [
+        "Pasture",
+        "PermanentCrop",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9833333333333333
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Highway",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.983030303030303
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Industrial",
+        "River"
+      ],
+      "val_acc_restricted": 0.983030303030303
+    },
+    {
+      "classes": [
+        "Forest",
+        "Highway",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9826666666666667
+    },
+    {
+      "classes": [
+        "Forest",
+        "Pasture",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9826666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9826086956521739
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Industrial",
+        "River"
+      ],
+      "val_acc_restricted": 0.9822222222222222
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Highway",
+        "River"
+      ],
+      "val_acc_restricted": 0.9818181818181818
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9818181818181818
+    },
+    {
+      "classes": [
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9817543859649123
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Highway",
+        "Pasture"
+      ],
+      "val_acc_restricted": 0.9815873015873016
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9815873015873016
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9812121212121212
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9812121212121212
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9809523809523809
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "River"
+      ],
+      "val_acc_restricted": 0.9808695652173913
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9806060606060606
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "Residential",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9797101449275363
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Pasture",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9796825396825397
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9793939393939394
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9791304347826087
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "PermanentCrop",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9787878787878788
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Industrial",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9784126984126984
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Pasture",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9784126984126984
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.978
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9779710144927536
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9777777777777777
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9775757575757575
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9775757575757575
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9769696969696969
+    },
+    {
+      "classes": [
+        "Highway",
+        "Pasture",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.976140350877193
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Pasture",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9758730158730159
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "PermanentCrop",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9757575757575757
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9757575757575757
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Industrial",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9757575757575757
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9751515151515151
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "Residential",
+        "River"
+      ],
+      "val_acc_restricted": 0.9751515151515151
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9746666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9746666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Pasture",
+        "River"
+      ],
+      "val_acc_restricted": 0.9746031746031746
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Industrial",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9746031746031746
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Highway",
+        "River"
+      ],
+      "val_acc_restricted": 0.9745454545454545
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "River",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9745454545454545
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9727272727272728
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9727272727272728
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9726984126984127
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9726666666666667
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9720634920634921
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Pasture",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9707936507936508
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Pasture",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.9707936507936508
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Highway",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9688888888888889
+    },
+    {
+      "classes": [
+        "Forest",
+        "HerbaceousVegetation",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9682539682539683
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.968
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "SeaLake"
+      ],
+      "val_acc_restricted": 0.967536231884058
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.966984126984127
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "Residential"
+      ],
+      "val_acc_restricted": 0.9669565217391304
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Pasture",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9666666666666667
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Highway",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9666666666666667
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9657971014492753
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Industrial",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9642424242424242
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Highway",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.963030303030303
+    },
+    {
+      "classes": [
+        "HerbaceousVegetation",
+        "Pasture",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.962
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "PermanentCrop",
+        "River"
+      ],
+      "val_acc_restricted": 0.9569696969696969
+    },
+    {
+      "classes": [
+        "AnnualCrop",
+        "HerbaceousVegetation",
+        "Pasture",
+        "PermanentCrop"
+      ],
+      "val_acc_restricted": 0.9568253968253968
+    }
+  ]
+}

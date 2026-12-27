@@ -1,0 +1,7 @@
+hard ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop'] frozen classical8 cfg={'head': 'classical8', 'lr': 0.01, 'val_acc': 0.9612698554992676}
+  seed 0: val 0.9632  TEST 0.9562
+  seed 1: val 0.9657  TEST 0.9524
+  seed 2: val 0.9632  TEST 0.9568
+  seed 3: val 0.9657  TEST 0.9556
+  seed 4: val 0.9638  TEST 0.9537
+  => TEST 0.9549 ± 0.0017

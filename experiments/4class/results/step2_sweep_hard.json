@@ -1,0 +1,159 @@
+{
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "rows": [
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 2,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9606349468231201
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 2,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9593650698661804
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 4,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.961904764175415
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 4,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9625396728515625
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 6,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9638095498085022
+    },
+    {
+      "head": "quantum",
+      "ansatz": "basic",
+      "layers": 6,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.961904764175415
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 2,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9599999785423279
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 2,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9568253755569458
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 4,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9599999785423279
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 4,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.961904764175415
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 6,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9561904668807983
+    },
+    {
+      "head": "quantum",
+      "ansatz": "strong",
+      "layers": 6,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9599999785423279
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 2,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9536507725715637
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 2,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.9530158638954163
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 4,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9466666579246521
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 4,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.957460343837738
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 6,
+      "readout": "linear",
+      "lr": 0.01,
+      "val_acc": 0.9504761695861816
+    },
+    {
+      "head": "quantum",
+      "ansatz": "reupload",
+      "layers": 6,
+      "readout": "direct",
+      "lr": 0.01,
+      "val_acc": 0.954285740852356
+    },
+    {
+      "head": "classical8",
+      "lr": 0.01,
+      "val_acc": 0.9612698554992676
+    }
+  ]
+}

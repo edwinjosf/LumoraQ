@@ -1,0 +1,6 @@
+  resample 0: qsvm 0.9479  rbf 0.9489  {'qsvm_right_rbf_wrong': 7, 'rbf_right_qsvm_wrong': 11, 'p_value': 0.480682373046875}
+  resample 1: qsvm 0.9479  rbf 0.9477  {'qsvm_right_rbf_wrong': 34, 'rbf_right_qsvm_wrong': 33, 'p_value': 1.0}
+  resample 2: qsvm 0.9514  rbf 0.9514  {'qsvm_right_rbf_wrong': 5, 'rbf_right_qsvm_wrong': 5, 'p_value': 1.0}
+  resample 3: qsvm 0.9519  rbf 0.9514  {'qsvm_right_rbf_wrong': 24, 'rbf_right_qsvm_wrong': 22, 'p_value': 0.8829959121223965}
+  resample 4: qsvm 0.9484  rbf 0.9496  {'qsvm_right_rbf_wrong': 15, 'rbf_right_qsvm_wrong': 20, 'p_value': 0.4995598332025112}
+done in 407s
