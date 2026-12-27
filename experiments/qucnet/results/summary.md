@@ -17,3 +17,12 @@
 | QuCNet circuits minus Circuits without entanglement | 10 | -0.24 (-0.42, -0.08) | -0.76 to +0.17 | 2/10 | 0.027 |
 | QuCNet circuits minus No circuits, plain 64 features | 10 | -0.20 (-0.40, -0.02) | -0.83 to +0.22 | 2/10 | 0.11 |
 | Classical block, same size minus No circuits, features repeated | 10 | -0.26 (-0.42, -0.09) | -0.61 to +0.24 | 3/10 | 0.037 |
+
+## 200 epochs
+
+| Model | Weights | Seeds | Test accuracy, last epoch (%) | Best epoch picked on the test images (%) |
+|---|---|---|---|---|
+| QuCNet circuits | 78,106 | 2 | 97.19 ± 0.00 | 97.30 ± 0.03 |
+| No circuits, features repeated | 78,042 | 2 | 97.23 ± 0.12 | 97.42 ± 0.04 |
+
+Circuits minus no circuits by seed: -0.13, +0.04
