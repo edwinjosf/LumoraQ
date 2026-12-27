@@ -1,0 +1,5 @@
+hard ['AnnualCrop', 'HerbaceousVegetation', 'Pasture', 'PermanentCrop']: train 7350  VQC weights 124  MLP h=6 weights 130
+  mlp seed 3: lr 0.1  val 0.5270  TEST 0.4724  params 130  (4s)
+  mlp seed 4: lr 0.1  val 0.5289  TEST 0.4673  params 130  (3s)
+  vqc seed 3: lr 0.1  val 0.5410  TEST 0.5073  params 124  (1709s)
+  vqc seed 4: lr 0.1  val 0.5429  TEST 0.5016  params 124  (1054s)

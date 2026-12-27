@@ -19,16 +19,47 @@ models replace this head with a Variational Quantum Classifier (VQC)
 implemented in PennyLane, using AngleEmbedding for data encoding and
 BasicEntanglerLayers as the trainable ansatz.
 
-All models were trained on the same 70/15/15 train/validation/test split
-(18,900 / 4,050 / 4,050 images) and evaluated on the same held-out 4,050-image
-test set, allowing direct comparison.
+## Corrected results (December 2026)
 
-| Model                     | Architecture                          | Test Accuracy |
-|---------------------------|----------------------------------------|---------------|
-| BaselineCNN               | 2 conv layers, classical head          | 84.10% (val)  |
-| StrongCNN                 | 4 conv layers + BN/Dropout, classical head | 93%       |
-| HybridModel (4-qubit VQC) | StrongCNN features + 4-qubit VQC head  | 59%           |
-| HybridModel (8-qubit VQC) | StrongCNN features + 8-qubit VQC head  | 76%           |
+The June 2026 numbers further down were measured with three faults, now fixed in `src/`:
+
+1. **Test images were used in training.** Each notebook drew its own split, so about 70% of the
+   test images had been used to train the backbone.
+2. **Validation and test images were augmented** in the hybrid runs.
+3. **The frozen backbone was not fully frozen.** Its BatchNorm statistics kept changing.
+
+The four models were retrained with one fixed split (18,900 / 4,050 / 4,050 images) and evaluated once
+on its test images. Details are in [experiments/headline](experiments/headline/README.md).
+
+| Model | June 2026 | Corrected test accuracy |
+|---|---|---|
+| BaselineCNN | 84.10% (validation) | 83.95% |
+| StrongCNN | 93.26% | 90.44% |
+| Hybrid, 4-qubit VQC | 63.04% | 62.19 ± 2.80% |
+| Hybrid, 8-qubit VQC | 78.35% | 70.56 ± 6.38% |
+
+The hybrid results depend strongly on the random seed: the 8-qubit model ranges from 62.3% to 77.3%
+over five seeds.
+The June figures of 64.10% and 78.35%, two runs of the same 8-qubit design, lie inside or just above
+that range, so a single run says little. The 8-qubit model beats the 4-qubit one by 8.4 points on average, not the 15 points reported in June.
+The two CNN rows are single runs. Better training settings raise the accuracies a lot: with tuned training and a
+stronger backbone, an 8-qubit head reaches 94.6% and a classical 8-unit head 95.6% (`experiments/4class`).
+
+These four models are not a fair quantum-classical comparison, because their heads differ in size and
+tuning. Matched comparisons are in [experiments/](experiments/README.md): no 8-qubit model there
+has a significant lead over the best classical model of matching size once the result is repeated over seeds.
+
+The trainable parameter counts below are also wrong. The hybrids train 1,094 weights (4 qubits) and 2,178
+(8 qubits), of which only 8 and 16 are circuit angles. BaselineCNN has 1.06M weights and StrongCNN 4.26M.
+
+---
+
+**The sections below are the June 2026 write-up. They are kept as a record and use the old numbers.**
+
+## June 2026: first runs, backbone trained from scratch
+
+The classical accuracies were those in the table above. The hybrid models scored 59% with 4 qubits
+and 76% with 8.
 
 ## Key Finding 1: The 4-Qubit Bottleneck Causes Systematic Pairwise Class Collapse
 
@@ -103,6 +134,71 @@ Notably, validation accuracy was still climbing at the final epoch of the
 not yet converged and further training and/or further qubit scaling may yield
 additional gains.
 
+---
+
+## June 2026: second runs, pretrained backbone
+
+A second experimental run was conducted with a key architectural change: rather
+than training the full hybrid model end-to-end from random initialization, the
+StrongCNN feature extractor was pre-loaded with weights from the trained
+classical model (93% test accuracy) and **frozen**. Only the VQC classifier
+head was trained. This tests whether the quality of the input features — rather
+than the qubit count — is the dominant factor in hybrid model performance.
+
+| Model | Feature Extractor | Test Accuracy | Trainable Params |
+|-------|-------------------|---------------|-----------------|
+| HybridModel 4-qubit | Random init (original) | 59% | full model |
+| HybridModel 8-qubit | Random init (original) | 76% | full model |
+| HybridModel 4-qubit | Pretrained + frozen | **63.04%** | ~540 |
+| HybridModel 8-qubit | Pretrained + frozen | **78.35%** | ~1,086 |
+
+### Key Finding 3: Pretrained Features Matter More Than Qubit Count
+
+With a pretrained frozen backbone:
+
+- **4-qubit accuracy improved from 59% to 63.04%** — modest gain, but more
+  importantly, the character of errors changed significantly. No class hit 0%
+  recall. The catastrophic pairwise collapse seen with random features was
+  substantially reduced — River recall went from 0% to 3%, Pasture from 0% to
+  13%. The bottleneck still hurts, but it no longer causes total class
+  sacrifice.
+
+- **8-qubit accuracy improved from 76% to 78.35%** — a meaningful 2-point gain
+  on top of already-strong results. All 10 classes are well-represented, with
+  the weakest class (Highway) still achieving 0.51 F1. Weighted F1 across all
+  classes reached 0.78.
+
+- **The 4→8 qubit gap narrowed from 17 points to 15 points** (63.04% →
+  78.35%). With pretrained features, 4 qubits already capture enough
+  discriminative signal to partially separate all classes, reducing the
+  marginal benefit of additional qubits.
+
+### Interpretation
+
+The original results (Key Findings 1 and 2) established that qubit count is a
+major bottleneck when the quantum circuit must learn from scratch. The pretrained
+backbone results reveal a second, equally important factor: **the quality of the
+classical features fed into the quantum circuit**.
+
+When the feature extractor is randomly initialized, the quantum circuit must
+simultaneously learn to extract useful features and classify them — an
+ill-posed problem with only a handful of trainable parameters. When the feature
+extractor is pretrained, the quantum circuit receives rich, 256-dimensional
+representations that already encode discriminative structure, and needs only to
+learn a decision boundary over those representations.
+
+This suggests a practical guideline for hybrid QML systems: **pre-training or
+fine-tuning the classical component before introducing the quantum head** may
+be more impactful than increasing qubit count, at least in the low-qubit regime
+accessible to current simulators.
+
+Additionally, training only ~540–1,086 quantum parameters (vs the full model)
+reduced training time significantly — the pretrained 8-qubit run completed in
+~1.3 hours on CPU, making iterative experimentation practical without GPU
+resources.
+
+---
+
 ## Future Work
 
 **Scaling qubit count further (16+ qubits).** Given the clear improvement from
@@ -122,24 +218,42 @@ model on real IBM Quantum hardware (via Qiskit, free-tier access) would test
 whether the simulated results hold under real hardware noise.
 
 **Targeted investigation of the Pasture/River/SeaLake confusion.** This was the
-one pairing that did not improve from 4 to 8 qubits, and may warrant separate
-analysis (e.g., feature visualization) to understand whether it reflects a
-genuine, persistent spectral overlap or a different kind of model limitation.
+one pairing that did not substantially improve from 4 to 8 qubits in either
+experimental setup, and may warrant separate analysis (e.g., feature
+visualization) to understand whether it reflects a genuine, persistent spectral
+overlap or a different kind of model limitation.
 
-**Longer training / convergence study.** Since the 8-qubit model was still
-improving at epoch 15, training for more epochs (e.g., 30-50) could establish
-whether the gap to the classical model (93%) continues to narrow with
-additional training alone, independent of further architectural changes.
+**Longer training / convergence study.** Neither the 4-qubit nor 8-qubit
+pretrained models converged at epoch 15. Training for more epochs (e.g., 30-50)
+could establish whether the gap to the classical model (93%) continues to
+narrow with additional training alone.
 
-## Conclusion
+**Joint fine-tuning.** After initial quantum head training with frozen backbone,
+unfreezing and jointly fine-tuning the full hybrid model may yield further
+accuracy gains by allowing the feature extractor to adapt to the quantum
+classifier's needs.
+
+**Initialization sensitivity study.** Variance across runs with different random
+seeds should be characterized to understand the stability of the quantum
+training procedure and establish confidence intervals around reported results.
+
+## Conclusion (June 2026)
 
 This work demonstrates a complete, working hybrid quantum-classical pipeline
-for satellite image classification, with results that are directly comparable
-to a strong classical baseline (93% test accuracy) using identical data splits
-and evaluation. The 4-qubit hybrid model (59%) and 8-qubit hybrid model (76%)
-provide concrete evidence that quantum circuit output dimensionality is a
-major, and partially addressable, bottleneck — while also revealing that some
-classification difficulty is intrinsic to the dataset's class structure rather
-than an artifact of the quantum approach. These findings motivate a clear set
-of next experiments around qubit scaling, circuit design, and real-hardware
-validation.
+for satellite image classification, with results directly comparable to a strong
+classical baseline (93% test accuracy) using identical data splits and
+evaluation. Two experimental setups were evaluated:
+
+The original setup (random feature initialization) achieved 59% at 4 qubits
+and 76% at 8 qubits, establishing that quantum circuit output dimensionality
+is a major and partially addressable bottleneck.
+
+The pretrained backbone setup achieved 63.04% at 4 qubits and 78.35% at 8
+qubits using only 540–1,086 trainable quantum parameters — demonstrating that
+input feature quality is as important as qubit count, and that practical hybrid
+QML systems can be trained efficiently by leveraging pretrained classical
+components. The 8-qubit pretrained model closes the gap to the classical
+baseline to 14.65 points while using over 1,000x fewer trainable parameters.
+
+Together, these findings motivate a clear set of next experiments around qubit
+scaling, circuit design, joint fine-tuning, and real-hardware validation.

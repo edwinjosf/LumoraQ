@@ -1,0 +1,45 @@
+{
+  "subset": "hard",
+  "classes": [
+    "AnnualCrop",
+    "HerbaceousVegetation",
+    "Pasture",
+    "PermanentCrop"
+  ],
+  "layers": 3,
+  "epochs": 100,
+  "rows": [
+    {
+      "kind": "mlp",
+      "seed": 3,
+      "lr": 0.1,
+      "val_acc": 0.5269841551780701,
+      "test_acc": 0.47238096594810486,
+      "params": 130
+    },
+    {
+      "kind": "mlp",
+      "seed": 4,
+      "lr": 0.1,
+      "val_acc": 0.5288888812065125,
+      "test_acc": 0.4673015773296356,
+      "params": 130
+    },
+    {
+      "kind": "vqc",
+      "seed": 3,
+      "lr": 0.1,
+      "val_acc": 0.5409523844718933,
+      "test_acc": 0.5073015689849854,
+      "params": 124
+    },
+    {
+      "kind": "vqc",
+      "seed": 4,
+      "lr": 0.1,
+      "val_acc": 0.5428571701049805,
+      "test_acc": 0.5015873312950134,
+      "params": 124
+    }
+  ]
+}
