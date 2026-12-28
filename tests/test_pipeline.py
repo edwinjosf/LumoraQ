@@ -87,9 +87,9 @@ def test_missing_backbone_is_reported(monkeypatch):
         models.HybridModel()
 
 
-@pytest.mark.parametrize('n_qubits', [4, 8])
-def test_batched_circuit_matches_one_image_at_a_time(n_qubits):
-    head = VQCClassifier(n_qubits=n_qubits).eval()
+@pytest.mark.parametrize('n_qubits, entangler', [(4, 'cnot'), (8, 'cnot'), (16, 'cz')])
+def test_batched_circuit_matches_one_image_at_a_time(n_qubits, entangler):
+    head = VQCClassifier(n_qubits=n_qubits, entangler=entangler).eval()
     x = torch.randn(6, 256)
     singly = torch.cat([head(x[i:i + 1]) for i in range(6)])
     assert torch.allclose(head(x), singly, atol=1e-6)

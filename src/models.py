@@ -59,7 +59,7 @@ CHECKPOINT_PATH = os.path.join(
 )
 
 class HybridModel(nn.Module):
-    def __init__(self, n_qubits=8, n_layers=2, n_classes=10):
+    def __init__(self, n_qubits=8, n_layers=2, n_classes=10, entangler='cnot'):
         super().__init__()
 
         # Load pretrained StrongCNN weights
@@ -92,7 +92,8 @@ class HybridModel(nn.Module):
             in_features=256,
             n_qubits=n_qubits,
             n_layers=n_layers,
-            n_classes=n_classes
+            n_classes=n_classes,
+            entangler=entangler
         )
 
     def train(self, mode=True):
