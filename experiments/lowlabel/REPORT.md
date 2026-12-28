@@ -1,5 +1,9 @@
 # Do 8-qubit heads help on EuroSAT when labels are scarce?
 
+> **Update, 28 December 2026.** The full paper is now available, and the study was repeated with its 13-band data and training recipe:
+> see [REPORT_MS.md](REPORT_MS.md). This page is the earlier study, made from the abstract only. The 4.3 points turned out to be
+> against a two-layer classical head, which was not tested here.
+
 **No, not in our re-creation.** With 5% of the labels, an 8-qubit head on a frozen ImageNet ResNet50 scored 2.1 to 2.2
 points *below* a classical head of the same size and 4.0 to 5.4 points below a plain linear head. It was behind both in all
 20 label draws, at both input sizes. The reported gain of up to 4.3 points did not appear at any label fraction,
