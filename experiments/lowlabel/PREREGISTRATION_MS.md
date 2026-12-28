@@ -20,7 +20,7 @@ for every head; validation and test splits kept whole at every label fraction.
 
 Circuit depth, gates and entangling pattern, angle scaling, hidden width and activation, adaptation of the first layer to 13
 bands, plateau and early-stopping patience, rotation range, simulator details. Fixed by us: see `ms_run.py` and `ms_model.py`.
-Circuit and head choices were piloted on validation images (draws 900-901, 5% labels, `results/ms_pilot/pilot.md`): 17 settings
+Circuit and head choices were piloted on validation images (draws 900-901, 5% labels, `results/ms_pilot/pilot.md`): 21 settings
 for the 8-qubit head and 9 for the classical heads. This is a close re-creation, not an exact replication.
 
 The pilot showed that at the stated learning rate our circuit heads mostly fail to fit even the training images, while every
