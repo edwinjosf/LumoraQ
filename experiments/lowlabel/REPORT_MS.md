@@ -77,6 +77,8 @@ erratic (81.09 ± 10.43 and 79.96 ± 10.23).
 
 ## Limits
 
+- Our accuracies are not the paper's. At 10 to 30% labels, most of our heads score about 2 points lower (0.5 to 3.1), while our two-layer head
+  at 5% scores 2.6 higher. Some undescribed setting therefore differs.
 - The authors' circuit or code could behave differently. Only their code would settle why the numbers differ.
 - The pilot used two draws, so the best circuit setting may have been missed.
 - Results at 10, 20 and 30% use 5, 3 and 3 draws and are descriptive.
