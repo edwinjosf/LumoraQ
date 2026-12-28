@@ -75,4 +75,8 @@ python run.py highlr    # the learning rate check
 python analyse.py
 ```
 
+[notebooks/06_vqc_16qubit.ipynb](../../notebooks/06_vqc_16qubit.ipynb) trains the 16-qubit CZ model for seed 0 and runs every test image through the simulated
+circuit. It gives the same 96.22% as the formula. Its [confusion matrix](results/seed0_confusion_matrix.png), [scores per class](results/seed0_report.json) and
+[validation curve](results/seed0_validation_curve.png) are saved with the other results.
+
 `pytest test_heads.py` checks both circuits and their gradients against `src/quantum.py` at 4, 8 and 16 qubits. All tables are in [results/summary.md](results/summary.md).
