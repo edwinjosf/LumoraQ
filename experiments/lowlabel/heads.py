@@ -81,11 +81,11 @@ def _ring_perm(n, r):
 class Circuit:
     def __init__(self, n, layers, kind):
         self.n, self.layers, self.kind = n, layers, kind
-        self.shape = (layers, n) if kind == 'basic' else (layers, n, 3)
+        self.shape = (layers, n) if kind in ('basic', 'ry') else (layers, n, 3)
         idx = torch.arange(2 ** n)
         self.signs = (1 - 2 * ((idx[:, None] >> (n - 1 - torch.arange(n))) & 1)).float()
         # PennyLane's default ranges: l mod (n - 1) + 1 for strong layers, 1 for basic ones
-        self.perms = [_ring_perm(n, 1 if kind in ('basic', 'reup') else l % (n - 1) + 1)
+        self.perms = [_ring_perm(n, 1 if kind in ('basic', 'reup', 'ry') else l % (n - 1) + 1)
                       for l in range(layers)]
 
     def __call__(self, angles, w):
@@ -98,7 +98,12 @@ class Circuit:
         for l in range(self.layers):
             if l and self.kind == 'reup':
                 psi = _apply_local(psi, _ry(angles).to(torch.complex64))
-            g = _rx(w[:, l]) if self.kind == 'basic' else _rot(w[:, l])
+            if self.kind == 'basic':
+                g = _rx(w[:, l])
+            elif self.kind == 'ry':
+                g = _ry(w[:, l]).to(torch.complex64)
+            else:
+                g = _rot(w[:, l])
             psi = _apply_local(psi, g[:, None])
             if self.kind != 'noent':
                 psi = psi[..., self.perms[l]]

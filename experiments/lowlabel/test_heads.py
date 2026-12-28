@@ -18,7 +18,13 @@ def reference(kind, n, x, w):
                 qml.StronglyEntanglingLayers(w[l:l + 1], wires=range(n))
         else:
             qml.AngleEmbedding(x, wires=range(n), rotation='Y')
-            if kind == 'strong':
+            if kind == 'ry':
+                for l in range(w.shape[0]):
+                    for q in range(n):
+                        qml.RY(w[l, q], wires=q)
+                    for q in range(n):
+                        qml.CNOT(wires=[q, (q + 1) % n])
+            elif kind == 'strong':
                 qml.StronglyEntanglingLayers(w, wires=range(n))
             elif kind == 'basic':
                 qml.BasicEntanglerLayers(w, wires=range(n))
@@ -32,7 +38,7 @@ def reference(kind, n, x, w):
 
 def test_circuits():
     torch.manual_seed(0)
-    for name, (n, layers, kind) in CIRCUITS.items():
+    for name, (n, layers, kind) in {**CIRCUITS, 'ry8': (8, 2, 'ry'), 'ry4': (4, 2, 'ry')}.items():
         c = Circuit(n, layers, kind)
         x = (torch.rand(2, 3, n) - 0.5) * math.pi
         w = torch.rand(2, *c.shape) * 2 * math.pi
