@@ -44,7 +44,8 @@ from common import CLASSES, load_all, split_indices  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MS_CACHE = os.environ.get('EUROSAT_MS_CACHE', os.path.join(ROOT, 'data', 'eurosat_ms_uint16.npz'))
-OUT = os.path.join(HERE, 'results')
+MS_SHARED = MS_CACHE[:-4] + '_shared.npy'      # written by share_ms_cache.py; parallel runs share one copy in memory
+OUT = os.environ.get('SEB_OUT', os.path.join(HERE, 'results'))
 torch.set_num_threads(int(os.environ.get('THREADS', os.cpu_count())))
 
 MODELS = ['q_realamp', 'q_bell', 'q_noent', 'c_match', 'c_v1', 'c_v2']
@@ -156,8 +157,12 @@ def load(bands):
         tr, va, te = split_indices(y)
         mean, std = torch.zeros(1, 3, 1, 1), torch.full((1, 3, 1, 1), 255.0)    # authors: x / 255
     else:
-        d = np.load(MS_CACHE)
-        X, y = torch.from_numpy(d['X'].astype(np.int16)), torch.from_numpy(d['y'])  # max value < 2^15
+        if os.path.exists(MS_SHARED):
+            X = torch.from_numpy(np.load(MS_SHARED, mmap_mode='c'))
+            y = torch.from_numpy(np.load(MS_SHARED[:-4] + '_y.npy'))
+        else:
+            d = np.load(MS_CACHE)
+            X, y = torch.from_numpy(d['X'].astype(np.int16)), torch.from_numpy(d['y'])  # max value < 2^15
         tr, va, te = split_indices(y)
         sub = X[tr[::10]].float()
         mean = sub.mean((0, 2, 3), keepdim=True)
