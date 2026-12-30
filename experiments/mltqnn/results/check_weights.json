@@ -1,0 +1,23 @@
+[
+ {
+  "run": "eurosat_16_QCNN_patch_U3locWeight_weightRatio5.0_030642",
+  "their_test_acc": 0.9559999704360962,
+  "acc_here": 0.9597,
+  "their_val_mse_last_epoch": 0.0111,
+  "mse_here": 0.0114
+ },
+ {
+  "run": "eurosat_16_QCNN_patch_U3locWeight_weightRatio3.0_070843",
+  "their_test_acc": 0.8820000290870667,
+  "acc_here": 0.8995,
+  "their_val_mse_last_epoch": 0.013,
+  "mse_here": 0.0131
+ },
+ {
+  "run": "eurosat_18_QCNN_patch_U3locWeight_weightRatio10.0_174226",
+  "their_test_acc": 0.9509999752044678,
+  "acc_here": 0.9545,
+  "their_val_mse_last_epoch": 0.0093,
+  "mse_here": 0.0096
+ }
+]
