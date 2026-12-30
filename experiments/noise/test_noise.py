@@ -8,7 +8,7 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', 'qubits16')]
-from chip import IDEAL, Chip, load, noisy_gate, sample  # noqa: E402
+from chip import IDEAL, PAULIS, Chip, load, noisy_gate, sample  # noqa: E402
 from heads import Head  # noqa: E402
 
 ALL = [('cz', 4), ('cz', 8), ('cz', 16), ('noent', 4), ('noent', 8), ('noent', 16), ('cnot', 4), ('cnot', 8), ('cz_full', 16)]
@@ -62,34 +62,44 @@ def test_noise_recipe_is_the_one_of_aer():
     assert seen > 200
 
 
-@pytest.mark.parametrize('kind,n,scale', [('cz', 4, 1), ('cz', 4, 2), ('cnot', 4, 1), ('cnot', 4, 2), ('noent', 8, 1), ('cz', 8, 1), ('cnot', 8, 2)])
+def superop(G):
+    from qiskit.quantum_info import SuperOp
+    d = 2 if len(G) == 4 else 4
+    P = PAULIS if d == 2 else np.array([np.kron(b, a) for a in PAULIS for b in PAULIS])                   # Qiskit order
+    return SuperOp(sum(G[i, j] * np.outer(P[i].T.reshape(-1), P[j].T.reshape(-1).conj()) for i in range(d * d) for j in range(d * d)) / d)
+
+
+@pytest.mark.parametrize('kind,n,scale', [('cz', 4, 1), ('cz', 4, 2), ('cnot', 4, 1), ('cnot', 4, 2), ('noent', 8, 1), ('cz', 8, 1), ('cnot', 8, 2), ('cz', 16, 2)])
 def test_against_density_matrix(kind, n, scale):
-    """The whole noisy circuit, gate by gate, as a density matrix in Aer. Readout errors are added by hand."""
+    """Every output as a density matrix in Aer, gate by gate, on the qubits it depends on. At 16 qubits, 10 of the 16 outputs depend on
+    at most 12 qubits and are checked. Readout errors are added by hand."""
     pytest.importorskip('qiskit_aer')
     from qiskit import QuantumCircuit
-    from qiskit.quantum_info import SuperOp
     from qiskit_aer import AerSimulator
-    from chip import PAULIS
-    x, w = inputs(n, 2)
+    x, w = inputs(n, 1)
     chip = Chip(kind, n, scale)
-    m = len(chip.before)
-    steps = [s for q in chip.before for s in q] + chip.after
-
-    def superop(G):
-        d = 2 if len(G) == 4 else 4
-        P = PAULIS if d == 2 else np.array([np.kron(b, a) for a in PAULIS for b in PAULIS])               # qiskit order
-        return SuperOp(sum(G[i, j] * np.outer(P[i].T.reshape(-1), P[j].T.reshape(-1).conj()) for i in range(d * d) for j in range(d * d)) / d)
-    for xi, got in zip(x, chip.expz(x, w)):
-        params = np.concatenate([xi, w.reshape(-1)])
-        qc = QuantumCircuit(m)
-        for name, qs, G in steps:
+    params = np.concatenate([x[0], w.reshape(-1)])
+    got, checked = chip.expz(x, w)[0], 0
+    for k, out in enumerate(chip.sets):
+        read = [chip.c['measured'][j] for j in np.flatnonzero(out)]
+        cone, steps = set(read), []
+        for s in reversed([s for q in chip.before for s in q] + chip.after):
+            if set(s[1]) & cone:
+                cone |= set(s[1])
+                steps.append(s)
+        if len(cone) > 12:
+            continue
+        at = {q: i for i, q in enumerate(sorted(cone))}
+        qc = QuantumCircuit(len(cone))
+        for name, qs, G in reversed(steps):
             if name == 'rz':
-                qc.rz(chip.angle(G, params), qs[0])
+                qc.rz(chip.angle(G, params), at[qs[0]])
             else:
-                qc.append(superop(G).to_instruction(), qs)
-        qc.save_probabilities()
+                qc.append(superop(G).to_instruction(), [at[q] for q in qs])
+        qc.save_probabilities([at[q] for q in read])
         p = AerSimulator(method='density_matrix').run(qc).result().data()['probabilities']
-        bits = (np.arange(2 ** m)[:, None] >> np.arange(m)) & 1
-        read = np.where(bits, -(1 - 2 * chip.p01), 1 - 2 * chip.p10)                                      # mean readout of each bit
-        want = [p @ np.prod(read[:, [chip.c['measured'][j] for j in np.flatnonzero(s)]], 1) for s in chip.sets]
-        assert np.allclose(got, want, atol=1e-6)
+        bits = (np.arange(len(p))[:, None] >> np.arange(len(read))) & 1
+        value = np.where(bits, -(1 - 2 * chip.p01[read]), 1 - 2 * chip.p10[read])                         # mean readout of each bit
+        assert abs(got[k] - p @ value.prod(1)) < 1e-6
+        checked += 1
+    assert checked == (10 if n == 16 else n)

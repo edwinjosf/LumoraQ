@@ -1,7 +1,10 @@
-"""Tables and tests -> results/summary.md, stats.json"""
+"""Tables, tests and figure -> results/summary.md, stats.json, noise_levels.png"""
 import json
 import os
 
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 import numpy as np
 from scipy.stats import wilcoxon
 
@@ -44,6 +47,32 @@ def diff(t):
     return f"{t['mean']:+.2f} ({t['lo']:+.2f}, {t['hi']:+.2f})"
 
 
+def figure():
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.3), sharey=True)
+    x = (0, *SCALES)
+    for ax, d in zip(axes, NAMES):
+        for k, n, color, marker in (('cz', 16, '#257de0', 'o'), ('cnot', 8, '#f47230', 's')):
+            for suffix, style, face in (('', (0, (4, 3)), '#ffffff'), ('_corrected', '-', color)):
+                m = [get(d, k, n).mean()] + [get(d, k, n, f'x{s}{suffix}').mean() for s in SCALES]
+                ax.plot(x, m, color=color, ls=style, lw=2, marker=marker, ms=7, mfc=face, mec=color, mew=1.5, zorder=3 if suffix else 2)
+                if (d, k, suffix) != ('eurosat', 'cz', ''):                 # 95.8, hidden behind the corrected line
+                    ax.annotate(f'{m[-1]:.1f}', (10, m[-1]), xytext=(9, 0), textcoords='offset points', va='center', fontsize=9, color='#191919')
+        ax.set(title=f'{NAMES[d]}, {10 if d == "eurosat" else 45} classes', xlabel='Error rates, relative to the chip', xticks=x, xlim=(-.4, 11.6), ylim=(0, 104))
+        ax.set_xticklabels(['none', '×1', '×2', '×5', '×10'])
+        ax.grid(axis='y', color='#e1e0d9', lw=.8)
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.tick_params(length=0, colors='#666666')
+        ax.title.set_fontsize(11)
+    axes[0].set_ylabel('Test accuracy (%)')
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color='#257de0', marker='o', lw=2, ms=7, label='CZ circuit, 16 qubits'), Line2D([], [], color='#f47230', marker='s', lw=2, ms=7, label='CNOT circuit, 8 qubits'),
+               Line2D([], [], color='#191919', lw=2, label='Corrected'),
+               Line2D([], [], color='#191919', lw=2, ls=(0, (4, 3)), label='Not corrected')]
+    fig.legend(handles=handles, loc='lower center', ncol=4, frameon=False, fontsize=9, columnspacing=1.4, handlelength=2.2)
+    fig.tight_layout(rect=(0, .07, 1, 1))
+    fig.savefig(os.path.join(RES, 'noise_levels.png'), dpi=160)
+
+
 def main():
     tests = {}
     for d in NAMES:
@@ -69,15 +98,17 @@ def main():
         for k, n in circuits:
             t = {c: compare(get(d, k, n, c), get(d, k, n)) for c in ('shots_only', 'x1', 'x1_corrected', 'x2', 'x2_corrected', 'x5_corrected', 'x10', 'x10_corrected')}
             stats['loss'][f'{d} {k} {n}'] = t
-            L.append(f'| {NAMES[d]} | {KINDS[k]} | {n} | {get(d, k, n, "x2_signal").mean() / 100:.2f} | ' + ' | '.join(diff(t[c]) for c in ('x1_corrected', 'x2', 'x2_corrected', 'x10_corrected')) + ' |')
+            L.append(f'| {NAMES[d]} | {KINDS[k]} | {n} | {np.median(get(d, k, n, "x2_signal")) / 100:.2f} | ' + ' | '.join(diff(t[c]) for c in ('x1_corrected', 'x2', 'x2_corrected', 'x10_corrected')) + ' |')
     L += ['', '## CZ ring minus no entanglement, in points (95% CI), uncorrected p', '', '| Dataset | Qubits | No noise | Level 2, corrected | Level 10, corrected |', '|---|---|---|---|---|']
     for d in NAMES:
         for n in (4, 8, 16):
             t = {c: compare(get(d, 'cz', n, c), get(d, 'noent', n, c)) for c in ('exact', MAIN, 'x10_corrected')}
             stats['entanglement'][f'{d} {n}'] = t
             L.append(f'| {NAMES[d]} | {n} | ' + ' | '.join(f"{diff(v)}, p {v['p']:.2g}" for v in t.values()) + ' |')
+    L += ['', '"Signal left" is the slope of the correction line, averaged over outputs, median over seeds. In 3 CNOT runs one output never changes, which makes its slope meaningless.']
     open(os.path.join(RES, 'summary.md'), 'w').write('\n'.join(L) + '\n')
     json.dump(stats, open(os.path.join(RES, 'stats.json'), 'w'), indent=1)
+    figure()
     print('\n'.join(L))
 
 
