@@ -1,0 +1,10 @@
+[
+{"dataset": "eurosat", "kind": "cz", "n": 4, "separate": 95.121, "same_shots": 95.101},
+{"dataset": "eurosat", "kind": "cz", "n": 8, "separate": 96.578, "same_shots": 96.612},
+{"dataset": "eurosat", "kind": "cnot", "n": 4, "separate": 93.536, "same_shots": 93.407},
+{"dataset": "eurosat", "kind": "cnot", "n": 8, "separate": 95.052, "same_shots": 95.086},
+{"dataset": "resisc45", "kind": "cz", "n": 4, "separate": 51.01, "same_shots": 50.892},
+{"dataset": "resisc45", "kind": "cz", "n": 8, "separate": 69.606, "same_shots": 69.667},
+{"dataset": "resisc45", "kind": "cnot", "n": 4, "separate": 49.263, "same_shots": 49.21},
+{"dataset": "resisc45", "kind": "cnot", "n": 8, "separate": 57.289, "same_shots": 57.552}
+]
