@@ -1,7 +1,10 @@
 """The MLTQNN network of Fan et al. with a choice of blocks in the circuit's place.
 
 64 picture parts of 8 x 8 pixels -> shared encoder, nine numbers each -> block -> linear classifier. A decoder rebuilds the picture from the nine numbers (second task).
-Everything is channels-last, and starting weights follow Keras, as in the paper's code.
+Starting weights follow Keras, as in the paper's code.
+
+For speed, the pixels of a picture part are kept in pooling order: first the four 4 x 4 quarters, in each the four 2 x 2 squares, in each the four pixels. Every shared layer is then one matrix product.
+test_mltqnn.py checks the network against PyTorch's own convolution, pooling and transposed convolution layers.
 """
 import math
 
@@ -76,14 +79,55 @@ class Depthwise(nn.Module):
 
 
 class Up(nn.Module):
-    """2 x 2 transposed convolution with stride 2"""
+    """2 x 2 transposed convolution with stride 2, in pooling order: [pixels, i] -> [4 * pixels, o]"""
     def __init__(self, i, o):
         super().__init__()
         self.o, self.l, self.b = o, glorot(nn.Linear(i, 4 * o, bias=False), 4 * i + 4 * o), nn.Parameter(torch.zeros(o))
 
     def forward(self, x):
-        n, h, w, _ = x.shape
-        return self.l(x).reshape(n, h, w, 2, 2, self.o).permute(0, 1, 3, 2, 4, 5).reshape(n, 2 * h, 2 * w, self.o) + self.b
+        return self.l(x).reshape(-1, self.o) + self.b
+
+
+def places(k):
+    """Row and column of each pixel of a 2^k square, in pooling order"""
+    r = c = torch.zeros(1, dtype=torch.long)
+    for j in range(k):
+        s = 2 ** (k - 1 - j)
+        r, c = (r[:, None] + s * torch.tensor([0, 0, 1, 1])).flatten(), (c[:, None] + s * torch.tensor([0, 1, 0, 1])).flatten()
+    return r, c
+
+
+class PoolLast(torch.autograd.Function):
+    """Largest of four neighbours in pooling order, [n, windows, 4, c] -> [n, windows, c]. Equal pixels share the gradient."""
+    @staticmethod
+    def forward(ctx, x):
+        m = x.amax(2)
+        ctx.save_for_backward((x - m.unsqueeze(2)).eq_(0))
+        return m
+
+    @staticmethod
+    def backward(ctx, g):
+        top, = ctx.saved_tensors
+        n = top[:, :, 0] + top[:, :, 1] + top[:, :, 2] + top[:, :, 3]
+        return top * (g / n).unsqueeze(2)
+
+
+class OrderedConv(nn.Module):
+    """The same layer as Conv for a 2^k square in pooling order: [n, pixels * i] -> [n, pixels / 4 * o]"""
+    def __init__(self, i, o, k):
+        super().__init__()
+        self.i, self.o, self.n = i, o, 4 ** k
+        self.l = glorot(nn.Linear(4 * i, o), 4 * i + 4 * o)
+        r, c = places(k)
+        # which input pixel lies under which corner of the kernel; pixels outside the square are zero, so they are left out
+        under = [(r[None] == r[:, None] + dr) & (c[None] == c[:, None] + dc) for dr in (0, 1) for dc in (0, 1)]
+        self.register_buffer('under', torch.stack(under, -1).float().reshape(-1, 4), persistent=False)       # [output * input, corner]
+
+    def forward(self, x):
+        i, o, n = self.i, self.o, self.n
+        w = self.l.weight.reshape(o, 4, i).permute(1, 2, 0).reshape(4, i * o)
+        w = (self.under @ w).reshape(n, n, i, o).permute(1, 2, 0, 3).reshape(n * i, n * o)
+        return PoolLast.apply((x @ w).reshape(-1, n // 4, 4, o) + self.l.bias).relu().flatten(1)
 
 
 # ---- blocks: [B, 8, 8, 9] -> [B, outputs]
@@ -175,24 +219,18 @@ BLOCKS = {
 class Net(nn.Module):
     def __init__(self, block, classes=5):
         super().__init__()
-        self.e1, self.e2, self.code = Conv(3, 12), Conv(12, 16), dense(64, 9)
+        self.e1, self.e2, self.code = OrderedConv(3, 12, 3), OrderedConv(12, 16, 2), dense(64, 9)
         self.d0, self.d1, self.d2 = dense(9, 64), Up(16, 12), Up(12, 3)
         self.block = BLOCKS[block]()
         self.out = dense(self.block.outputs, classes)
 
-    def forward(self, x):
-        """x: [B, 64, 64, 3] -> class scores and the rebuilt picture parts, in the order of parts(x)"""
-        B, p = x.shape[0], parts(x)
-        z = self.code(self.e2(self.e1(p)).flatten(1))
-        r = self.d2(self.d1(self.d0(z).relu().reshape(-1, 2, 2, 16)).relu()).sigmoid()
-        return self.out(self.block(z.reshape(B, 8, 8, 9))), r
+    def forward(self, p):
+        """p: [B * 64, 192] picture parts in pooling order (data.Images) -> class scores and the rebuilt parts, in the same order"""
+        z = self.code(self.e2(self.e1(p)))
+        r = self.d2(self.d1(self.d0(z).relu().reshape(-1, 16)).relu()).sigmoid()
+        return self.out(self.block(z.reshape(-1, 8, 8, 9))), r.reshape(p.shape)
 
     def count(self):
         """Trained weights of the block and of the whole network"""
         n = lambda m: sum(q.numel() for q in m.parameters() if q.requires_grad)
         return n(self.block), n(self)
-
-
-def parts(x):
-    B = x.shape[0]
-    return x.reshape(B, 8, 8, 8, 8, 3).permute(0, 1, 3, 2, 4, 5).reshape(B * 64, 8, 8, 3)

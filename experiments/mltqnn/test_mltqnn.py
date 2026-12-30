@@ -5,6 +5,7 @@ import torch.nn.functional as F
 import circuit
 import data
 from model import BLOCKS, Net, Pool
+from train import losses
 
 H = np.array([[1, 1], [1, -1]]) / 2 ** .5
 
@@ -115,14 +116,34 @@ def test_sizes():
     assert {b: Net(b).count() for b in BLOCKS} == want
 
 
-def test_convolutions_equal_pytorch():
-    from model import Conv, Up
-    c, u, x = Conv(3, 12), Up(16, 12), torch.randn(7, 8, 8, 3)
-    y = F.conv2d(F.pad(x.permute(0, 3, 1, 2), (0, 1, 0, 1)), c.l.weight.reshape(12, 2, 2, 3).permute(0, 3, 1, 2), c.l.bias)
-    assert torch.allclose(c(x), F.max_pool2d(y, 2).relu().permute(0, 2, 3, 1), atol=1e-5)
-    z = torch.randn(7, 2, 2, 16)
-    y = F.conv_transpose2d(z.permute(0, 3, 1, 2), u.l.weight.reshape(2, 2, 12, 16).permute(3, 2, 0, 1), u.b, stride=2)
-    assert torch.allclose(u(z), y.permute(0, 2, 3, 1), atol=1e-5)
+def reference(net, x):
+    """The shared layers with PyTorch's own layers, pictures as [B, 3, 64, 64]. Returns the nine numbers per part and the rebuilt picture."""
+    conv = lambda l, h, i, o: F.max_pool2d(F.conv2d(F.pad(h, (0, 1, 0, 1)), l.weight.reshape(o, 2, 2, i).permute(0, 3, 1, 2), l.bias), 2).relu()
+    up = lambda u, h, i: F.conv_transpose2d(h, u.l.weight.reshape(2, 2, u.o, i).permute(3, 2, 0, 1), u.b, stride=2)
+    B = len(x)
+    p = x.unfold(2, 8, 8).unfold(3, 8, 8).permute(0, 2, 3, 1, 4, 5).reshape(-1, 3, 8, 8)
+    z = net.code(conv(net.e2.l, conv(net.e1.l, p, 3, 12), 12, 16).permute(0, 2, 3, 1).flatten(1))
+    r = up(net.d2, up(net.d1, net.d0(z).relu().reshape(-1, 2, 2, 16).permute(0, 3, 1, 2), 16).relu(), 12).sigmoid()
+    return z.reshape(B, 8, 8, 9), r.reshape(B, 8, 8, 3, 8, 8).permute(0, 3, 1, 4, 2, 5).reshape(B, 3, 64, 64)
+
+
+def test_network_equals_pytorch_layers():
+    X = torch.randint(0, 256, (5, 64, 64, 3), dtype=torch.uint8)
+    X[0, :32] = 7                                                     # a flat area, so there are ties in the pooling
+    y, images = torch.tensor([0, 1, 2, 3, 4]), data.Images(X)
+    x = X.float().permute(0, 3, 1, 2)
+    lo, hi = x.amin((1, 2, 3), True), x.amax((1, 2, 3), True)
+    x = (x - lo) / (hi - lo)
+    for block in ('quantum', 'separable'):
+        net, grads = Net(block), []
+        ours = losses(net, images[:], y, 5.)[0]
+        z, r = reference(net, x)
+        theirs = F.cross_entropy(net.out(net.block(z)), y) + 5 * F.mse_loss(r, x)
+        assert abs(ours - theirs) < 1e-6
+        for l in (ours, theirs):
+            net.zero_grad(); l.backward()
+            grads.append([q.grad.clone() for q in net.parameters()])
+        assert max((a - b).abs().max() for a, b in zip(*grads)) < 1e-5
 
 
 def test_split():

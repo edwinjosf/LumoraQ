@@ -7,6 +7,8 @@ import os
 import numpy as np
 import torch
 
+from model import places
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 CACHE = os.path.join(ROOT, 'checkpoints', 'mltqnn', 'eurosat5.pt')
@@ -43,11 +45,20 @@ def load():
     return d['X'], d['y'], d['part']
 
 
-def scale(X):
-    """Each image from 0 to 1, over all its bands."""
-    x = X.float()
-    lo, hi = x.amin((1, 2, 3), True), x.amax((1, 2, 3), True)
-    return (x - lo) / (hi - lo)
+class Images:
+    """Scaled images, 0 to 1 over all bands of an image. images[i] gives the 64 picture parts of each, [n * 64, 192], in the order model.py uses."""
+    def __init__(self, X):
+        r, c = places(3)
+        part = torch.arange(8)
+        idx = ((8 * part[:, None, None] + r) * 64 + 8 * part[None, :, None] + c).flatten()
+        self.x = X.reshape(len(X), 4096, 3)[:, idx].reshape(len(X), -1)
+        self.lo, self.hi = self.x.amin(1, True).float(), self.x.amax(1, True).float()
+
+    def __len__(self):
+        return len(self.x)
+
+    def __getitem__(self, i):
+        return ((self.x[i].float() - self.lo[i]) / (self.hi[i] - self.lo[i])).reshape(-1, 192)
 
 
 def draw(y, part, seed, share):

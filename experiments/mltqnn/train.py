@@ -5,14 +5,14 @@ import time
 import torch
 import torch.nn.functional as F
 
-from model import Net, parts
+from model import Net
 
 BATCH, EPOCHS, PATIENCE = 50, 200, 10
 
 
-def losses(net, x, y, alpha):
-    s, r = net(x)
-    ce, mse = F.cross_entropy(s, y), F.mse_loss(r, parts(x))
+def losses(net, p, y, alpha):
+    s, r = net(p)
+    ce, mse = F.cross_entropy(s, y), F.mse_loss(r, p)
     return ce + alpha * mse, ce, mse, s
 
 
@@ -26,10 +26,10 @@ def score(net, x, y, alpha, n=200):
 
 
 def fit(block, seed, lr, alpha, train, val, epochs=EPOCHS):
-    """train, val: (images, labels). Returns the network at its lowest validation loss, and a log."""
+    """train, val: (data.Images, labels). Returns the network at its lowest validation loss, and a log."""
     torch.manual_seed(seed)
     net = Net(block)                                                    # the shared layers get the same start for every block, except the classifier
-    opt = torch.optim.Adam([p for p in net.parameters() if p.requires_grad], lr, eps=1e-7)
+    opt = torch.optim.Adam([p for p in net.parameters() if p.requires_grad], lr, eps=1e-7, fused=True)
     order = torch.Generator().manual_seed(seed)
     best, keep, curve, t = {'loss': float('inf')}, None, [], time.time()
     for e in range(epochs):

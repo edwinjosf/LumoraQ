@@ -38,7 +38,7 @@ def convert(f):
 if __name__ == '__main__':
     X, y, part = data.load()
     i = torch.where(part == 1)[0]
-    x, t, out = data.scale(X[i]), y[i], []
+    x, t, out = data.Images(X[i]), y[i], []
     for d in sorted(glob.glob(os.path.join(sys.argv[1], '*eurosat*'))):
         log = json.load(open(os.path.join(d, 'files', 'wandb-summary.json')))
         with h5py.File(os.path.join(d, 'files', 'model-best.h5'), 'r') as f:

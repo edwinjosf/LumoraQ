@@ -29,13 +29,13 @@ def job(task):
     torch.set_num_threads(1)
     X, y, part = data.load()
     tr, va = data.draw(y, part, seed, share)
-    net, log = fit(block, seed, cfg['lr'], cfg['alpha'], (data.scale(X[tr]), y[tr]), (data.scale(X[va]), y[va]))
+    net, log = fit(block, seed, cfg['lr'], cfg['alpha'], (data.Images(X[tr]), y[tr]), (data.Images(X[va]), y[va]))
     r = {'block': block, 'share': share, **cfg, 'seed': seed, **log}
     r['block_weights'], r['weights'] = net.count()
     if test:
         i = torch.where(part == 2)[0]
         with torch.no_grad():
-            hit = torch.cat([net(data.scale(X[j]))[0].argmax(1) == y[j] for j in i.split(200)])
+            hit = torch.cat([net(data.Images(X[j])[:])[0].argmax(1) == y[j] for j in i.split(200)])
         r['test_acc'] = hit.float().mean().item()
         r['test_per_class'] = [round(hit[y[i] == k].float().mean().item(), 4) for k in range(5)]
         torch.save(net.state_dict(), os.path.join(NETS, f"{block}_{share}_{cfg['lr']}_{cfg['alpha']}_{seed}.pt"))

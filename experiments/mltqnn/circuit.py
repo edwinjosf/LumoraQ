@@ -26,30 +26,25 @@ def rot(p):
     return torch.stack(m, -1).unflatten(-1, (2, 2))
 
 
-def pair(p):
-    """Rotations on two qubits, [6] angles -> [4, 4]"""
-    u = rot(p.reshape(2, 3))
-    return torch.kron(u[0].contiguous(), u[1].contiguous())
-
-
 def trained(conv, loc, controlled=True):
     """The trained gates. Returns M[v, k, a', b', q10, a, b], with <-| already applied to qubit 11, and the matrix on c."""
     e = torch.eye(4, dtype=C)
     start = torch.zeros(2, 2, dtype=C); start[0, 0] = 1
     T = torch.einsum('xa,yb,rs->xyrsab', e, e, start).expand(8, 2, 4, 4, 2, 2, 4, 4)
     onc = e
+    l = rot(loc.reshape(9, 2, 3))
+    L = (l[:, 0, :, None, :, None] * l[:, 1, None, :, None, :]).reshape(3, 3, 4, 4)       # rotations on the two qubits of a pair
+    U = rot(conv.reshape(3, 2, 2, 4, 3))                                                  # step, layer, kernel, position, 2, 2
     for j in range(3):
-        L = [pair(loc[18 * j + 6 * i:18 * j + 6 * i + 6]) for i in range(3)]
-        U = rot(conv[48 * j:48 * j + 48].reshape(2, 2, 4, 3))               # layer, kernel, position, 2, 2
-        T = torch.einsum('xz,vkzyrsab->vkxyrsab', L[0], T)
+        T = torch.einsum('xz,vkzyrsab->vkxyrsab', L[j, 0], T)
         if controlled:
-            on = torch.einsum('kxrt,vkxytsab->vkxyrsab', U[0], T)
+            on = torch.einsum('kxrt,vkxytsab->vkxyrsab', U[j, 0], T)
             T = torch.where(BITS[:, j].bool().view(8, 1, 1, 1, 1, 1, 1, 1), on, T)
-        T = torch.einsum('yz,vkxzrsab->vkxyrsab', L[1], T)
+        T = torch.einsum('yz,vkxzrsab->vkxyrsab', L[j, 1], T)
         if controlled:
-            on = torch.einsum('kyst,vkxytab->vkxysab', U[1], T[:, :, :, :, 1])
+            on = torch.einsum('kyst,vkxytab->vkxysab', U[j, 1], T[:, :, :, :, 1])
             T = torch.stack([T[:, :, :, :, 0], on], 4)
-        onc = L[2] @ onc
+        onc = L[j, 2] @ onc
     return (T[:, :, :, :, :, 0] - T[:, :, :, :, :, 1]) / 2 ** .5, onc
 
 
