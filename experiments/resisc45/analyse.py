@@ -19,15 +19,18 @@ ACC = {}
 def figure(acc):
     ACC.update(acc)
     series = {'cz': ('#2a78d6', 'o'), 'cnot': ('#eb6834', 's'), 'matched': ('#1baf7a', '^'), 'none': ('#eda100', 'D')}
-    fig, ax = plt.subplots(figsize=(7.2, 4), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.2, 4.2), constrained_layout=True)
+    # no connecting lines: joined side-by-side markers would make the leftmost series look ahead on a steep rise
     for i, (b, (color, marker)) in enumerate(series.items()):
-        x = np.arange(3) + (i - 1.5) * .07
+        x = np.arange(3) + (i - 1.5) * .2
         m, s = (np.array([f(acc[b, w]) for w in A.WIDTHS]) for f in (np.mean, lambda v: np.std(v, ddof=1)))
-        ax.errorbar(x, m, s, color=color, lw=2, elinewidth=1.2, marker=marker, ms=8, mec='#ffffff', mew=1.5, label=A.NAMES[b])
+        ax.errorbar(x, m, s, color=color, ls='none', elinewidth=1.6, marker=marker, ms=9, mec='#ffffff', mew=1.5, label=A.NAMES[b])
+        for xi, mi, si in zip(x, m, s):
+            ax.annotate(f'{mi:.1f}', (xi, mi - si), xytext=(0, -8), textcoords='offset points', ha='center', va='top', fontsize=9, color='#0b0b0b')
     top = acc['linear', 256].mean()
     ax.axhline(top, color='#6f6e69', lw=1.2, ls=(0, (4, 3)))
-    ax.annotate(f'All 256 features, linear layer: {top:.1f}', (-.28, top), xytext=(0, 4), textcoords='offset points', fontsize=9, color='#0b0b0b')
-    ax.set_xticks(range(3), ['4', '8', '16']); ax.set_xlim(-.3, 2.3)
+    ax.annotate(f'All 256 features, linear layer: {top:.1f}', (-.42, top), xytext=(0, 5), textcoords='offset points', fontsize=9, color='#0b0b0b')
+    ax.set_xticks(range(3), ['4', '8', '16']); ax.set_xlim(-.45, 2.45); ax.set_ylim(38, 81)
     ax.set_xlabel('Qubits, or units in the classical models'); ax.set_ylabel('Test accuracy (%)')
     ax.grid(axis='y', color='#e1e0d9', lw=.8); ax.set_axisbelow(True)
     ax.spines[['top', 'right', 'left']].set_visible(False); ax.tick_params(length=0)
