@@ -14,5 +14,8 @@ if __name__ == '__main__':
     X = d['X']
     assert X.max() < 2 ** 15
     np.save(MS_SHARED[:-4] + '_y.npy', d['y'])
-    np.save(MS_SHARED, X.astype(np.int16))
+    out = np.lib.format.open_memmap(MS_SHARED, 'w+', np.int16, X.shape)
+    for i in range(0, len(X), 1000):            # in parts, to keep the memory use at one copy
+        out[i:i + 1000] = X[i:i + 1000]
+    out.flush()
     print('saved', MS_SHARED, X.shape)
