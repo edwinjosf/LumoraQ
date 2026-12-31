@@ -2,6 +2,7 @@
 
     python run.py tune     # validation images only, seeds 900-902 -> results/tuning.json
     python run.py final    # best settings, seeds 0-19, test images scored once per run -> results/final.json
+    python run.py lower    # added afterwards: a learning rate below the grid, validation images only -> results/lower_lr.json
 """
 import itertools
 import json
@@ -92,3 +93,6 @@ if __name__ == '__main__':
         run([(b, s, c, seed, False) for b in BLOCKS for s in SHARES for c in GRID for seed in TUNE_SEEDS], 'tuning.json')
     elif sys.argv[1] == 'final':
         run(final_tasks(), 'final.json')
+    elif sys.argv[1] == 'lower':
+        run([(b, s, {'lr': .001, 'alpha': c['alpha']}, seed, False) for (b, s), c in best_settings().items()
+             if b in ('quantum', 'narrow', 'separable', 'factorised', 'wide', 'cosine') for seed in TUNE_SEEDS], 'lower_lr.json')
